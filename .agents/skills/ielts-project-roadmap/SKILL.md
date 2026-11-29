@@ -5,7 +5,7 @@
 
 Follow this roadmap when building, extending, or verifying phases of the IELTS Practice Platform (`f:\IELTS-Practice-Platform`). Always check `git status` and existing files before implementing a phase so completed work is not duplicated.
 
-## Current Baseline (Phase 0 — Completed)
+## Current Baseline (Phases 0 & 1 — Completed)
 
 * **Database (`ielts_platform.sql`)**: 16 MySQL 8.0 tables (`roles`, `users`, `skills`, `tests`, `test_sections`, `passages`, `question_groups`, `question_types`, `questions`, `question_options`, `question_answers`, `test_attempts`, `user_answers`, `attempt_scores`, `writing_submissions`, `speaking_submissions`, `submission_feedback`) with 2 roles, 4 skills, and 28 question types pre-seeded.
 * **Seeds & Media**:
@@ -13,24 +13,20 @@ Follow this roadmap when building, extending, or verifying phases of the IELTS P
   * SQL inspection helper: `backend/database/verify_tables.sql`.
   * Sample data: `backend/database/seeds/ielts_test_01_full.json`, `tests_seed.sql`, `listening_sample.sql`, `reading_sample.sql`, `writing_sample.sql`, `speaking_sample.sql`.
   * Static media served at `/uploads` (`backend/server.js`) from `backend/uploads/listening/*.wav` and `backend/uploads/writing/*.svg`.
-* **Existing APIs**:
+* **Existing APIs & Middleware**:
   * `GET /api/health/db` (`backend/routes/healthRoutes.js`)
   * `GET /api/skills` (`backend/routes/skillsRoutes.js`)
   * `GET /api/tests` and `GET /api/tests/:id` (`backend/routes/testRoutes.js`, metadata + `test_sections` only)
+  * `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (`backend/routes/authRoutes.js`, `authController.js`, `authModel.js`)
+  * `verifyToken` & `requireRole(...roles)` (`backend/middleware/authMiddleware.js`)
 * **Frontend (`frontend/`)**: Vite + React 19 template (`frontend/src/App.jsx`); `axios` and `react-router-dom` not installed yet.
 
 ---
 
 ## Phase Execution Guide
 
-### Phase 1: Authentication & RBAC (`roles`, `users`)
-1. Install `bcryptjs` and `jsonwebtoken` in `backend/`. Add `JWT_SECRET` and `JWT_EXPIRES_IN` to `backend/.env` and `backend/.env.example`.
-2. Create `authModel.js`, `authController.js`, and `authRoutes.js` (`/api/auth`):
-   * `POST /api/auth/register`: validate input, hash password with `bcryptjs`, assign default role `'user'` (`role_id = 2`), enforce unique `username`/`email`.
-   * `POST /api/auth/login`: verify password and `is_active = TRUE`, return JWT + safe user profile (never return `password_hash`).
-   * `GET /api/auth/me`: return authenticated user info.
-3. Implement `verifyToken` and `requireRole(...roles)` middleware in `backend/middleware/`.
-4. **Verify**: Test register, login, `/api/auth/me` (valid token -> `200`, missing/invalid token -> `401`), and role guard (`403` for non-admin).
+### Phase 1: Authentication & RBAC (`roles`, `users`) — Completed
+Implemented with `bcryptjs` + `jsonwebtoken` (`JWT_SECRET`, `JWT_EXPIRES_IN` in `backend/.env`), `/api/auth/{register,login,me}`, and `verifyToken`/`requireRole` middleware.
 
 ### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`)
 1. Extend `GET /api/tests` in `backend/models/testModel.js` and `testController.js` to support optional query filters (`skill`, `test_type`, `search`).
