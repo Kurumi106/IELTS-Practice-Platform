@@ -13,7 +13,6 @@ Follow this roadmap when building, extending, or verifying phases of the IELTS P
 * **Database (`ielts_platform.sql`)**: 16 MySQL 8.0 tables (`roles`, `users`, `skills`, `tests`, `test_sections`, `passages`, `question_groups`, `question_types`, `questions`, `question_options`, `question_answers`, `test_attempts`, `user_answers`, `attempt_scores`, `writing_submissions`, `speaking_submissions`, `submission_feedback`) with 2 roles, 4 skills, and 28 question types pre-seeded.
 * **Seeds & Media**:
   * Idempotent JSON importer: `backend/database/scripts/importTest.js` (`npm run seed` inside `backend/`).
-  * SQL inspection helper: `backend/database/verify_tables.sql`.
   * Sample data: `backend/database/seeds/ielts_test_01_full.json`, `listening_sample.sql`, `reading_sample.sql`, `writing_sample.sql`, `speaking_sample.sql`.
   * Static media served at `/uploads` (`backend/server.js`) from `backend/uploads/listening/*.wav` and `backend/uploads/writing/*.svg`.
 * **Existing APIs & Middleware**:
