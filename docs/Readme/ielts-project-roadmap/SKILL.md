@@ -1,34 +1,8 @@
 ---
 name: ielts-project-roadmap
 description: >-
-  Implementation roadmap and phase-by-phase runbook for the IELTS Practice Platform project.
-  Use this skill when the user asks to execute a project phase (e.g. "làm giai đoạn 1",
-  "tiếp tục dự án"), check project progress, or plan new backend/frontend features aligned
-  with the MySQL schema and existing codebase conventions.
+  Implementation roadmap the IELTS Practice Platform project.
 ---
-
-# IELTS Practice Platform — Implementation Roadmap
-
-Follow this roadmap when building, extending, or verifying phases of the IELTS Practice Platform (`f:\IELTS-Practice-Platform`). Always check `git status` and existing files before implementing a phase so completed work is not duplicated.
-
-## Current Baseline (Phases 0 & 1 — Completed)
-
-* **Database (`ielts_platform.sql`)**: 16 MySQL 8.0 tables (`roles`, `users`, `skills`, `tests`, `test_sections`, `passages`, `question_groups`, `question_types`, `questions`, `question_options`, `question_answers`, `test_attempts`, `user_answers`, `attempt_scores`, `writing_submissions`, `speaking_submissions`, `submission_feedback`) with 2 roles, 4 skills, and 28 question types pre-seeded.
-* **Seeds & Media**:
-  * Idempotent JSON importer: `backend/database/scripts/importTest.js` (`npm run seed` inside `backend/`).
-  * SQL inspection helper: `backend/database/verify_tables.sql`.
-  * Sample data: `backend/database/seeds/ielts_test_01_full.json`, `tests_seed.sql`, `listening_sample.sql`, `reading_sample.sql`, `writing_sample.sql`, `speaking_sample.sql`.
-  * Static media served at `/uploads` (`backend/server.js`) from `backend/uploads/listening/*.wav` and `backend/uploads/writing/*.svg`.
-* **Existing APIs & Middleware**:
-  * `GET /api/health/db` (`backend/routes/healthRoutes.js`)
-  * `GET /api/skills` (`backend/routes/skillsRoutes.js`)
-  * `GET /api/tests` and `GET /api/tests/:id` (`backend/routes/testRoutes.js`, metadata + `test_sections` only)
-  * `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (`backend/routes/authRoutes.js`, `authController.js`, `authModel.js`)
-  * `verifyToken` & `requireRole(...roles)` (`backend/middleware/authMiddleware.js`)
-* **Frontend (`frontend/`)**: Vite + React 19 template (`frontend/src/App.jsx`); `axios` and `react-router-dom` not installed yet.
-
----
-
 ## Phase Execution Guide
 
 ### Phase 1: Authentication & RBAC (`roles`, `users`) — Completed
