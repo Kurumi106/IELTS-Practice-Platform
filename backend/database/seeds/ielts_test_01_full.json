@@ -1,6 +1,6 @@
 {
   "title": "IELTS Test 01",
-  "description": "Full IELTS practice test covering Listening, Reading, Writing, and Speaking",
+  "description": "Full IELTS practice test covering Listening (40), Reading (40), Writing (2), and Speaking (3 parts)",
   "test_type": "full",
   "duration_minutes": 165,
   "status": "published",
@@ -9,7 +9,7 @@
       "skill_code": "listening",
       "section_order": 1,
       "title": "Listening Test",
-      "instructions": "Listen to the recordings and answer the questions.",
+      "instructions": "Listen to the recordings and answer Questions 1-40.",
       "duration_seconds": 1800,
       "passages": [
         {
@@ -25,62 +25,50 @@
           "media_url": "/uploads/listening/campus-library-tour-part2.wav",
           "transcript": "Guide: Welcome everyone to the City University Main Library orientation. Today I will briefly introduce our opening hours and new facilities. During term time, the ground floor study zone is open 24 hours a day, while the rare books archive on the third floor closes at 6 PM. To borrow laptops or quiet study pods, please remember to bring your student ID card rather than a paper library pass. Finally, our free academic writing workshops take place every Wednesday afternoon in Room 204.",
           "duration_seconds": 90
+        },
+        {
+          "title": "Renewable Energy Research Discussion - Part 3",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/research-discussion-part3.wav",
+          "transcript": "Maya: Hi Liam, have you finished reviewing the survey data for our renewable energy project?\nLiam: Almost, Maya. We received 240 valid questionnaires from local households, and 68 percent said installation cost is their main barrier.\nMaya: Interesting. Professor Grant suggested we focus our presentation on solar roof tiles rather than wind turbines because urban zoning laws restrict turbines.\nLiam: Good idea. I will prepare the financial comparison chart by Thursday, and you can draft the policy recommendations.",
+          "duration_seconds": 110
+        },
+        {
+          "title": "Urban Wildlife Adaptation - Part 4",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/urban-wildlife-part4.wav",
+          "transcript": "Lecturer: Today we examine how wildlife adapts to modern cities. Over the past thirty years, species such as red foxes and peregrine falcons have established stable urban populations. Tall office towers mimic natural cliff ledges for nesting falcons, while city parks provide sheltered corridors. However, artificial night lighting disrupts migratory birds by confusing their navigation. Several municipalities now dim skyscraper lights during peak autumn migration to reduce collisions.",
+          "duration_seconds": 120
         }
       ],
       "question_groups": [
         {
           "passage_title": "Hotel Booking - Part 1",
-          "title": "Part 1 - Hotel Booking Form",
-          "instructions": "Listen to the conversation and complete the booking form. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "title": "Part 1 - Hotel Booking Form (Questions 1-10)",
+          "instructions": "Listen to the conversation and complete the booking notes. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "group_order": 1,
           "questions": [
-            {
-              "question_type": "form_completion",
-              "question_number": 1,
-              "prompt": "Guest surname: ______",
-              "answers": ["Wilson"]
-            },
-            {
-              "question_type": "form_completion",
-              "question_number": 2,
-              "prompt": "Check-in date: ______",
-              "answers": [
-                { "answer_text": "15th August", "is_primary": true },
-                { "answer_text": "15 August", "is_primary": false }
-              ]
-            },
-            {
-              "question_type": "form_completion",
-              "question_number": 3,
-              "prompt": "Number of guests: ______",
-              "answers": [
-                { "answer_text": "2", "is_primary": true },
-                { "answer_text": "two", "is_primary": false }
-              ]
-            },
-            {
-              "question_type": "form_completion",
-              "question_number": 4,
-              "prompt": "Guest first name: ______",
-              "answers": ["David"]
-            },
-            {
-              "question_type": "form_completion",
-              "question_number": 5,
-              "prompt": "Telephone number: ______",
-              "answers": ["0794561238"]
-            }
+            { "question_type": "form_completion", "question_number": 1, "prompt": "Guest surname: ______", "answers": ["Wilson"] },
+            { "question_type": "form_completion", "question_number": 2, "prompt": "Check-in date: ______", "answers": [{ "answer_text": "15th August", "is_primary": true }, { "answer_text": "15 August", "is_primary": false }] },
+            { "question_type": "form_completion", "question_number": 3, "prompt": "Number of guests: ______", "answers": [{ "answer_text": "2", "is_primary": true }, { "answer_text": "two", "is_primary": false }] },
+            { "question_type": "form_completion", "question_number": 4, "prompt": "Guest first name: ______", "answers": ["David"] },
+            { "question_type": "form_completion", "question_number": 5, "prompt": "Telephone number: ______", "answers": ["0794561238"] },
+            { "question_type": "note_completion", "question_number": 6, "prompt": "Name of hotel: ______ Hotel", "answers": ["Green"] },
+            { "question_type": "note_completion", "question_number": 7, "prompt": "Length of stay: ______ nights", "answers": [{ "answer_text": "2", "is_primary": true }, { "answer_text": "two", "is_primary": false }] },
+            { "question_type": "note_completion", "question_number": 8, "prompt": "Guest type: ______", "answers": ["adults"] },
+            { "question_type": "note_completion", "question_number": 9, "prompt": "Time of phone call: ______", "answers": ["morning"] },
+            { "question_type": "note_completion", "question_number": 10, "prompt": "Booking status: request has been ______", "answers": ["recorded"] }
           ]
         },
         {
           "passage_title": "Campus Library Orientation - Part 2",
-          "title": "Part 2 - Campus Library Facilities",
-          "instructions": "Listen to the library orientation talk and choose the correct letter, A, B, or C.",
+          "title": "Part 2 - Campus Library Facilities (Questions 11-20)",
+          "instructions": "Listen to the library orientation talk and answer Questions 11-20.",
           "group_order": 2,
           "questions": [
             {
               "question_type": "multiple_choice",
-              "question_number": 6,
+              "question_number": 11,
               "prompt": "Which area of the library remains open 24 hours a day during term time?",
               "options": [
                 { "option_key": "A", "option_text": "The rare books archive on the third floor" },
@@ -91,7 +79,7 @@
             },
             {
               "question_type": "multiple_choice",
-              "question_number": 7,
+              "question_number": 12,
               "prompt": "What must students bring to borrow a laptop or quiet study pod?",
               "options": [
                 { "option_key": "A", "option_text": "A student ID card" },
@@ -102,7 +90,7 @@
             },
             {
               "question_type": "multiple_choice",
-              "question_number": 8,
+              "question_number": 13,
               "prompt": "When are the free academic writing workshops held?",
               "options": [
                 { "option_key": "A", "option_text": "Monday mornings" },
@@ -110,7 +98,120 @@
                 { "option_key": "C", "option_text": "Friday evenings" }
               ],
               "answers": ["B"]
-            }
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 14,
+              "prompt": "What time does the rare books archive close?",
+              "options": [
+                { "option_key": "A", "option_text": "5 PM" },
+                { "option_key": "B", "option_text": "6 PM" },
+                { "option_key": "C", "option_text": "8 PM" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 15,
+              "prompt": "Where do the academic writing workshops take place?",
+              "options": [
+                { "option_key": "A", "option_text": "Room 104" },
+                { "option_key": "B", "option_text": "Room 204" },
+                { "option_key": "C", "option_text": "Room 304" }
+              ],
+              "answers": ["B"]
+            },
+            { "question_type": "note_completion", "question_number": 16, "prompt": "University name: ______ University", "answers": ["City"] },
+            { "question_type": "note_completion", "question_number": 17, "prompt": "Location of rare books archive: ______ floor", "answers": ["third"] },
+            { "question_type": "note_completion", "question_number": 18, "prompt": "Equipment available to borrow: ______ and quiet study pods", "answers": ["laptops"] },
+            { "question_type": "note_completion", "question_number": 19, "prompt": "Document no longer accepted for borrowing: paper library ______", "answers": ["pass"] },
+            { "question_type": "note_completion", "question_number": 20, "prompt": "Cost of academic writing workshops: ______", "answers": ["free"] }
+          ]
+        },
+        {
+          "passage_title": "Renewable Energy Research Discussion - Part 3",
+          "title": "Part 3 - Renewable Energy Project (Questions 21-30)",
+          "instructions": "Listen to the two students discussing their project and answer Questions 21-30.",
+          "group_order": 3,
+          "questions": [
+            {
+              "question_type": "multiple_choice",
+              "question_number": 21,
+              "prompt": "What did 68 percent of surveyed households identify as their main barrier?",
+              "options": [
+                { "option_key": "A", "option_text": "Installation cost" },
+                { "option_key": "B", "option_text": "Roof durability" },
+                { "option_key": "C", "option_text": "Lack of sunlight" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 22,
+              "prompt": "Why did Professor Grant advise against focusing on wind turbines?",
+              "options": [
+                { "option_key": "A", "option_text": "They produce too little energy" },
+                { "option_key": "B", "option_text": "Urban zoning laws restrict them" },
+                { "option_key": "C", "option_text": "Households dislike their appearance" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 23,
+              "prompt": "What will Liam prepare by Thursday?",
+              "options": [
+                { "option_key": "A", "option_text": "The policy recommendations" },
+                { "option_key": "B", "option_text": "The financial comparison chart" },
+                { "option_key": "C", "option_text": "The household questionnaire" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 24,
+              "prompt": "Which technology will the students focus their presentation on?",
+              "options": [
+                { "option_key": "A", "option_text": "Solar roof tiles" },
+                { "option_key": "B", "option_text": "Wind turbines" },
+                { "option_key": "C", "option_text": "Hydro generators" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 25,
+              "prompt": "Who will draft the policy recommendations?",
+              "options": [
+                { "option_key": "A", "option_text": "Liam" },
+                { "option_key": "B", "option_text": "Maya" },
+                { "option_key": "C", "option_text": "Professor Grant" }
+              ],
+              "answers": ["B"]
+            },
+            { "question_type": "sentence_completion", "question_number": 26, "prompt": "The students collected ______ valid questionnaires from local households.", "answers": ["240"] },
+            { "question_type": "sentence_completion", "question_number": 27, "prompt": "The project topic is ______ energy.", "answers": ["renewable"] },
+            { "question_type": "sentence_completion", "question_number": 28, "prompt": "The supervisor who gave advice is Professor ______.", "answers": ["Grant"] },
+            { "question_type": "sentence_completion", "question_number": 29, "prompt": "The financial chart will be ready by ______.", "answers": ["Thursday"] },
+            { "question_type": "sentence_completion", "question_number": 30, "prompt": "Survey respondents were local ______.", "answers": ["households"] }
+          ]
+        },
+        {
+          "passage_title": "Urban Wildlife Adaptation - Part 4",
+          "title": "Part 4 - Urban Wildlife Lecture (Questions 31-40)",
+          "instructions": "Listen to the lecture and complete the notes below. Write ONE WORD OR A NUMBER for each answer.",
+          "group_order": 4,
+          "questions": [
+            { "question_type": "note_completion", "question_number": 31, "prompt": "Period studied: the past ______ years", "answers": [{ "answer_text": "30", "is_primary": true }, { "answer_text": "thirty", "is_primary": false }] },
+            { "question_type": "note_completion", "question_number": 32, "prompt": "Example mammal thriving in cities: red ______", "answers": ["foxes"] },
+            { "question_type": "note_completion", "question_number": 33, "prompt": "Example bird nesting on towers: peregrine ______", "answers": ["falcons"] },
+            { "question_type": "note_completion", "question_number": 34, "prompt": "Tall office towers resemble natural cliff ______", "answers": ["ledges"] },
+            { "question_type": "note_completion", "question_number": 35, "prompt": "City parks act as sheltered ______ for animals", "answers": ["corridors"] },
+            { "question_type": "short_answer", "question_number": 36, "prompt": "What artificial feature disrupts migratory birds?", "answers": ["lighting"] },
+            { "question_type": "short_answer", "question_number": 37, "prompt": "Which ability of migratory birds is confused by night lights?", "answers": ["navigation"] },
+            { "question_type": "short_answer", "question_number": 38, "prompt": "During which season does peak migration occur?", "answers": ["autumn"] },
+            { "question_type": "short_answer", "question_number": 39, "prompt": "What do municipalities dim on skyscrapers during migration?", "answers": ["lights"] },
+            { "question_type": "short_answer", "question_number": 40, "prompt": "What risk do dimmed lights help reduce?", "answers": ["collisions"] }
           ]
         }
       ]
@@ -119,19 +220,29 @@
       "skill_code": "reading",
       "section_order": 2,
       "title": "Reading Test",
-      "instructions": "Read the passages and answer the questions.",
+      "instructions": "Read the three passages and answer Questions 1-40.",
       "duration_seconds": 3600,
       "passages": [
         {
           "title": "Passage 1 - The Evolution of Urban Vertical Farming",
           "content_type": "text",
           "content_text": "As global urban populations continue to expand, traditional horizontal agriculture faces mounting pressure from limited arable land, unpredictable weather, and long-distance supply chains. Vertical farming—growing crops in vertically stacked layers indoors—has emerged over the past two decades as a promising complement to conventional farming.\n\nUnlike open-field agriculture, vertical farms rely on controlled-environment agriculture (CEA) systems. Temperature, humidity, carbon dioxide levels, and light spectrum are precisely regulated using LED arrays and automated sensors. Most facilities cultivate fast-growing leafy greens and herbs using hydroponic or aeroponic techniques, which deliver nutrient-rich water directly to plant roots without soil. According to agricultural researchers, hydroponic indoor farms can reduce water consumption by up to 90 percent compared with traditional irrigated fields because unused moisture is recaptured and recirculated.\n\nDespite these environmental advantages, vertical farming is not a universal replacement for conventional crops. Staple grains such as wheat, rice, and maize require vast amounts of energy from artificial lighting to reach maturity, making indoor cultivation economically unviable at current electricity prices. Furthermore, high upfront capital costs for automation and climate control mean that many startups struggle to achieve profitability during their first five years of operation.\n\nTo address energy expenses, engineers in northern Europe and East Asia have begun integrating vertical farms with renewable microgrids and waste-heat recovery systems from nearby data centres. While vertical farming currently supplies only a small fraction of total urban food demand, analysts predict that falling renewable energy costs and improved LED efficiency will gradually broaden the range of crops suited to indoor production."
+        },
+        {
+          "title": "Passage 2 - The Rise of Bioluminescent Architecture",
+          "content_type": "text",
+          "content_text": "A. Street lighting accounts for a substantial share of municipal electricity budgets worldwide. Inspired by marine organisms such as dinoflagellates and deep-sea jellyfish, bio-designers are exploring how living bioluminescent systems could illuminate pavements, cycle lanes, and building facades without relying on fossil-fuel power grids.\n\nB. In nature, bioluminescence occurs when an enzyme called luciferase oxidises a light-emitting compound known as luciferin, releasing cold light with virtually zero wasted heat. Unlike incandescent bulbs, which lose over 80 percent of their energy as thermal radiation, biological light converts almost all chemical energy directly into visible wavelengths.\n\nC. Early commercial prototypes in Paris and Amsterdam tested glass panels filled with marine algae suspended in nutrient gel. During daylight hours, the algae absorb carbon dioxide and sunlight through photosynthesis; after dark, gentle acoustic vibrations from passing pedestrians trigger a soft blue-green glow. However, maintaining stable temperatures in freezing winters proved challenging, as extreme cold slows microbial metabolism and dims light output.\n\nD. To overcome the fragility of living cultures, materials scientists have recently developed hybrid bio-composites that encapsulate bioluminescent proteins inside porous silica matrices. These cell-free materials last significantly longer than live algae tanks and can be sprayed onto concrete walls or wooden benches. Although their brightness remains lower than standard LED floodlights, researchers argue they are ideal for ambient pathway markers and eco-parks where harsh glare harms nocturnal wildlife."
+        },
+        {
+          "title": "Passage 3 - Memory, Sleep, and Cognitive Consolidation",
+          "content_type": "text",
+          "content_text": "For much of the twentieth century, sleep was regarded by many physiologists as a passive period of neural shutdown. Modern neuroimaging and electrophysiological recordings have thoroughly overturned that assumption. Far from resting idly, the sleeping brain performs intricate maintenance and actively reorganises newly acquired memories.\n\nMemory consolidation—the process by which fragile short-term impressions are stabilised into durable long-term knowledge—depends heavily on alternating sleep stages. During slow-wave sleep, large populations of neurons in the hippocampus and neocortex fire in synchronised rhythms. Neuroscientists compare this replay mechanism to transferring temporary notes from a pocket notebook into a permanent library archive.\n\nRapid Eye Movement (REM) sleep serves a complementary function. While slow-wave sleep strengthens factual recall and spatial orientation, REM sleep excels at integrating new experiences with older emotional and conceptual networks. Laboratory experiments demonstrate that participants who obtain a full night of sleep containing both slow-wave and REM phases perform noticeably better on creative problem-solving tasks than peers kept awake for an equivalent duration.\n\nChronic sleep deprivation, by contrast, impairs hippocampal plasticity even before a learner notices daytime drowsiness. University students who pull all-nighters before examinations often experience an illusion of productivity, yet brain scans reveal reduced activity in prefrontal regions responsible for flexible reasoning. Consequently, cognitive psychologists increasingly advise spacing study sessions across several days separated by regular sleep rather than relying on last-minute cramming."
         }
       ],
       "question_groups": [
         {
           "passage_title": "Passage 1 - The Evolution of Urban Vertical Farming",
-          "title": "Questions 1–3: True / False / Not Given",
+          "title": "Passage 1: True / False / Not Given (Questions 1-5)",
           "instructions": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE, or NOT GIVEN.",
           "group_order": 1,
           "questions": [
@@ -139,61 +250,289 @@
               "question_type": "true_false_not_given",
               "question_number": 1,
               "prompt": "Hydroponic indoor farms require significantly less water than traditional irrigated farming.",
-              "options": [
-                { "option_key": "TRUE", "option_text": "TRUE" },
-                { "option_key": "FALSE", "option_text": "FALSE" },
-                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
-              ],
+              "options": [{ "option_key": "TRUE", "option_text": "TRUE" }, { "option_key": "FALSE", "option_text": "FALSE" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
               "answers": ["TRUE"]
             },
             {
               "question_type": "true_false_not_given",
               "question_number": 2,
               "prompt": "Wheat and rice are currently profitable to grow inside commercial vertical farms.",
-              "options": [
-                { "option_key": "TRUE", "option_text": "TRUE" },
-                { "option_key": "FALSE", "option_text": "FALSE" },
-                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
-              ],
+              "options": [{ "option_key": "TRUE", "option_text": "TRUE" }, { "option_key": "FALSE", "option_text": "FALSE" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
               "answers": ["FALSE"]
             },
             {
               "question_type": "true_false_not_given",
               "question_number": 3,
               "prompt": "Vertical farming already provides more than half of all vegetables consumed in European cities.",
-              "options": [
-                { "option_key": "TRUE", "option_text": "TRUE" },
-                { "option_key": "FALSE", "option_text": "FALSE" },
-                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
-              ],
+              "options": [{ "option_key": "TRUE", "option_text": "TRUE" }, { "option_key": "FALSE", "option_text": "FALSE" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
               "answers": ["FALSE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 4,
+              "prompt": "East Asian vertical farms produce higher crop yields than those in northern Europe.",
+              "options": [{ "option_key": "TRUE", "option_text": "TRUE" }, { "option_key": "FALSE", "option_text": "FALSE" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["NOT GIVEN"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 5,
+              "prompt": "Falling renewable energy prices may expand the variety of crops grown indoors.",
+              "options": [{ "option_key": "TRUE", "option_text": "TRUE" }, { "option_key": "FALSE", "option_text": "FALSE" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["TRUE"]
             }
           ]
         },
         {
           "passage_title": "Passage 1 - The Evolution of Urban Vertical Farming",
-          "title": "Questions 4–6: Summary Completion",
-          "instructions": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+          "title": "Passage 1: Summary Completion (Questions 6-9)",
+          "instructions": "Complete the summary below. Choose ONE WORD ONLY from Passage 1 for each answer.",
           "group_order": 2,
           "questions": [
+            { "question_type": "summary_completion", "question_number": 6, "prompt": "Vertical farms use hydroponic or aeroponic methods to supply nutrients directly to plant roots without using ______.", "answers": ["soil"] },
+            { "question_type": "summary_completion", "question_number": 7, "prompt": "High initial costs for climate control and ______ often delay profitability for new companies.", "answers": ["automation"] },
+            { "question_type": "summary_completion", "question_number": 8, "prompt": "Some modern facilities lower energy expenses by capturing waste heat from nearby ______ centres.", "answers": ["data"] },
+            { "question_type": "summary_completion", "question_number": 9, "prompt": "Indoor farms regulate temperature, humidity, and light spectrum using automated ______.", "answers": ["sensors"] }
+          ]
+        },
+        {
+          "passage_title": "Passage 1 - The Evolution of Urban Vertical Farming",
+          "title": "Passage 1: Short Answer (Questions 10-13)",
+          "instructions": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from Passage 1.",
+          "group_order": 3,
+          "questions": [
+            { "question_type": "short_answer", "question_number": 10, "prompt": "By up to what percentage can hydroponic indoor farms cut water use?", "answers": ["90 percent"] },
+            { "question_type": "short_answer", "question_number": 11, "prompt": "What type of artificial lighting is used inside controlled-environment farms?", "answers": ["LED arrays"] },
+            { "question_type": "short_answer", "question_number": 12, "prompt": "Which fast-growing crops are most commonly cultivated indoors alongside herbs?", "answers": ["leafy greens"] },
+            { "question_type": "short_answer", "question_number": 13, "prompt": "How many years do many startups struggle to become profitable?", "answers": [{ "answer_text": "five years", "is_primary": true }, { "answer_text": "5 years", "is_primary": false }] }
+          ]
+        },
+        {
+          "passage_title": "Passage 2 - The Rise of Bioluminescent Architecture",
+          "title": "Passage 2: Matching Information (Questions 14-17)",
+          "instructions": "Reading Passage 2 has four paragraphs, A-D. Which paragraph contains the following information?",
+          "group_order": 4,
+          "questions": [
             {
-              "question_type": "summary_completion",
-              "question_number": 4,
-              "prompt": "Vertical farms use hydroponic or aeroponic methods to supply nutrients directly to plant roots without using ______.",
-              "answers": ["soil"]
+              "question_type": "matching_information",
+              "question_number": 14,
+              "prompt": "A comparison between the heat loss of traditional bulbs and biological light",
+              "options": [{ "option_key": "A", "option_text": "Paragraph A" }, { "option_key": "B", "option_text": "Paragraph B" }, { "option_key": "C", "option_text": "Paragraph C" }, { "option_key": "D", "option_text": "Paragraph D" }],
+              "answers": ["B"]
             },
             {
-              "question_type": "summary_completion",
-              "question_number": 5,
-              "prompt": "High initial costs for climate control and ______ often delay profitability for new companies.",
-              "answers": ["automation"]
+              "question_type": "matching_information",
+              "question_number": 15,
+              "prompt": "Why winter weather created difficulties for early street-panel trials",
+              "options": [{ "option_key": "A", "option_text": "Paragraph A" }, { "option_key": "B", "option_text": "Paragraph B" }, { "option_key": "C", "option_text": "Paragraph C" }, { "option_key": "D", "option_text": "Paragraph D" }],
+              "answers": ["C"]
             },
             {
-              "question_type": "summary_completion",
-              "question_number": 6,
-              "prompt": "Some modern facilities lower energy expenses by capturing waste heat from nearby ______ centres.",
-              "answers": ["data"]
+              "question_type": "matching_information",
+              "question_number": 16,
+              "prompt": "A sprayable cell-free material that outlasts live algae panels",
+              "options": [{ "option_key": "A", "option_text": "Paragraph A" }, { "option_key": "B", "option_text": "Paragraph B" }, { "option_key": "C", "option_text": "Paragraph C" }, { "option_key": "D", "option_text": "Paragraph D" }],
+              "answers": ["D"]
+            },
+            {
+              "question_type": "matching_information",
+              "question_number": 17,
+              "prompt": "Examples of ocean creatures that inspired urban bio-designers",
+              "options": [{ "option_key": "A", "option_text": "Paragraph A" }, { "option_key": "B", "option_text": "Paragraph B" }, { "option_key": "C", "option_text": "Paragraph C" }, { "option_key": "D", "option_text": "Paragraph D" }],
+              "answers": ["A"]
             }
+          ]
+        },
+        {
+          "passage_title": "Passage 2 - The Rise of Bioluminescent Architecture",
+          "title": "Passage 2: Multiple Choice (Questions 18-21)",
+          "instructions": "Choose the correct letter, A, B, C, or D.",
+          "group_order": 5,
+          "questions": [
+            {
+              "question_type": "multiple_choice",
+              "question_number": 18,
+              "prompt": "In Paris and Amsterdam prototypes, what triggered the algae panels to glow at night?",
+              "options": [
+                { "option_key": "A", "option_text": "Solar batteries" },
+                { "option_key": "B", "option_text": "Acoustic vibrations from passing pedestrians" },
+                { "option_key": "C", "option_text": "Rainwater sensors" },
+                { "option_key": "D", "option_text": "Underground heating cables" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 19,
+              "prompt": "How much energy do incandescent bulbs lose as thermal radiation?",
+              "options": [
+                { "option_key": "A", "option_text": "About 20 percent" },
+                { "option_key": "B", "option_text": "Around 50 percent" },
+                { "option_key": "C", "option_text": "Over 80 percent" },
+                { "option_key": "D", "option_text": "Nearly 99 percent" }
+              ],
+              "answers": ["C"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 20,
+              "prompt": "Where do researchers think hybrid bio-composites are most suitable today?",
+              "options": [
+                { "option_key": "A", "option_text": "Highway intersections" },
+                { "option_key": "B", "option_text": "Sports stadiums" },
+                { "option_key": "C", "option_text": "Ambient pathway markers and eco-parks" },
+                { "option_key": "D", "option_text": "Airport runways" }
+              ],
+              "answers": ["C"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 21,
+              "prompt": "What chemical substance is oxidised by luciferase to produce cold light?",
+              "options": [
+                { "option_key": "A", "option_text": "Silica" },
+                { "option_key": "B", "option_text": "Luciferin" },
+                { "option_key": "C", "option_text": "Chlorophyll" },
+                { "option_key": "D", "option_text": "Carbon dioxide" }
+              ],
+              "answers": ["B"]
+            }
+          ]
+        },
+        {
+          "passage_title": "Passage 2 - The Rise of Bioluminescent Architecture",
+          "title": "Passage 2: Sentence Completion (Questions 22-26)",
+          "instructions": "Complete the sentences below. Choose ONE WORD ONLY from Passage 2 for each answer.",
+          "group_order": 6,
+          "questions": [
+            { "question_type": "sentence_completion", "question_number": 22, "prompt": "During the day, marine algae in glass panels absorb sunlight and carbon dioxide through ______.", "answers": ["photosynthesis"] },
+            { "question_type": "sentence_completion", "question_number": 23, "prompt": "Freezing winter conditions slow down microbial ______ and reduce brightness.", "answers": ["metabolism"] },
+            { "question_type": "sentence_completion", "question_number": 24, "prompt": "Hybrid bio-composites trap bioluminescent proteins inside porous ______ matrices.", "answers": ["silica"] },
+            { "question_type": "sentence_completion", "question_number": 25, "prompt": "Harsh artificial glare from bright floodlights can harm nocturnal ______.", "answers": ["wildlife"] },
+            { "question_type": "sentence_completion", "question_number": 26, "prompt": "Luciferase is an ______ responsible for triggering the light-emitting reaction.", "answers": ["enzyme"] }
+          ]
+        },
+        {
+          "passage_title": "Passage 3 - Memory, Sleep, and Cognitive Consolidation",
+          "title": "Passage 3: Yes / No / Not Given (Questions 27-31)",
+          "instructions": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES, NO, or NOT GIVEN.",
+          "group_order": 7,
+          "questions": [
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 27,
+              "prompt": "Modern brain research confirms the twentieth-century view that sleep is a passive neural shutdown.",
+              "options": [{ "option_key": "YES", "option_text": "YES" }, { "option_key": "NO", "option_text": "NO" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["NO"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 28,
+              "prompt": "Slow-wave sleep plays a key role in strengthening factual recall and spatial memory.",
+              "options": [{ "option_key": "YES", "option_text": "YES" }, { "option_key": "NO", "option_text": "NO" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["YES"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 29,
+              "prompt": "Daytime naps are more effective for creative problem solving than overnight sleep.",
+              "options": [{ "option_key": "YES", "option_text": "YES" }, { "option_key": "NO", "option_text": "NO" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["NOT GIVEN"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 30,
+              "prompt": "All-night study sessions before exams actually reduce activity in brain areas used for flexible reasoning.",
+              "options": [{ "option_key": "YES", "option_text": "YES" }, { "option_key": "NO", "option_text": "NO" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["YES"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 31,
+              "prompt": "Students always recognise hippocampal impairment as soon as they lose sleep.",
+              "options": [{ "option_key": "YES", "option_text": "YES" }, { "option_key": "NO", "option_text": "NO" }, { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }],
+              "answers": ["NO"]
+            }
+          ]
+        },
+        {
+          "passage_title": "Passage 3 - Memory, Sleep, and Cognitive Consolidation",
+          "title": "Passage 3: Multiple Choice (Questions 32-36)",
+          "instructions": "Choose the correct letter, A, B, C, or D.",
+          "group_order": 8,
+          "questions": [
+            {
+              "question_type": "multiple_choice",
+              "question_number": 32,
+              "prompt": "Why do neuroscientists compare slow-wave sleep replay to transferring notes into a library archive?",
+              "options": [
+                { "option_key": "A", "option_text": "Because temporary impressions become permanent long-term memories" },
+                { "option_key": "B", "option_text": "Because the brain deletes old factual memories every night" },
+                { "option_key": "C", "option_text": "Because reading books before bed increases REM duration" },
+                { "option_key": "D", "option_text": "Because the neocortex shuts down completely" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 33,
+              "prompt": "What is a distinctive strength of REM sleep mentioned in Paragraph 3?",
+              "options": [
+                { "option_key": "A", "option_text": "Blocking emotional memories" },
+                { "option_key": "B", "option_text": "Integrating new experiences with existing networks" },
+                { "option_key": "C", "option_text": "Preventing daytime drowsiness" },
+                { "option_key": "D", "option_text": "Replacing slow-wave sleep" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 34,
+              "prompt": "In laboratory experiments, which group performed better on creative problem-solving tasks?",
+              "options": [
+                { "option_key": "A", "option_text": "Participants who drank caffeine overnight" },
+                { "option_key": "B", "option_text": "Participants who stayed awake to practise" },
+                { "option_key": "C", "option_text": "Participants who had a full night of sleep" },
+                { "option_key": "D", "option_text": "Participants who only entered slow-wave sleep" }
+              ],
+              "answers": ["C"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 35,
+              "prompt": "What do brain scans show in students who pull all-nighters?",
+              "options": [
+                { "option_key": "A", "option_text": "Faster prefrontal reasoning" },
+                { "option_key": "B", "option_text": "Reduced prefrontal activity" },
+                { "option_key": "C", "option_text": "Stronger hippocampal plasticity" },
+                { "option_key": "D", "option_text": "Higher REM sleep efficiency" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 36,
+              "prompt": "What study strategy do cognitive psychologists recommend?",
+              "options": [
+                { "option_key": "A", "option_text": "Last-minute cramming" },
+                { "option_key": "B", "option_text": "Spacing sessions across days with regular sleep" },
+                { "option_key": "C", "option_text": "Studying only during REM cycles" },
+                { "option_key": "D", "option_text": "Skipping sleep after reading" }
+              ],
+              "answers": ["B"]
+            }
+          ]
+        },
+        {
+          "passage_title": "Passage 3 - Memory, Sleep, and Cognitive Consolidation",
+          "title": "Passage 3: Summary Completion (Questions 37-40)",
+          "instructions": "Complete the summary below. Choose ONE WORD ONLY from Passage 3 for each answer.",
+          "group_order": 9,
+          "questions": [
+            { "question_type": "summary_completion", "question_number": 37, "prompt": "During slow-wave sleep, neurons in the hippocampus and ______ fire in synchronised rhythms.", "answers": ["neocortex"] },
+            { "question_type": "summary_completion", "question_number": 38, "prompt": "While slow-wave sleep supports factual recall and spatial ______, REM sleep connects ideas creatively.", "answers": ["orientation"] },
+            { "question_type": "summary_completion", "question_number": 39, "prompt": "Chronic lack of sleep harms hippocampal ______ even before drowsiness is felt.", "answers": ["plasticity"] },
+            { "question_type": "summary_completion", "question_number": 40, "prompt": "All-nighters create an ______ of productivity while lowering reasoning performance.", "answers": ["illusion"] }
           ]
         }
       ]
@@ -268,18 +607,9 @@
           "title": "Part 1 - Daily Routine & Technology",
           "group_order": 1,
           "questions": [
-            {
-              "question_type": "part1",
-              "question_number": 1,
-              "prompt": "Do you prefer studying or working in the morning or in the evening? Why?",
-              "max_score": 9.0
-            },
-            {
-              "question_type": "part1",
-              "question_number": 2,
-              "prompt": "How often do you use apps or online tools to organise your schedule?",
-              "max_score": 9.0
-            }
+            { "question_type": "part1", "question_number": 1, "prompt": "Do you prefer studying or working in the morning or in the evening? Why?", "max_score": 9.0 },
+            { "question_type": "part1", "question_number": 2, "prompt": "How often do you use apps or online tools to organise your schedule?", "max_score": 9.0 },
+            { "question_type": "part1", "question_number": 3, "prompt": "What kind of new technology has made your daily routine easier recently?", "max_score": 9.0 }
           ]
         },
         {
@@ -290,7 +620,7 @@
           "questions": [
             {
               "question_type": "part2",
-              "question_number": 3,
+              "question_number": 4,
               "prompt": "Speak about the practical skill described on the cue card.",
               "max_score": 9.0,
               "extra_data": { "prep_seconds": 60, "speak_seconds": 120 }
@@ -301,18 +631,10 @@
           "title": "Part 3 - Learning & Lifelong Skills",
           "group_order": 3,
           "questions": [
-            {
-              "question_type": "part3",
-              "question_number": 4,
-              "prompt": "Why do you think some adults find it harder to learn new practical skills than younger people?",
-              "max_score": 9.0
-            },
-            {
-              "question_type": "part3",
-              "question_number": 5,
-              "prompt": "Should schools focus more on vocational skills alongside academic subjects? Why or why not?",
-              "max_score": 9.0
-            }
+            { "question_type": "part3", "question_number": 5, "prompt": "Why do you think some adults find it harder to learn new practical skills than younger people?", "max_score": 9.0 },
+            { "question_type": "part3", "question_number": 6, "prompt": "Should schools focus more on vocational skills alongside academic subjects? Why or why not?", "max_score": 9.0 },
+            { "question_type": "part3", "question_number": 7, "prompt": "How has online video content changed the way people teach themselves new abilities?", "max_score": 9.0 },
+            { "question_type": "part3", "question_number": 8, "prompt": "Which practical skills do you think will become most valuable in the workplace over the next decade?", "max_score": 9.0 }
           ]
         }
       ]

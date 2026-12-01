@@ -136,6 +136,10 @@ INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_
 SELECT @sg1_id, @qt_part1, 3, 'Do you prefer spending weekends indoors or outdoors? Why?', 9.00, JSON_OBJECT('recommended_seconds', 30)
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg1_id AND question_number = 3);
 
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
+SELECT @sg1_id, @qt_part1, 4, 'Has the environment in your neighbourhood changed much in recent years?', 9.00, JSON_OBJECT('recommended_seconds', 30)
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg1_id AND question_number = 4);
+
 -- 5. Group 2: Speaking Part 2 (Question 4)
 INSERT INTO question_groups (
     section_id, passage_id, title, instructions, group_order
@@ -160,10 +164,10 @@ SET @sg2_id = (
 );
 
 INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
-SELECT @sg2_id, @qt_part2, 4, 'Describe a natural place you enjoyed visiting based on the cue card.', 9.00, JSON_OBJECT('prep_seconds', 60, 'speak_seconds', 120)
-WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg2_id AND question_number = 4);
+SELECT @sg2_id, @qt_part2, 5, 'Describe a natural place you enjoyed visiting based on the cue card.', 9.00, JSON_OBJECT('prep_seconds', 60, 'speak_seconds', 120)
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg2_id AND question_number = 5);
 
--- 6. Group 3: Speaking Part 3 (Questions 5-7)
+-- 6. Group 3: Speaking Part 3 (Questions 6-9)
 INSERT INTO question_groups (
     section_id, passage_id, title, instructions, group_order
 )
@@ -187,15 +191,19 @@ SET @sg3_id = (
 );
 
 INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
-SELECT @sg3_id, @qt_part3, 5, 'Why do people living in large cities often want to travel to natural areas on holiday?', 9.00, JSON_OBJECT('recommended_seconds', 45)
-WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg3_id AND question_number = 5);
-
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
-SELECT @sg3_id, @qt_part3, 6, 'How can tourism negatively affect fragile natural environments?', 9.00, JSON_OBJECT('recommended_seconds', 45)
+SELECT @sg3_id, @qt_part3, 6, 'Why do people living in large cities often want to travel to natural areas on holiday?', 9.00, JSON_OBJECT('recommended_seconds', 45)
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg3_id AND question_number = 6);
 
 INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
-SELECT @sg3_id, @qt_part3, 7, 'Should governments limit the number of visitors to national parks? Why or why not?', 9.00, JSON_OBJECT('recommended_seconds', 45)
+SELECT @sg3_id, @qt_part3, 7, 'How can tourism negatively affect fragile natural environments?', 9.00, JSON_OBJECT('recommended_seconds', 45)
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg3_id AND question_number = 7);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
+SELECT @sg3_id, @qt_part3, 8, 'Should governments limit the number of visitors to national parks? Why or why not?', 9.00, JSON_OBJECT('recommended_seconds', 45)
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg3_id AND question_number = 8);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score, extra_data)
+SELECT @sg3_id, @qt_part3, 9, 'In what ways can schools encourage young people to care more about nature conservation?', 9.00, JSON_OBJECT('recommended_seconds', 45)
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @sg3_id AND question_number = 9);
 
 COMMIT;

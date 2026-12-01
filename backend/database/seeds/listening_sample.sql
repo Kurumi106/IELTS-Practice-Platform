@@ -34,7 +34,7 @@ SELECT
     @listening_skill_id,
     1,
     'Listening Practice - Section 1',
-    'Listen to the recording and answer Questions 1-5.',
+    'Listen to the recordings and answer Questions 1-10.',
     1800
 WHERE NOT EXISTS (
     SELECT 1 FROM test_sections
@@ -212,5 +212,115 @@ INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensiti
 SELECT q.id, 'B', 1, 0 FROM questions q
 WHERE q.group_id = @lg2_id AND q.question_number = 5
   AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'B');
+
+-- 6. Passage 2: Museum Volunteer Briefing (Questions 6-10)
+INSERT INTO passages (
+    section_id,
+    title,
+    content_type,
+    content_text,
+    media_url,
+    transcript,
+    duration_seconds
+)
+SELECT
+    @listening_section_id,
+    'City History Museum Volunteer Briefing',
+    'audio',
+    NULL,
+    '/uploads/listening/museum-briefing-practice.wav',
+    'Coordinator: Welcome to the City History Museum volunteer briefing. All weekend volunteers should arrive at the East Gate by 8:45 AM to collect their security badges. Lunch vouchers are provided for shifts longer than five hours, and the staff lounge is located on the second floor next to the photography gallery. Please note that flash photography is strictly prohibited inside the medieval manuscripts room.',
+    90
+WHERE NOT EXISTS (
+    SELECT 1 FROM passages
+    WHERE section_id = @listening_section_id
+      AND title = 'City History Museum Volunteer Briefing'
+);
+
+SET @listening_passage2_id = (
+    SELECT id FROM passages
+    WHERE section_id = @listening_section_id
+      AND title = 'City History Museum Volunteer Briefing'
+    LIMIT 1
+);
+
+SET @qt_note = (
+    SELECT id FROM question_types
+    WHERE skill_id = @listening_skill_id AND code = 'note_completion'
+    LIMIT 1
+);
+
+SET @qt_short = (
+    SELECT id FROM question_types
+    WHERE skill_id = @listening_skill_id AND code = 'short_answer'
+    LIMIT 1
+);
+
+INSERT INTO question_groups (
+    section_id, passage_id, title, instructions, group_order
+)
+SELECT
+    @listening_section_id,
+    @listening_passage2_id,
+    'Questions 6-10: Museum Volunteer Notes',
+    'Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.',
+    3
+WHERE NOT EXISTS (
+    SELECT 1 FROM question_groups
+    WHERE section_id = @listening_section_id
+      AND title = 'Questions 6-10: Museum Volunteer Notes'
+);
+
+SET @lg3_id = (
+    SELECT id FROM question_groups
+    WHERE section_id = @listening_section_id
+      AND title = 'Questions 6-10: Museum Volunteer Notes'
+    LIMIT 1
+);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @lg3_id, @qt_note, 6, 'Weekend volunteers must arrive at the ______ Gate.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 6);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @lg3_id, @qt_note, 7, 'Arrival time to collect security badges: ______ AM.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 7);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @lg3_id, @qt_note, 8, 'Lunch vouchers are given for shifts over ______ hours.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 8);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @lg3_id, @qt_short, 9, 'Which gallery is next to the staff lounge?', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 9);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @lg3_id, @qt_short, 10, 'Where is flash photography strictly prohibited?', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 10);
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'East', 1, 0 FROM questions q
+WHERE q.group_id = @lg3_id AND q.question_number = 6
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'East');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, '8:45', 1, 0 FROM questions q
+WHERE q.group_id = @lg3_id AND q.question_number = 7
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = '8:45');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, '5', 1, 0 FROM questions q
+WHERE q.group_id = @lg3_id AND q.question_number = 8
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = '5');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'photography gallery', 1, 0 FROM questions q
+WHERE q.group_id = @lg3_id AND q.question_number = 9
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'photography gallery');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'medieval manuscripts room', 1, 0 FROM questions q
+WHERE q.group_id = @lg3_id AND q.question_number = 10
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'medieval manuscripts room');
 
 COMMIT;

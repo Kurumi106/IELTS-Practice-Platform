@@ -34,7 +34,7 @@ SELECT
     @reading_skill_id,
     1,
     'Reading Practice - Passage 1',
-    'Read the passage carefully and answer Questions 1-8.',
+    'Read the passage carefully and answer Questions 1-12.',
     3600
 WHERE NOT EXISTS (
     SELECT 1 FROM test_sections
@@ -284,5 +284,70 @@ INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensiti
 SELECT q.id, 'albedo', 1, 0 FROM questions q
 WHERE q.group_id = @rg3_id AND q.question_number = 8
   AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'albedo');
+
+-- 7. Group 4: Sentence Completion (Questions 9-12)
+SET @qt_sentence = (
+    SELECT id FROM question_types
+    WHERE skill_id = @reading_skill_id AND code = 'sentence_completion'
+    LIMIT 1
+);
+
+INSERT INTO question_groups (
+    section_id, passage_id, title, instructions, group_order
+)
+SELECT
+    @reading_section_id,
+    @reading_passage_id,
+    'Questions 9-12: Sentence Completion',
+    'Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.',
+    4
+WHERE NOT EXISTS (
+    SELECT 1 FROM question_groups
+    WHERE section_id = @reading_section_id
+      AND title = 'Questions 9-12: Sentence Completion'
+);
+
+SET @rg4_id = (
+    SELECT id FROM question_groups
+    WHERE section_id = @reading_section_id
+      AND title = 'Questions 9-12: Sentence Completion'
+    LIMIT 1
+);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @rg4_id, @qt_sentence, 9, 'Narrow streets bordered by high-rise buildings are referred to by climatologists as urban ______.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @rg4_id AND question_number = 9);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @rg4_id, @qt_sentence, 10, 'Dark construction materials absorb solar energy during the afternoon and emit it slowly after ______.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @rg4_id AND question_number = 10);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @rg4_id, @qt_sentence, 11, 'Expanding tree canopies helps cool streets by offering direct ______ and natural moisture exchange.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @rg4_id AND question_number = 11);
+
+INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
+SELECT @rg4_id, @qt_sentence, 12, 'Green corridors and reflective pavements can cool streets without raising ______ demand.', 1.00
+WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @rg4_id AND question_number = 12);
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'canyons', 1, 0 FROM questions q
+WHERE q.group_id = @rg4_id AND q.question_number = 9
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'canyons');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'sunset', 1, 0 FROM questions q
+WHERE q.group_id = @rg4_id AND q.question_number = 10
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'sunset');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'shade', 1, 0 FROM questions q
+WHERE q.group_id = @rg4_id AND q.question_number = 11
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'shade');
+
+INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
+SELECT q.id, 'electricity', 1, 0 FROM questions q
+WHERE q.group_id = @rg4_id AND q.question_number = 12
+  AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'electricity');
 
 COMMIT;
