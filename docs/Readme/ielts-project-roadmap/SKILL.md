@@ -3,16 +3,36 @@ name: ielts-project-roadmap
 description: >-
   Implementation roadmap the IELTS Practice Platform project.
 ---
+
+# IELTS Practice Platform — Implementation Roadmap
+
+Follow this roadmap when building, extending, or verifying phases of the IELTS Practice Platform (`f:\IELTS-Practice-Platform`). Always check `git status` and existing files before implementing a phase so completed work is not duplicated.
+
+## Current Baseline (Phases 0, 1 & 2 — Completed)
+
+* **Database (`ielts_platform.sql`)**: 16 MySQL 8.0 tables (`roles`, `users`, `skills`, `tests`, `test_sections`, `passages`, `question_groups`, `question_types`, `questions`, `question_options`, `question_answers`, `test_attempts`, `user_answers`, `attempt_scores`, `writing_submissions`, `speaking_submissions`, `submission_feedback`) with 2 roles, 4 skills, and 28 question types pre-seeded.
+* **Seeds & Media**:
+  * Idempotent JSON importer: `backend/database/scripts/importTest.js` (`npm run seed` inside `backend/`).
+  * SQL inspection helper: `backend/database/verify_tables.sql`.
+  * Sample data: `backend/database/seeds/ielts_test_01_full.json`, `tests_seed.sql`, `listening_sample.sql`, `reading_sample.sql`, `writing_sample.sql`, `speaking_sample.sql`.
+  * Static media served at `/uploads` (`backend/server.js`) from `backend/uploads/listening/*.wav` and `backend/uploads/writing/*.svg`.
+* **Existing APIs & Middleware**:
+  * `GET /api/health/db` (`backend/routes/healthRoutes.js`)
+  * `GET /api/skills` (`backend/routes/skillsRoutes.js`)
+  * `GET /api/tests` (with `?skill=&test_type=&search=`), `GET /api/tests/:id`, and `GET /api/tests/:id/content` (`backend/routes/testRoutes.js`)
+  * `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (`backend/routes/authRoutes.js`, `authController.js`, `authModel.js`)
+  * `verifyToken` & `requireRole(...roles)` (`backend/middleware/authMiddleware.js`)
+* **Frontend (`frontend/`)**: Vite + React 19 template (`frontend/src/App.jsx`); `axios` and `react-router-dom` not installed yet.
+
+---
+
 ## Phase Execution Guide
 
 ### Phase 1: Authentication & RBAC (`roles`, `users`) — Completed
 Implemented with `bcryptjs` + `jsonwebtoken` (`JWT_SECRET`, `JWT_EXPIRES_IN` in `backend/.env`), `/api/auth/{register,login,me}`, and `verifyToken`/`requireRole` middleware.
 
-### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`)
-1. Extend `GET /api/tests` in `backend/models/testModel.js` and `testController.js` to support optional query filters (`skill`, `test_type`, `search`).
-2. Add `GET /api/tests/:id/content` (or `GET /api/sections/:sectionId`) returning nested `sections -> passages -> question_groups -> questions (with question_type metadata) -> question_options`.
-3. **Security rule**: Never select or expose `question_answers` or `passages.transcript` in active test-taking endpoints.
-4. **Verify**: Confirm `GET /api/tests/1/content` returns all 4 skills (`listening`, `reading`, `writing`, `speaking`), `media_url` values resolve under `/uploads/...`, and zero answer rows are present in the payload.
+### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`) — Completed
+Implemented `?skill=`, `?test_type=`, `?search=` filters on `GET /api/tests` and nested `GET /api/tests/:id/content` excluding `question_answers` and `passages.transcript`.
 
 ### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`)
 1. Protect attempt routes with `verifyToken`; always verify `attempt.user_id === req.user.id`.
