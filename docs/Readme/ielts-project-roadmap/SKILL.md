@@ -20,6 +20,7 @@ Follow this roadmap when building, extending, or verifying phases of the IELTS P
   * `GET /api/skills` (`backend/routes/skillsRoutes.js`)
   * `GET /api/tests` (with `?skill=&test_type=&search=`), `GET /api/tests/:id`, and `GET /api/tests/:id/content` (`backend/routes/testRoutes.js`)
   * `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (`backend/routes/authRoutes.js`, `authController.js`, `authModel.js`)
+  * `GET/POST /api/attempts`, `PUT /api/attempts/:attemptId/answers`, `POST /api/attempts/:attemptId/submit`, `GET /api/attempts/:attemptId/result` (`backend/routes/attemptRoutes.js`, `attemptController.js`, `attemptModel.js`)
   * `verifyToken` & `requireRole(...roles)` (`backend/middleware/authMiddleware.js`)
 * **Frontend (`frontend/`)**: Vite + React 19 template (`frontend/src/App.jsx`); `axios` and `react-router-dom` not installed yet.
 
@@ -33,14 +34,8 @@ Implemented with `bcryptjs` + `jsonwebtoken` (`JWT_SECRET`, `JWT_EXPIRES_IN` in 
 ### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`) — Completed
 Implemented `?skill=`, `?test_type=`, `?search=` filters on `GET /api/tests` and nested `GET /api/tests/:id/content` excluding `question_answers` and `passages.transcript`.
 
-### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`)
-1. Protect attempt routes with `verifyToken`; always verify `attempt.user_id === req.user.id`.
-2. Implement `/api/attempts`:
-   * `POST /api/attempts`: start an attempt (`status = 'in_progress'`), compute `expires_at` from `tests.duration_minutes`.
-   * `PUT /api/attempts/:attemptId/answers`: upsert into `user_answers` (`unique_attempt_question`) while `status = 'in_progress'` and `NOW() <= expires_at`.
-   * `POST /api/attempts/:attemptId/submit`: mark `submitted` (or `timed_out`), grade Listening & Reading against `question_options` (`choice`) and `question_answers` (`text`, trimming whitespace and honoring `case_sensitive`), compute `raw_score`, `max_score`, and IELTS `band_score` into `attempt_scores`.
-   * `GET /api/attempts` & `GET /api/attempts/:attemptId/result`: return history, section scores, correct answers (`question_answers`), and `transcript` only after submission.
-3. **Verify**: Run an end-to-end attempt on Listening & Reading verifying draft save, submit, score calculation, and ownership check (`403` across different users).
+### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`) — Completed
+Implemented `/api/attempts` routes with ownership checks, draft answer upserts, automatic Listening/Reading grading (with `case_sensitive` support and IELTS band conversion), and post-submit result/history endpoints.
 
 ### Phase 4: Writing, Speaking & Reviewer Feedback (`writing_submissions`, `speaking_submissions`, `submission_feedback`)
 1. **Writing**: `PUT /api/attempts/:attemptId/writing/:questionId` — save `response_text` and compute `word_count` server-side.
