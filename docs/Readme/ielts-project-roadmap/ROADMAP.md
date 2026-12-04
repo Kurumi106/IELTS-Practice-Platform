@@ -10,10 +10,10 @@ description: >-
 ### Phase 1: Authentication & RBAC (`roles`, `users`) — Completed
 Implemented with `bcryptjs` + `jsonwebtoken` (`JWT_SECRET`, `JWT_EXPIRES_IN` in `backend/.env`), `/api/auth/{register,login,me}`, and `verifyToken`/`requireRole` middleware.
 
-### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`) — Completed
+### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`) 
 Implemented `?skill=`, `?test_type=`, `?search=` filters on `GET /api/tests` and nested `GET /api/tests/:id/content` excluding `question_answers` and `passages.transcript`.
 
-### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`) — Completed
+### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`) 
 Implemented `/api/attempts` routes with ownership checks, draft answer upserts, automatic Listening/Reading grading (with `case_sensitive` support and IELTS band conversion), and post-submit result/history endpoints.
 
 ### Phase 4: Writing, Speaking & Reviewer Feedback (`writing_submissions`, `speaking_submissions`, `submission_feedback`)
