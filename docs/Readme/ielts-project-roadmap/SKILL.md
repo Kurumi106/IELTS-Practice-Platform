@@ -5,27 +5,6 @@ description: >-
 ---
 
 # IELTS Practice Platform — Implementation Roadmap
-
-Follow this roadmap when building, extending, or verifying phases of the IELTS Practice Platform (`f:\IELTS-Practice-Platform`). Always check `git status` and existing files before implementing a phase so completed work is not duplicated.
-
-## Current Baseline (Phases 0, 1 & 2 — Completed)
-
-* **Database (`ielts_platform.sql`)**: 17 MySQL 8.0 tables (`roles`, `users`, `skills`, `tests`, `test_sections`, `passages`, `question_groups`, `question_types`, `questions`, `question_options`, `question_answers`, `test_attempts`, `user_answers`, `attempt_scores`, `writing_submissions`, `speaking_submissions`, `submission_feedback`) with 2 roles, 4 skills, and 28 question types pre-seeded.
-* **Seeds & Media**:
-  * Idempotent JSON importer: `backend/database/scripts/importTest.js` (`npm run seed` inside `backend/`).
-  * Sample data: `backend/database/seeds/ielts_test_01_full.json`, `listening_sample.sql`, `reading_sample.sql`, `writing_sample.sql`, `speaking_sample.sql`.
-  * Static media served at `/uploads` (`backend/server.js`) from `backend/uploads/listening/*.wav` and `backend/uploads/writing/*.svg`.
-* **Existing APIs & Middleware**:
-  * `GET /api/health/db` (`backend/routes/healthRoutes.js`)
-  * `GET /api/skills` (`backend/routes/skillsRoutes.js`)
-  * `GET /api/tests` (with `?skill=&test_type=&search=`), `GET /api/tests/:id`, and `GET /api/tests/:id/content` (`backend/routes/testRoutes.js`)
-  * `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` (`backend/routes/authRoutes.js`, `authController.js`, `authModel.js`)
-  * `GET/POST /api/attempts`, `PUT /api/attempts/:attemptId/answers`, `POST /api/attempts/:attemptId/submit`, `GET /api/attempts/:attemptId/result` (`backend/routes/attemptRoutes.js`, `attemptController.js`, `attemptModel.js`)
-  * `verifyToken` & `requireRole(...roles)` (`backend/middleware/authMiddleware.js`)
-* **Frontend (`frontend/`)**: Vite + React 19 template (`frontend/src/App.jsx`); `axios` and `react-router-dom` not installed yet.
-
----
-
 ## Phase Execution Guide
 
 ### Phase 1: Authentication & RBAC (`roles`, `users`) — Completed
