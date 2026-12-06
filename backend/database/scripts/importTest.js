@@ -3,23 +3,7 @@ const path = require("path");
 require("dotenv").config({ path: path.resolve(__dirname, "../../.env") });
 
 const db = require("../../config/database");
-
-/**
- * Load skills and question_types lookup maps from the database.
- */
-async function loadLookups(conn) {
-    const [skillRows] = await conn.query("SELECT id, code FROM skills");
-    const skillByCode = new Map(skillRows.map((row) => [row.code, row.id]));
-
-    const [typeRows] = await conn.query(
-        "SELECT id, skill_id, code FROM question_types"
-    );
-    const typeByKey = new Map(
-        typeRows.map((row) => [`${row.skill_id}:${row.code}`, row.id])
-    );
-
-    return { skillByCode, typeByKey };
-}
+const { SKILL_NAME_BY_CODE, getQuestionTypeMeta } = require("../../config/ieltsMeta");
 
 async function upsertTest(conn, testData) {
     const [existing] = await conn.query(
@@ -58,12 +42,12 @@ async function upsertTest(conn, testData) {
     return result.insertId;
 }
 
-async function upsertSection(conn, testId, skillId, sec) {
+async function upsertSection(conn, testId, skill, sec) {
     const [existing] = await conn.query(
         `SELECT id FROM test_sections
-         WHERE test_id = ? AND skill_id = ? AND section_order = ?
+         WHERE test_id = ? AND skill = ? AND section_order = ?
          LIMIT 1`,
-        [testId, skillId, sec.section_order]
+        [testId, skill, sec.section_order]
     );
 
     if (existing.length > 0) {
@@ -79,11 +63,11 @@ async function upsertSection(conn, testId, skillId, sec) {
 
     const [result] = await conn.query(
         `INSERT INTO test_sections
-         (test_id, skill_id, section_order, title, instructions, duration_seconds)
+         (test_id, skill, section_order, title, instructions, duration_seconds)
          VALUES (?, ?, ?, ?, ?, ?)`,
         [
             testId,
-            skillId,
+            skill,
             sec.section_order,
             sec.title,
             sec.instructions || null,
@@ -170,7 +154,7 @@ async function upsertQuestionGroup(conn, sectionId, passageId, group) {
     return result.insertId;
 }
 
-async function upsertQuestion(conn, groupId, questionTypeId, q) {
+async function upsertQuestion(conn, groupId, typeCode, typeMeta, q) {
     const extraData = q.extra_data ? JSON.stringify(q.extra_data) : null;
     const [existing] = await conn.query(
         `SELECT id FROM questions
@@ -183,18 +167,35 @@ async function upsertQuestion(conn, groupId, questionTypeId, q) {
         const questionId = existing[0].id;
         await conn.query(
             `UPDATE questions
-             SET question_type_id = ?, prompt = ?, max_score = ?, extra_data = ?
+             SET question_type = ?, response_mode = ?, grading_mode = ?, prompt = ?, max_score = ?, extra_data = ?
              WHERE id = ?`,
-            [questionTypeId, q.prompt, q.max_score ?? 1.0, extraData, questionId]
+            [
+                typeCode,
+                typeMeta.response_mode,
+                typeMeta.grading_mode,
+                q.prompt,
+                q.max_score ?? 1.0,
+                extraData,
+                questionId
+            ]
         );
         return questionId;
     }
 
     const [result] = await conn.query(
         `INSERT INTO questions
-         (group_id, question_type_id, question_number, prompt, max_score, extra_data)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [groupId, questionTypeId, q.question_number, q.prompt, q.max_score ?? 1.0, extraData]
+         (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score, extra_data)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+            groupId,
+            typeCode,
+            typeMeta.response_mode,
+            typeMeta.grading_mode,
+            q.question_number,
+            q.prompt,
+            q.max_score ?? 1.0,
+            extraData
+        ]
     );
     return result.insertId;
 }
@@ -247,16 +248,15 @@ async function insertMissingAnswer(conn, questionId, ans) {
     }
 }
 
-async function importSingleTest(conn, testData, lookups) {
+async function importSingleTest(conn, testData) {
     const testId = await upsertTest(conn, testData);
 
     for (const sec of testData.sections || []) {
-        const skillId = lookups.skillByCode.get(sec.skill_code);
-        if (!skillId) {
+        if (!SKILL_NAME_BY_CODE[sec.skill_code]) {
             throw new Error(`Unknown skill_code: ${sec.skill_code}`);
         }
 
-        const sectionId = await upsertSection(conn, testId, skillId, sec);
+        const sectionId = await upsertSection(conn, testId, sec.skill_code, sec);
         const passageMap = new Map();
 
         for (const passage of sec.passages || []) {
@@ -277,14 +277,20 @@ async function importSingleTest(conn, testData, lookups) {
             const groupId = await upsertQuestionGroup(conn, sectionId, passageId, group);
 
             for (const q of group.questions || []) {
-                const typeId = lookups.typeByKey.get(`${skillId}:${q.question_type}`);
-                if (!typeId) {
+                const typeMeta = getQuestionTypeMeta(q.question_type);
+                if (!typeMeta) {
                     throw new Error(
                         `Unknown question_type "${q.question_type}" for skill "${sec.skill_code}"`
                     );
                 }
 
-                const questionId = await upsertQuestion(conn, groupId, typeId, q);
+                const questionId = await upsertQuestion(
+                    conn,
+                    groupId,
+                    q.question_type,
+                    typeMeta,
+                    q
+                );
 
                 for (let i = 0; i < (q.options || []).length; i++) {
                     await upsertQuestionOption(conn, questionId, q.options[i], i);
@@ -312,11 +318,10 @@ async function main() {
     const conn = await db.getConnection();
     try {
         await conn.beginTransaction();
-        const lookups = await loadLookups(conn);
 
         const importedIds = [];
         for (const testData of tests) {
-            const id = await importSingleTest(conn, testData, lookups);
+            const id = await importSingleTest(conn, testData);
             importedIds.push({ id, title: testData.title });
         }
 

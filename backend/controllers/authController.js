@@ -20,7 +20,6 @@ const signAccessToken = (user) => {
 
 const toSafeUser = (user) => ({
     id: user.id,
-    role_id: user.role_id,
     role: user.role,
     username: user.username,
     email: user.email,
@@ -75,17 +74,9 @@ const register = async (req, res) => {
             });
         }
 
-        const defaultRole = await authModel.findRoleByName("user");
-        if (!defaultRole) {
-            return res.status(500).json({
-                status: "error",
-                message: "Default user role is not configured"
-            });
-        }
-
         const passwordHash = await bcrypt.hash(password, 10);
         const createdUser = await authModel.createUser({
-            roleId: defaultRole.id,
+            role: "user",
             username: rawUsername,
             email: rawEmail,
             passwordHash,

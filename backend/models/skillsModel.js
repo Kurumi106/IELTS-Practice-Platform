@@ -1,11 +1,7 @@
-const db = require("../config/database");
+const { SKILLS } = require("../config/ieltsMeta");
 
 const getAllSkills = async () => {
-    const [rows] = await db.query(
-        "SELECT id, code, name FROM skills ORDER BY id"
-    );
-
-    return rows;
+    return SKILLS;
 };
 
 module.exports = {

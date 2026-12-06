@@ -1,4 +1,5 @@
 const db = require("../config/database");
+const { getSkillName, getQuestionTypeMeta } = require("../config/ieltsMeta");
 
 const getPublishedTests = async (filters = {}) => {
     const conditions = ["t.status = ?"];
@@ -14,8 +15,7 @@ const getPublishedTests = async (filters = {}) => {
             `EXISTS (
                 SELECT 1
                 FROM test_sections ts
-                JOIN skills s ON ts.skill_id = s.id
-                WHERE ts.test_id = t.id AND s.code = ?
+                WHERE ts.test_id = t.id AND ts.skill = ?
             )`
         );
         params.push(filters.skill);
@@ -65,22 +65,24 @@ const getPublishedTestBase = async (id) => {
         return null;
     }
 
-    const [sections] = await db.query(
+    const [sectionRows] = await db.query(
         `SELECT
-            ts.id,
-            ts.skill_id,
-            s.code AS skill_code,
-            s.name AS skill_name,
-            ts.section_order,
-            ts.title,
-            ts.instructions,
-            ts.duration_seconds
-        FROM test_sections ts
-        JOIN skills s ON ts.skill_id = s.id
-        WHERE ts.test_id = ?
-        ORDER BY ts.section_order ASC`,
+            id,
+            skill AS skill_code,
+            section_order,
+            title,
+            instructions,
+            duration_seconds
+        FROM test_sections
+        WHERE test_id = ?
+        ORDER BY section_order ASC`,
         [id]
     );
+
+    const sections = sectionRows.map((s) => ({
+        ...s,
+        skill_name: getSkillName(s.skill_code)
+    }));
 
     return {
         ...tests[0],
@@ -155,24 +157,25 @@ const getPublishedTestContent = async (id) => {
     if (groupIds.length > 0) {
         const [questionRows] = await db.query(
             `SELECT
-                q.id,
-                q.group_id,
-                q.question_type_id,
-                qt.code AS question_type_code,
-                qt.name AS question_type_name,
-                qt.response_mode,
-                qt.grading_mode,
-                q.question_number,
-                q.prompt,
-                q.max_score,
-                q.extra_data
-            FROM questions q
-            JOIN question_types qt ON q.question_type_id = qt.id
-            WHERE q.group_id IN (?)
-            ORDER BY q.question_number ASC, q.id ASC`,
+                id,
+                group_id,
+                question_type AS question_type_code,
+                response_mode,
+                grading_mode,
+                question_number,
+                prompt,
+                max_score,
+                extra_data
+            FROM questions
+            WHERE group_id IN (?)
+            ORDER BY question_number ASC, id ASC`,
             [groupIds]
         );
-        questions = questionRows;
+        questions = questionRows.map((q) => ({
+            ...q,
+            question_type_name:
+                getQuestionTypeMeta(q.question_type_code)?.name || q.question_type_code
+        }));
 
         const questionIds = questions.map((q) => q.id);
         if (questionIds.length > 0) {

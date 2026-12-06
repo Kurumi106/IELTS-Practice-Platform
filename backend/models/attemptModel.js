@@ -1,4 +1,5 @@
 const db = require("../config/database");
+const { getSkillName } = require("../config/ieltsMeta");
 
 const normalizeText = (value, caseSensitive = false) => {
     if (value === null || value === undefined) return "";
@@ -6,9 +7,6 @@ const normalizeText = (value, caseSensitive = false) => {
     return caseSensitive ? trimmed : trimmed.toLowerCase();
 };
 
-/**
- * Convert raw score to IELTS 0.0 - 9.0 band score (scaled to a 40-point IELTS scale).
- */
 const calculateIeltsBand = (rawScore, maxScore) => {
     if (!maxScore || maxScore <= 0) return 0.0;
     const scaled = (Number(rawScore) / Number(maxScore)) * 40;
@@ -215,24 +213,17 @@ const submitAndGradeAttempt = async (attempt) => {
         );
 
         await conn.query(
-            `UPDATE writing_submissions
-             SET status = 'submitted', submitted_at = COALESCE(submitted_at, NOW())
-             WHERE attempt_id = ? AND status = 'draft'`,
-            [attempt.id]
-        );
-
-        await conn.query(
-            `UPDATE speaking_submissions
+            `UPDATE submissions
              SET status = 'submitted', submitted_at = COALESCE(submitted_at, NOW())
              WHERE attempt_id = ? AND status = 'draft'`,
             [attempt.id]
         );
 
         const [sections] = await conn.query(
-            `SELECT ts.id, ts.skill_id, s.code AS skill_code
-             FROM test_sections ts
-             JOIN skills s ON ts.skill_id = s.id
-             WHERE ts.test_id = ?`,
+            `SELECT id, skill AS skill_code
+             FROM test_sections
+             WHERE test_id = ?
+             ORDER BY section_order ASC`,
             [attempt.test_id]
         );
 
@@ -241,15 +232,12 @@ const submitAndGradeAttempt = async (attempt) => {
                 q.id,
                 q.group_id,
                 q.max_score,
-                ts.skill_id,
-                s.code AS skill_code,
-                qt.response_mode,
-                qt.grading_mode
+                ts.skill AS skill_code,
+                q.response_mode,
+                q.grading_mode
              FROM questions q
              JOIN question_groups qg ON q.group_id = qg.id
              JOIN test_sections ts ON qg.section_id = ts.id
-             JOIN skills s ON ts.skill_id = s.id
-             JOIN question_types qt ON q.question_type_id = qt.id
              WHERE ts.test_id = ?`,
             [attempt.test_id]
         );
@@ -293,9 +281,8 @@ const submitAndGradeAttempt = async (attempt) => {
 
         const skillStats = new Map();
         for (const sec of sections) {
-            if (!skillStats.has(sec.skill_id)) {
-                skillStats.set(sec.skill_id, {
-                    skill_id: sec.skill_id,
+            if (!skillStats.has(sec.skill_code)) {
+                skillStats.set(sec.skill_code, {
                     skill_code: sec.skill_code,
                     raw_score: 0,
                     max_score: 0,
@@ -306,7 +293,7 @@ const submitAndGradeAttempt = async (attempt) => {
         }
 
         for (const q of questions) {
-            const stat = skillStats.get(q.skill_id);
+            const stat = skillStats.get(q.skill_code);
             if (!stat) continue;
 
             const qMax = Number(q.max_score || 0);
@@ -341,10 +328,11 @@ const submitAndGradeAttempt = async (attempt) => {
             const bandScore = isAutoOnly
                 ? calculateIeltsBand(stat.raw_score, stat.max_score)
                 : null;
+            const gradingStatus = isAutoOnly ? "completed" : "pending";
 
             await conn.query(
                 `INSERT INTO attempt_scores
-                 (attempt_id, skill_id, raw_score, max_score, band_score, grading_status, graded_at)
+                 (attempt_id, skill, raw_score, max_score, band_score, grading_status, graded_at)
                  VALUES (?, ?, ?, ?, ?, ?, CASE WHEN ? = 'completed' THEN NOW() ELSE NULL END)
                  ON DUPLICATE KEY UPDATE
                     raw_score = VALUES(raw_score),
@@ -354,12 +342,12 @@ const submitAndGradeAttempt = async (attempt) => {
                     graded_at = VALUES(graded_at)`,
                 [
                     attempt.id,
-                    stat.skill_id,
+                    stat.skill_code,
                     isAutoOnly ? stat.raw_score : null,
                     stat.max_score,
                     bandScore,
-                    isAutoOnly ? "completed" : "pending",
-                    isAutoOnly ? "completed" : "pending"
+                    gradingStatus,
+                    gradingStatus
                 ]
             );
         }
@@ -399,30 +387,30 @@ const getUserAttempts = async (userId) => {
     }
 
     const attemptIds = attempts.map((a) => a.id);
-    const [scores] = await db.query(
+    const [scoreRows] = await db.query(
         `SELECT
-            asc_tbl.attempt_id,
-            asc_tbl.skill_id,
-            s.code AS skill_code,
-            s.name AS skill_name,
-            asc_tbl.raw_score,
-            asc_tbl.max_score,
-            asc_tbl.band_score,
-            asc_tbl.grading_status,
-            asc_tbl.graded_at
-         FROM attempt_scores asc_tbl
-         JOIN skills s ON asc_tbl.skill_id = s.id
-         WHERE asc_tbl.attempt_id IN (?)
-         ORDER BY asc_tbl.skill_id ASC`,
+            attempt_id,
+            skill AS skill_code,
+            raw_score,
+            max_score,
+            band_score,
+            grading_status,
+            graded_at
+         FROM attempt_scores
+         WHERE attempt_id IN (?)
+         ORDER BY FIELD(skill, 'listening', 'reading', 'writing', 'speaking')`,
         [attemptIds]
     );
 
     const scoresByAttempt = new Map();
-    for (const sc of scores) {
+    for (const sc of scoreRows) {
         if (!scoresByAttempt.has(sc.attempt_id)) {
             scoresByAttempt.set(sc.attempt_id, []);
         }
-        scoresByAttempt.get(sc.attempt_id).push(sc);
+        scoresByAttempt.get(sc.attempt_id).push({
+            ...sc,
+            skill_name: getSkillName(sc.skill_code)
+        });
     }
 
     return attempts.map((a) => ({
@@ -437,38 +425,40 @@ const getAttemptResult = async (attemptId) => {
         return null;
     }
 
-    const [scores] = await db.query(
+    const [scoreRows] = await db.query(
         `SELECT
-            asc_tbl.skill_id,
-            s.code AS skill_code,
-            s.name AS skill_name,
-            asc_tbl.raw_score,
-            asc_tbl.max_score,
-            asc_tbl.band_score,
-            asc_tbl.grading_status,
-            asc_tbl.feedback,
-            asc_tbl.graded_at
-         FROM attempt_scores asc_tbl
-         JOIN skills s ON asc_tbl.skill_id = s.id
-         WHERE asc_tbl.attempt_id = ?
-         ORDER BY asc_tbl.skill_id ASC`,
+            skill AS skill_code,
+            raw_score,
+            max_score,
+            band_score,
+            grading_status,
+            feedback,
+            graded_at
+         FROM attempt_scores
+         WHERE attempt_id = ?
+         ORDER BY FIELD(skill, 'listening', 'reading', 'writing', 'speaking')`,
         [attemptId]
     );
+    const scores = scoreRows.map((sc) => ({
+        ...sc,
+        skill_name: getSkillName(sc.skill_code)
+    }));
 
-    const [sections] = await db.query(
+    const [sectionRows] = await db.query(
         `SELECT
-            ts.id,
-            ts.skill_id,
-            s.code AS skill_code,
-            s.name AS skill_name,
-            ts.section_order,
-            ts.title
-         FROM test_sections ts
-         JOIN skills s ON ts.skill_id = s.id
-         WHERE ts.test_id = ?
-         ORDER BY ts.section_order ASC`,
+            id,
+            skill AS skill_code,
+            section_order,
+            title
+         FROM test_sections
+         WHERE test_id = ?
+         ORDER BY section_order ASC`,
         [attempt.test_id]
     );
+    const sections = sectionRows.map((s) => ({
+        ...s,
+        skill_name: getSkillName(s.skill_code)
+    }));
 
     const sectionIds = sections.map((s) => s.id);
     let passages = [];
@@ -476,8 +466,8 @@ const getAttemptResult = async (attemptId) => {
     let questions = [];
     let correctAnswers = [];
     let userAnswers = [];
-    let writingSubMap = new Map();
-    let speakingSubMap = new Map();
+    const writingSubMap = new Map();
+    const speakingSubMap = new Map();
 
     if (sectionIds.length > 0) {
         const [passageRows] = await db.query(
@@ -502,18 +492,17 @@ const getAttemptResult = async (attemptId) => {
         if (groupIds.length > 0) {
             const [questionRows] = await db.query(
                 `SELECT
-                    q.id,
-                    q.group_id,
-                    qt.code AS question_type_code,
-                    qt.response_mode,
-                    qt.grading_mode,
-                    q.question_number,
-                    q.prompt,
-                    q.max_score
-                 FROM questions q
-                 JOIN question_types qt ON q.question_type_id = qt.id
-                 WHERE q.group_id IN (?)
-                 ORDER BY q.question_number ASC, q.id ASC`,
+                    id,
+                    group_id,
+                    question_type AS question_type_code,
+                    response_mode,
+                    grading_mode,
+                    question_number,
+                    prompt,
+                    max_score
+                 FROM questions
+                 WHERE group_id IN (?)
+                 ORDER BY question_number ASC, id ASC`,
                 [groupIds]
             );
             questions = questionRows;
@@ -545,85 +534,59 @@ const getAttemptResult = async (attemptId) => {
                 );
                 userAnswers = uaRows;
 
-                const [writingRows] = await db.query(
+                const [subRows] = await db.query(
                     `SELECT
-                        ws.id,
-                        ws.question_id,
-                        ws.response_text,
-                        ws.word_count,
-                        ws.status,
-                        ws.submitted_at,
-                        sf.overall_band AS feedback_overall_band,
-                        sf.criterion_scores AS feedback_criterion_scores,
-                        sf.comments AS feedback_comments,
-                        sf.created_at AS feedback_created_at
-                     FROM writing_submissions ws
-                     LEFT JOIN submission_feedback sf ON sf.writing_submission_id = ws.id
-                     WHERE ws.attempt_id = ?`,
+                        id,
+                        question_id,
+                        submission_type,
+                        response_text,
+                        word_count,
+                        audio_url,
+                        transcript,
+                        duration_seconds,
+                        status,
+                        submitted_at,
+                        overall_band,
+                        criterion_scores,
+                        comments,
+                        reviewed_at
+                     FROM submissions
+                     WHERE attempt_id = ?`,
                     [attemptId]
-                );
-                writingSubMap = new Map(
-                    writingRows.map((w) => [
-                        w.question_id,
-                        {
-                            id: w.id,
-                            response_text: w.response_text,
-                            word_count: w.word_count,
-                            status: w.status,
-                            submitted_at: w.submitted_at,
-                            feedback:
-                                w.feedback_overall_band !== null
-                                    ? {
-                                          overall_band: w.feedback_overall_band,
-                                          criterion_scores: w.feedback_criterion_scores,
-                                          comments: w.feedback_comments,
-                                          created_at: w.feedback_created_at
-                                      }
-                                    : null
-                        }
-                    ])
                 );
 
-                const [speakingRows] = await db.query(
-                    `SELECT
-                        ss.id,
-                        ss.question_id,
-                        ss.audio_url,
-                        ss.transcript,
-                        ss.duration_seconds,
-                        ss.status,
-                        ss.submitted_at,
-                        sf.overall_band AS feedback_overall_band,
-                        sf.criterion_scores AS feedback_criterion_scores,
-                        sf.comments AS feedback_comments,
-                        sf.created_at AS feedback_created_at
-                     FROM speaking_submissions ss
-                     LEFT JOIN submission_feedback sf ON sf.speaking_submission_id = ss.id
-                     WHERE ss.attempt_id = ?`,
-                    [attemptId]
-                );
-                speakingSubMap = new Map(
-                    speakingRows.map((s) => [
-                        s.question_id,
-                        {
-                            id: s.id,
-                            audio_url: s.audio_url,
-                            transcript: s.transcript,
-                            duration_seconds: s.duration_seconds,
-                            status: s.status,
-                            submitted_at: s.submitted_at,
-                            feedback:
-                                s.feedback_overall_band !== null
-                                    ? {
-                                          overall_band: s.feedback_overall_band,
-                                          criterion_scores: s.feedback_criterion_scores,
-                                          comments: s.feedback_comments,
-                                          created_at: s.feedback_created_at
-                                      }
-                                    : null
-                        }
-                    ])
-                );
+                for (const sub of subRows) {
+                    const feedback =
+                        sub.overall_band !== null
+                            ? {
+                                  overall_band: sub.overall_band,
+                                  criterion_scores: sub.criterion_scores,
+                                  comments: sub.comments,
+                                  reviewed_at: sub.reviewed_at
+                              }
+                            : null;
+
+                    if (sub.submission_type === "writing") {
+                        writingSubMap.set(sub.question_id, {
+                            id: sub.id,
+                            response_text: sub.response_text,
+                            word_count: sub.word_count,
+                            status: sub.status,
+                            submitted_at: sub.submitted_at,
+                            feedback
+                        });
+                    } else {
+                        speakingSubMap.set(sub.question_id, {
+                            id: sub.id,
+                            audio_url: sub.audio_url,
+                            transcript: sub.transcript,
+                            duration_seconds: sub.duration_seconds,
+                            status: sub.status,
+                            submitted_at: sub.submitted_at,
+                            feedback
+                        });
+                    }
+                }
             }
         }
     }

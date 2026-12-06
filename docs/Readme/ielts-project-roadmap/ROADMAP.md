@@ -7,7 +7,7 @@ description: >-
 # IELTS Practice Platform — Implementation Roadmap
 ## Phase Execution Guide
 
-### Phase 1: Authentication & RBAC (`roles`, `users`) — Completed
+### Phase 1: Authentication & RBAC (`users` with `role` ENUM) — Completed
 Implemented with `bcryptjs` + `jsonwebtoken` (`JWT_SECRET`, `JWT_EXPIRES_IN` in `backend/.env`), `/api/auth/{register,login,me}`, and `verifyToken`/`requireRole` middleware.
 
 ### Phase 2: Test Content API (`passages`, `question_groups`, `questions`, `question_options`) 
@@ -16,7 +16,7 @@ Implemented `?skill=`, `?test_type=`, `?search=` filters on `GET /api/tests` and
 ### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`) 
 Implemented `/api/attempts` routes with ownership checks, draft answer upserts, automatic Listening/Reading grading (with `case_sensitive` support and IELTS band conversion), and post-submit result/history endpoints.
 
-### Phase 4: Writing, Speaking & Reviewer Feedback (`writing_submissions`, `speaking_submissions`, `submission_feedback`) — Completed
+### Phase 4: Writing, Speaking & Reviewer Feedback (`submissions`) — Completed
 Implemented Writing response + server-side `word_count`, Speaking audio upload via `multer` (`backend/uploads/speaking/`), and admin review queue + feedback grading updating `attempt_scores`.
 
 ### Phase 5: Student Frontend (`frontend/`)

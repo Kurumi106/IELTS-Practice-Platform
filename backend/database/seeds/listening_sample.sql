@@ -1,6 +1,5 @@
 START TRANSACTION;
 
--- 1. Đảm bảo có test 'IELTS Listening Practice 01'
 INSERT INTO tests (title, description, test_type, duration_minutes, status)
 SELECT
     'IELTS Listening Practice 01',
@@ -16,50 +15,30 @@ SET @listening_test_id = (
     SELECT id FROM tests WHERE title = 'IELTS Listening Practice 01' LIMIT 1
 );
 
-SET @listening_skill_id = (
-    SELECT id FROM skills WHERE code = 'listening' LIMIT 1
-);
-
--- 2. Tạo Test Section cho Listening Practice 01
 INSERT INTO test_sections (
-    test_id,
-    skill_id,
-    section_order,
-    title,
-    instructions,
-    duration_seconds
+    test_id, skill, section_order, title, instructions, duration_seconds
 )
 SELECT
     @listening_test_id,
-    @listening_skill_id,
+    'listening',
     1,
     'Listening Practice - Section 1',
     'Listen to the recordings and answer Questions 1-10.',
     1800
 WHERE NOT EXISTS (
     SELECT 1 FROM test_sections
-    WHERE test_id = @listening_test_id
-      AND skill_id = @listening_skill_id
-      AND section_order = 1
+    WHERE test_id = @listening_test_id AND skill = 'listening' AND section_order = 1
 );
 
 SET @listening_section_id = (
     SELECT id FROM test_sections
-    WHERE test_id = @listening_test_id
-      AND skill_id = @listening_skill_id
-      AND section_order = 1
+    WHERE test_id = @listening_test_id AND skill = 'listening' AND section_order = 1
     LIMIT 1
 );
 
--- 3. Tạo Passage Audio mẫu
+-- Passage 1: Sports Club Membership Enquiry
 INSERT INTO passages (
-    section_id,
-    title,
-    content_type,
-    content_text,
-    media_url,
-    transcript,
-    duration_seconds
+    section_id, title, content_type, content_text, media_url, transcript, duration_seconds
 )
 SELECT
     @listening_section_id,
@@ -77,33 +56,17 @@ Receptionist: Yes, members get two hours of free parking in the underground car 
     120
 WHERE NOT EXISTS (
     SELECT 1 FROM passages
-    WHERE section_id = @listening_section_id
-      AND title = 'Sports Club Membership Enquiry'
+    WHERE section_id = @listening_section_id AND title = 'Sports Club Membership Enquiry'
 );
 
 SET @listening_passage_id = (
     SELECT id FROM passages
-    WHERE section_id = @listening_section_id
-      AND title = 'Sports Club Membership Enquiry'
+    WHERE section_id = @listening_section_id AND title = 'Sports Club Membership Enquiry'
     LIMIT 1
 );
 
-SET @qt_form = (
-    SELECT id FROM question_types
-    WHERE skill_id = @listening_skill_id AND code = 'form_completion'
-    LIMIT 1
-);
-
-SET @qt_mc = (
-    SELECT id FROM question_types
-    WHERE skill_id = @listening_skill_id AND code = 'multiple_choice'
-    LIMIT 1
-);
-
--- 4. Group 1: Form Completion (Questions 1-3)
-INSERT INTO question_groups (
-    section_id, passage_id, title, instructions, group_order
-)
+-- Group 1: Form Completion (Questions 1-3)
+INSERT INTO question_groups (section_id, passage_id, title, instructions, group_order)
 SELECT
     @listening_section_id,
     @listening_passage_id,
@@ -112,27 +75,25 @@ SELECT
     1
 WHERE NOT EXISTS (
     SELECT 1 FROM question_groups
-    WHERE section_id = @listening_section_id
-      AND title = 'Questions 1-3: Membership Form'
+    WHERE section_id = @listening_section_id AND title = 'Questions 1-3: Membership Form'
 );
 
 SET @lg1_id = (
     SELECT id FROM question_groups
-    WHERE section_id = @listening_section_id
-      AND title = 'Questions 1-3: Membership Form'
+    WHERE section_id = @listening_section_id AND title = 'Questions 1-3: Membership Form'
     LIMIT 1
 );
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg1_id, @qt_form, 1, 'Applicant surname: ______', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg1_id, 'form_completion', 'text', 'automatic', 1, 'Applicant surname: ______', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg1_id AND question_number = 1);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg1_id, @qt_form, 2, 'Postcode: ______', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg1_id, 'form_completion', 'text', 'automatic', 2, 'Postcode: ______', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg1_id AND question_number = 2);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg1_id, @qt_form, 3, 'Monthly fee: £______', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg1_id, 'form_completion', 'text', 'automatic', 3, 'Monthly fee: £______', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg1_id AND question_number = 3);
 
 INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
@@ -150,10 +111,8 @@ SELECT q.id, '45', 1, 0 FROM questions q
 WHERE q.group_id = @lg1_id AND q.question_number = 3
   AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = '45');
 
--- 5. Group 2: Multiple Choice (Questions 4-5)
-INSERT INTO question_groups (
-    section_id, passage_id, title, instructions, group_order
-)
+-- Group 2: Multiple Choice (Questions 4-5)
+INSERT INTO question_groups (section_id, passage_id, title, instructions, group_order)
 SELECT
     @listening_section_id,
     @listening_passage_id,
@@ -162,23 +121,21 @@ SELECT
     2
 WHERE NOT EXISTS (
     SELECT 1 FROM question_groups
-    WHERE section_id = @listening_section_id
-      AND title = 'Questions 4-5: Membership Details'
+    WHERE section_id = @listening_section_id AND title = 'Questions 4-5: Membership Details'
 );
 
 SET @lg2_id = (
     SELECT id FROM question_groups
-    WHERE section_id = @listening_section_id
-      AND title = 'Questions 4-5: Membership Details'
+    WHERE section_id = @listening_section_id AND title = 'Questions 4-5: Membership Details'
     LIMIT 1
 );
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg2_id, @qt_mc, 4, 'When does the customer want his membership to start?', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg2_id, 'multiple_choice', 'choice', 'automatic', 4, 'When does the customer want his membership to start?', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg2_id AND question_number = 4);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg2_id, @qt_mc, 5, 'How long can members park for free in the underground car park?', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg2_id, 'multiple_choice', 'choice', 'automatic', 5, 'How long can members park for free in the underground car park?', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg2_id AND question_number = 5);
 
 INSERT INTO question_options (question_id, option_key, option_text, sort_order)
@@ -213,15 +170,9 @@ SELECT q.id, 'B', 1, 0 FROM questions q
 WHERE q.group_id = @lg2_id AND q.question_number = 5
   AND NOT EXISTS (SELECT 1 FROM question_answers a WHERE a.question_id = q.id AND a.answer_text = 'B');
 
--- 6. Passage 2: Museum Volunteer Briefing (Questions 6-10)
+-- Passage 2: City History Museum Volunteer Briefing (Questions 6-10)
 INSERT INTO passages (
-    section_id,
-    title,
-    content_type,
-    content_text,
-    media_url,
-    transcript,
-    duration_seconds
+    section_id, title, content_type, content_text, media_url, transcript, duration_seconds
 )
 SELECT
     @listening_section_id,
@@ -233,32 +184,16 @@ SELECT
     90
 WHERE NOT EXISTS (
     SELECT 1 FROM passages
-    WHERE section_id = @listening_section_id
-      AND title = 'City History Museum Volunteer Briefing'
+    WHERE section_id = @listening_section_id AND title = 'City History Museum Volunteer Briefing'
 );
 
 SET @listening_passage2_id = (
     SELECT id FROM passages
-    WHERE section_id = @listening_section_id
-      AND title = 'City History Museum Volunteer Briefing'
+    WHERE section_id = @listening_section_id AND title = 'City History Museum Volunteer Briefing'
     LIMIT 1
 );
 
-SET @qt_note = (
-    SELECT id FROM question_types
-    WHERE skill_id = @listening_skill_id AND code = 'note_completion'
-    LIMIT 1
-);
-
-SET @qt_short = (
-    SELECT id FROM question_types
-    WHERE skill_id = @listening_skill_id AND code = 'short_answer'
-    LIMIT 1
-);
-
-INSERT INTO question_groups (
-    section_id, passage_id, title, instructions, group_order
-)
+INSERT INTO question_groups (section_id, passage_id, title, instructions, group_order)
 SELECT
     @listening_section_id,
     @listening_passage2_id,
@@ -267,35 +202,33 @@ SELECT
     3
 WHERE NOT EXISTS (
     SELECT 1 FROM question_groups
-    WHERE section_id = @listening_section_id
-      AND title = 'Questions 6-10: Museum Volunteer Notes'
+    WHERE section_id = @listening_section_id AND title = 'Questions 6-10: Museum Volunteer Notes'
 );
 
 SET @lg3_id = (
     SELECT id FROM question_groups
-    WHERE section_id = @listening_section_id
-      AND title = 'Questions 6-10: Museum Volunteer Notes'
+    WHERE section_id = @listening_section_id AND title = 'Questions 6-10: Museum Volunteer Notes'
     LIMIT 1
 );
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg3_id, @qt_note, 6, 'Weekend volunteers must arrive at the ______ Gate.', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg3_id, 'note_completion', 'text', 'automatic', 6, 'Weekend volunteers must arrive at the ______ Gate.', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 6);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg3_id, @qt_note, 7, 'Arrival time to collect security badges: ______ AM.', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg3_id, 'note_completion', 'text', 'automatic', 7, 'Arrival time to collect security badges: ______ AM.', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 7);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg3_id, @qt_note, 8, 'Lunch vouchers are given for shifts over ______ hours.', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg3_id, 'note_completion', 'text', 'automatic', 8, 'Lunch vouchers are given for shifts over ______ hours.', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 8);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg3_id, @qt_short, 9, 'Which gallery is next to the staff lounge?', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg3_id, 'short_answer', 'text', 'automatic', 9, 'Which gallery is next to the staff lounge?', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 9);
 
-INSERT INTO questions (group_id, question_type_id, question_number, prompt, max_score)
-SELECT @lg3_id, @qt_short, 10, 'Where is flash photography strictly prohibited?', 1.00
+INSERT INTO questions (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+SELECT @lg3_id, 'short_answer', 'text', 'automatic', 10, 'Where is flash photography strictly prohibited?', 1.00
 WHERE NOT EXISTS (SELECT 1 FROM questions WHERE group_id = @lg3_id AND question_number = 10);
 
 INSERT INTO question_answers (question_id, answer_text, is_primary, case_sensitive)
