@@ -16,13 +16,8 @@ Implemented `?skill=`, `?test_type=`, `?search=` filters on `GET /api/tests` and
 ### Phase 3: Test Attempts & Auto-Grading (`test_attempts`, `user_answers`, `attempt_scores`) 
 Implemented `/api/attempts` routes with ownership checks, draft answer upserts, automatic Listening/Reading grading (with `case_sensitive` support and IELTS band conversion), and post-submit result/history endpoints.
 
-### Phase 4: Writing, Speaking & Reviewer Feedback (`writing_submissions`, `speaking_submissions`, `submission_feedback`)
-1. **Writing**: `PUT /api/attempts/:attemptId/writing/:questionId` — save `response_text` and compute `word_count` server-side.
-2. **Speaking**: Configure `multer` into `backend/uploads/speaking/` (validate audio MIME type and size limit). Add `POST /api/attempts/:attemptId/speaking/:questionId` saving `audio_url` and `duration_seconds`.
-3. **Reviewer / Admin grading**:
-   * `GET /api/admin/submissions` (protected by `requireRole('admin')`): list pending Writing/Speaking submissions.
-   * `POST /api/admin/submissions/:type/:id/feedback`: store `overall_band`, `criterion_scores` JSON, `comments` in `submission_feedback`, mark submission `reviewed`, and update `attempt_scores`.
-4. **Verify**: Submit a Writing essay and a Speaking audio upload, then submit reviewer feedback and confirm `attempt_scores` updates.
+### Phase 4: Writing, Speaking & Reviewer Feedback (`writing_submissions`, `speaking_submissions`, `submission_feedback`) — Completed
+Implemented Writing response + server-side `word_count`, Speaking audio upload via `multer` (`backend/uploads/speaking/`), and admin review queue + feedback grading updating `attempt_scores`.
 
 ### Phase 5: Student Frontend (`frontend/`)
 1. Install `axios` and `react-router-dom` in `frontend/`. Create `src/api/axiosClient.js` targeting `http://localhost:5000/api` with JWT header interceptor.

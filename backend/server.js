@@ -9,6 +9,7 @@ const skillsRoutes = require("./routes/skillsRoutes");
 const testRoutes = require("./routes/testRoutes");
 const authRoutes = require("./routes/authRoutes");
 const attemptRoutes = require("./routes/attemptRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use("/api/skills", skillsRoutes);
 app.use("/api/tests", testRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/attempts", attemptRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Khởi động Server
 const PORT = process.env.PORT || 5000;

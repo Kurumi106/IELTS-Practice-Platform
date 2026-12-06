@@ -214,6 +214,20 @@ const submitAndGradeAttempt = async (attempt) => {
             [finalStatus, attempt.id]
         );
 
+        await conn.query(
+            `UPDATE writing_submissions
+             SET status = 'submitted', submitted_at = COALESCE(submitted_at, NOW())
+             WHERE attempt_id = ? AND status = 'draft'`,
+            [attempt.id]
+        );
+
+        await conn.query(
+            `UPDATE speaking_submissions
+             SET status = 'submitted', submitted_at = COALESCE(submitted_at, NOW())
+             WHERE attempt_id = ? AND status = 'draft'`,
+            [attempt.id]
+        );
+
         const [sections] = await conn.query(
             `SELECT ts.id, ts.skill_id, s.code AS skill_code
              FROM test_sections ts
@@ -462,6 +476,8 @@ const getAttemptResult = async (attemptId) => {
     let questions = [];
     let correctAnswers = [];
     let userAnswers = [];
+    let writingSubMap = new Map();
+    let speakingSubMap = new Map();
 
     if (sectionIds.length > 0) {
         const [passageRows] = await db.query(
@@ -528,6 +544,86 @@ const getAttemptResult = async (attemptId) => {
                     [attemptId]
                 );
                 userAnswers = uaRows;
+
+                const [writingRows] = await db.query(
+                    `SELECT
+                        ws.id,
+                        ws.question_id,
+                        ws.response_text,
+                        ws.word_count,
+                        ws.status,
+                        ws.submitted_at,
+                        sf.overall_band AS feedback_overall_band,
+                        sf.criterion_scores AS feedback_criterion_scores,
+                        sf.comments AS feedback_comments,
+                        sf.created_at AS feedback_created_at
+                     FROM writing_submissions ws
+                     LEFT JOIN submission_feedback sf ON sf.writing_submission_id = ws.id
+                     WHERE ws.attempt_id = ?`,
+                    [attemptId]
+                );
+                writingSubMap = new Map(
+                    writingRows.map((w) => [
+                        w.question_id,
+                        {
+                            id: w.id,
+                            response_text: w.response_text,
+                            word_count: w.word_count,
+                            status: w.status,
+                            submitted_at: w.submitted_at,
+                            feedback:
+                                w.feedback_overall_band !== null
+                                    ? {
+                                          overall_band: w.feedback_overall_band,
+                                          criterion_scores: w.feedback_criterion_scores,
+                                          comments: w.feedback_comments,
+                                          created_at: w.feedback_created_at
+                                      }
+                                    : null
+                        }
+                    ])
+                );
+
+                const [speakingRows] = await db.query(
+                    `SELECT
+                        ss.id,
+                        ss.question_id,
+                        ss.audio_url,
+                        ss.transcript,
+                        ss.duration_seconds,
+                        ss.status,
+                        ss.submitted_at,
+                        sf.overall_band AS feedback_overall_band,
+                        sf.criterion_scores AS feedback_criterion_scores,
+                        sf.comments AS feedback_comments,
+                        sf.created_at AS feedback_created_at
+                     FROM speaking_submissions ss
+                     LEFT JOIN submission_feedback sf ON sf.speaking_submission_id = ss.id
+                     WHERE ss.attempt_id = ?`,
+                    [attemptId]
+                );
+                speakingSubMap = new Map(
+                    speakingRows.map((s) => [
+                        s.question_id,
+                        {
+                            id: s.id,
+                            audio_url: s.audio_url,
+                            transcript: s.transcript,
+                            duration_seconds: s.duration_seconds,
+                            status: s.status,
+                            submitted_at: s.submitted_at,
+                            feedback:
+                                s.feedback_overall_band !== null
+                                    ? {
+                                          overall_band: s.feedback_overall_band,
+                                          criterion_scores: s.feedback_criterion_scores,
+                                          comments: s.feedback_comments,
+                                          created_at: s.feedback_created_at
+                                      }
+                                    : null
+                        }
+                    ])
+                );
             }
         }
     }
@@ -552,6 +648,8 @@ const getAttemptResult = async (attemptId) => {
         questionsByGroup.get(q.group_id).push({
             ...q,
             user_answer: ua,
+            writing_submission: writingSubMap.get(q.id) || null,
+            speaking_submission: speakingSubMap.get(q.id) || null,
             is_correct: ua ? Boolean(ua.is_correct) : q.grading_mode === "automatic" ? false : null,
             score_awarded: ua ? Number(ua.score_awarded) : 0,
             correct_answers: correctMap.get(q.id) || []
