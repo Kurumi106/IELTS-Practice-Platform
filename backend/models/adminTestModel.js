@@ -20,6 +20,8 @@ const getAllTestsForAdmin = async () => {
             t.created_at,
             t.updated_at,
             (SELECT COUNT(*) FROM test_sections ts WHERE ts.test_id = t.id) AS section_count,
+            (SELECT GROUP_CONCAT(DISTINCT ts.skill ORDER BY ts.section_order SEPARATOR ',')
+             FROM test_sections ts WHERE ts.test_id = t.id) AS skills,
             (SELECT COUNT(*)
              FROM questions q
              JOIN question_groups qg ON q.group_id = qg.id

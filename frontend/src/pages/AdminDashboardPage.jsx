@@ -30,6 +30,8 @@ export default function AdminDashboardPage() {
 
     // Admin tests state
     const [tests, setTests] = useState([]);
+    const [testBankTab, setTestBankTab] = useState("full");
+    const [testSkillFilter, setTestSkillFilter] = useState("");
     const [newTitle, setNewTitle] = useState("");
     const [newDesc, setNewDesc] = useState("");
     const [newType, setNewType] = useState("skill_practice");
@@ -427,15 +429,61 @@ export default function AdminDashboardPage() {
                 </div>
             )}
 
-            {isAdmin && activeTab === "tests" && (
+            {isAdmin && activeTab === "tests" && (() => {
+                const fullTests = tests.filter((item) => item.test_type === "full");
+                const skillTests = tests.filter((item) => item.test_type !== "full");
+                const visibleTests =
+                    testBankTab === "full"
+                        ? fullTests
+                        : skillTests.filter((item) => {
+                              if (!testSkillFilter) return true;
+                              const skillList = (item.skills || "").split(",").map((s) => s.trim());
+                              return skillList.includes(testSkillFilter);
+                          });
+
+                return (
                 <div className="form-stack">
+                    <div className="toolbar" style={{ flexWrap: "wrap", gap: "12px" }}>
+                        <div className="segmented" role="tablist">
+                            <button
+                                type="button"
+                                className={`segmented-item${testBankTab === "full" ? " active" : ""}`}
+                                onClick={() => setTestBankTab("full")}
+                            >
+                                {t("testBankFullTab")} ({fullTests.length})
+                            </button>
+                            <button
+                                type="button"
+                                className={`segmented-item${testBankTab === "skill_practice" ? " active" : ""}`}
+                                onClick={() => setTestBankTab("skill_practice")}
+                            >
+                                {t("testBankSkillTab")} ({skillTests.length})
+                            </button>
+                        </div>
+
+                        {testBankTab === "skill_practice" && (
+                            <select
+                                className="select"
+                                style={{ width: "auto" }}
+                                value={testSkillFilter}
+                                onChange={(e) => setTestSkillFilter(e.target.value)}
+                            >
+                                <option value="">{t("testBankAllSkills")}</option>
+                                <option value="listening">Listening</option>
+                                <option value="reading">Reading</option>
+                                <option value="writing">Writing</option>
+                                <option value="speaking">Speaking</option>
+                            </select>
+                        )}
+                    </div>
+
                     <div className="table-wrap">
                         <table className="data-table">
                             <thead>
                                 <tr>
                                     <th>ID</th>
                                     <th>Title</th>
-                                    <th>Type</th>
+                                    <th>Skills</th>
                                     <th>Questions</th>
                                     <th>Attempts</th>
                                     <th>{t("testStatusLabel")}</th>
@@ -443,38 +491,46 @@ export default function AdminDashboardPage() {
                                 </tr>
                             </thead>
                             <tbody>
-                                {tests.map((item) => (
-                                    <tr key={item.id}>
-                                        <td className="tabular">{item.id}</td>
-                                        <td>
-                                            <strong>{item.title}</strong>
-                                        </td>
-                                        <td>{item.test_type}</td>
-                                        <td className="tabular">{item.question_count}</td>
-                                        <td className="tabular">{item.attempt_count}</td>
-                                        <td>
-                                            <select
-                                                className="select"
-                                                style={{ width: "auto" }}
-                                                value={item.status}
-                                                onChange={(e) => handleStatusChange(item.id, e.target.value)}
-                                            >
-                                                <option value="draft">draft</option>
-                                                <option value="published">published</option>
-                                                <option value="archived">archived</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <button
-                                                type="button"
-                                                className="btn btn-danger btn-sm"
-                                                onClick={() => handleDeleteTest(item)}
-                                            >
-                                                {t("deleteTestBtn")}
-                                            </button>
+                                {visibleTests.length === 0 ? (
+                                    <tr>
+                                        <td colSpan={7} style={{ color: "var(--text-muted)" }}>
+                                            {t("testBankEmpty")}
                                         </td>
                                     </tr>
-                                ))}
+                                ) : (
+                                    visibleTests.map((item) => (
+                                        <tr key={item.id}>
+                                            <td className="tabular">{item.id}</td>
+                                            <td>
+                                                <strong>{item.title}</strong>
+                                            </td>
+                                            <td>{item.skills || "—"}</td>
+                                            <td className="tabular">{item.question_count}</td>
+                                            <td className="tabular">{item.attempt_count}</td>
+                                            <td>
+                                                <select
+                                                    className="select"
+                                                    style={{ width: "auto" }}
+                                                    value={item.status}
+                                                    onChange={(e) => handleStatusChange(item.id, e.target.value)}
+                                                >
+                                                    <option value="draft">draft</option>
+                                                    <option value="published">published</option>
+                                                    <option value="archived">archived</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger btn-sm"
+                                                    onClick={() => handleDeleteTest(item)}
+                                                >
+                                                    {t("deleteTestBtn")}
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))
+                                )}
                             </tbody>
                         </table>
                     </div>
@@ -572,7 +628,8 @@ export default function AdminDashboardPage() {
                         </div>
                     </div>
                 </div>
-            )}
+                );
+            })()}
         </div>
     );
 }
