@@ -263,20 +263,20 @@ export default function AdminDashboardPage() {
                         <table className="data-table">
                             <thead>
                                 <tr>
-                                    <th>Student</th>
-                                    <th>Test</th>
-                                    <th>Type</th>
-                                    <th>Q#</th>
-                                    <th>Status</th>
-                                    <th>Band</th>
-                                    <th>Action</th>
+                                    <th>{t("colStudent")}</th>
+                                    <th>{t("colTest")}</th>
+                                    <th>{t("colType")}</th>
+                                    <th>{t("colQuestion")}</th>
+                                    <th>{t("colStatus")}</th>
+                                    <th>{t("colBand")}</th>
+                                    <th>{t("colAction")}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {submissions.length === 0 ? (
                                     <tr>
                                         <td colSpan={7} style={{ color: "var(--text-muted)" }}>
-                                            No submissions found.
+                                            {t("noSubmissionsFound")}
                                         </td>
                                     </tr>
                                 ) : (
@@ -300,7 +300,7 @@ export default function AdminDashboardPage() {
                                                     className="btn btn-secondary btn-sm"
                                                     onClick={() => openSubmission(sub)}
                                                 >
-                                                    Grade
+                                                    {t("gradeActionBtn")}
                                                 </button>
                                             </td>
                                         </tr>
@@ -420,7 +420,7 @@ export default function AdminDashboardPage() {
                                         className="btn btn-secondary btn-sm"
                                         onClick={() => setSelectedSub(null)}
                                     >
-                                        Cancel
+                                        {t("cancelBtn")}
                                     </button>
                                 </div>
                             </form>
@@ -482,12 +482,12 @@ export default function AdminDashboardPage() {
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>Title</th>
-                                    <th>Skills</th>
-                                    <th>Questions</th>
-                                    <th>Attempts</th>
+                                    <th>{t("colTitle")}</th>
+                                    <th>{t("colSkills")}</th>
+                                    <th>{t("colQuestions")}</th>
+                                    <th>{t("colAttempts")}</th>
                                     <th>{t("testStatusLabel")}</th>
-                                    <th>Action</th>
+                                    <th>{t("colAction")}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -511,12 +511,13 @@ export default function AdminDashboardPage() {
                                                 <select
                                                     className="select"
                                                     style={{ width: "auto" }}
+                                                    aria-label={t("testStatusLabel")}
                                                     value={item.status}
                                                     onChange={(e) => handleStatusChange(item.id, e.target.value)}
                                                 >
-                                                    <option value="draft">draft</option>
-                                                    <option value="published">published</option>
-                                                    <option value="archived">archived</option>
+                                                    <option value="draft">{t("statusDraft")}</option>
+                                                    <option value="published">{t("statusPublished")}</option>
+                                                    <option value="archived">{t("statusArchived")}</option>
                                                 </select>
                                             </td>
                                             <td>
