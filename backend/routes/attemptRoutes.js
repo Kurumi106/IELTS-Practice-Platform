@@ -8,7 +8,8 @@ const {
     saveAnswers,
     submitAttempt,
     getMyAttempts,
-    getAttemptResult
+    getAttemptResult,
+    getAttemptDraft
 } = require("../controllers/attemptController");
 const {
     saveWritingSubmission,
@@ -19,6 +20,7 @@ router.use(verifyToken);
 
 router.get("/", getMyAttempts);
 router.post("/", startAttempt);
+router.get("/:attemptId", getAttemptDraft);
 router.put("/:attemptId/answers", saveAnswers);
 router.put("/:attemptId/writing/:questionId", saveWritingSubmission);
 router.post(

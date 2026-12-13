@@ -1,0 +1,70 @@
+{
+  "title": "Listening Practice: Museum & Sports Club",
+  "description": "Focused Listening practice covering Form Completion, Multiple Choice, and Note Completion.",
+  "test_type": "skill_practice",
+  "duration_minutes": 20,
+  "status": "published",
+  "sections": [
+    {
+      "skill_code": "listening",
+      "section_order": 1,
+      "title": "Listening Practice",
+      "instructions": "Listen to both recordings and answer Questions 1-10.",
+      "duration_seconds": 1200,
+      "passages": [
+        {
+          "title": "Museum Volunteer Briefing",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/museum-briefing-practice.wav",
+          "transcript": "Curator: Welcome to the Maritime Museum volunteer orientation. Our main exhibition hall opens at 9:30 AM, and volunteers should arrive 15 minutes early at the West Gate. Please store bags in the basement lockers before reporting to the information desk. On Saturdays, guided gallery tours begin on the hour from 11 AM until 3 PM.",
+          "duration_seconds": 100
+        },
+        {
+          "title": "Campus Library Orientation",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/campus-library-tour-part2.wav",
+          "transcript": "Guide: Welcome everyone to the City University Main Library orientation. Today I will briefly introduce our opening hours and new facilities. During term time, the ground floor study zone is open 24 hours a day, while the rare books archive on the third floor closes at 6 PM. To borrow laptops or quiet study pods, please remember to bring your student ID card rather than a paper library pass. Finally, our free academic writing workshops take place every Wednesday afternoon in Room 204.",
+          "duration_seconds": 90
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Museum Volunteer Briefing",
+          "title": "Part 1 - Maritime Museum Briefing (Questions 1-5)",
+          "instructions": "Answer Questions 1-5 based on the museum briefing.",
+          "group_order": 1,
+          "questions": [
+            { "question_type": "note_completion", "question_number": 1, "prompt": "Museum name: ______ Museum", "answers": ["Maritime"] },
+            { "question_type": "note_completion", "question_number": 2, "prompt": "Volunteers must arrive at the ______ Gate.", "answers": ["West"] },
+            { "question_type": "note_completion", "question_number": 3, "prompt": "Bags should be placed in the ______ lockers.", "answers": ["basement"] },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 4,
+              "prompt": "Where do volunteers report after storing their bags?",
+              "options": [
+                { "option_key": "A", "option_text": "The exhibition hall" },
+                { "option_key": "B", "option_text": "The information desk" },
+                { "option_key": "C", "option_text": "The curator office" }
+              ],
+              "answers": ["B"]
+            },
+            { "question_type": "note_completion", "question_number": 5, "prompt": "Saturday guided tours run from 11 AM until ______ PM.", "answers": ["3"] }
+          ]
+        },
+        {
+          "passage_title": "Campus Library Orientation",
+          "title": "Part 2 - University Library Tour (Questions 6-10)",
+          "instructions": "Answer Questions 6-10 based on the library orientation.",
+          "group_order": 2,
+          "questions": [
+            { "question_type": "form_completion", "question_number": 6, "prompt": "Ground floor study zone opening hours: ______ hours", "answers": ["24"] },
+            { "question_type": "form_completion", "question_number": 7, "prompt": "Rare books archive floor: ______ floor", "answers": [{ "answer_text": "third", "is_primary": true }, { "answer_text": "3rd", "is_primary": false }] },
+            { "question_type": "form_completion", "question_number": 8, "prompt": "Archive closing time: ______ PM", "answers": ["6"] },
+            { "question_type": "form_completion", "question_number": 9, "prompt": "Required card to borrow laptops: student ______ card", "answers": ["ID"] },
+            { "question_type": "form_completion", "question_number": 10, "prompt": "Academic writing workshops room: Room ______", "answers": ["204"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

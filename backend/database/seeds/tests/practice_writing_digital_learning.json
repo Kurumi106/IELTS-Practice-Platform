@@ -1,0 +1,61 @@
+{
+  "title": "Writing Practice: Digital Learning & Broadband Access",
+  "description": "Writing practice test with Task 1 chart analysis and Task 2 essay (max 1000 words per task).",
+  "test_type": "skill_practice",
+  "duration_minutes": 60,
+  "status": "published",
+  "sections": [
+    {
+      "skill_code": "writing",
+      "section_order": 1,
+      "title": "Writing Practice",
+      "instructions": "Complete Task 1 and Task 2 within 60 minutes.",
+      "duration_seconds": 3600,
+      "passages": [
+        {
+          "title": "Task 1 - Internet Usage Trends",
+          "content_type": "image",
+          "content_text": "The chart compares household internet usage across three age groups between 2015 and 2025.",
+          "media_url": "/uploads/writing/task1-internet-usage-chart.svg"
+        },
+        {
+          "title": "Task 2 - Remote University Courses",
+          "content_type": "text",
+          "content_text": "Many universities now offer full degree programs online so students do not need to attend lectures in person. Do the advantages of online university education outweigh the disadvantages?"
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Task 1 - Internet Usage Trends",
+          "title": "Writing Task 1",
+          "instructions": "Write at least 150 words.",
+          "group_order": 1,
+          "questions": [
+            {
+              "question_type": "task1_general",
+              "question_number": 1,
+              "prompt": "Summarise the main trends shown in the internet usage chart and make comparisons where relevant.",
+              "max_score": 9.0,
+              "extra_data": { "min_words": 150 }
+            }
+          ]
+        },
+        {
+          "passage_title": "Task 2 - Remote University Courses",
+          "title": "Writing Task 2",
+          "instructions": "Write at least 250 words.",
+          "group_order": 2,
+          "questions": [
+            {
+              "question_type": "task2_essay",
+              "question_number": 2,
+              "prompt": "Do the advantages of online university education outweigh the disadvantages?",
+              "max_score": 9.0,
+              "extra_data": { "min_words": 250 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

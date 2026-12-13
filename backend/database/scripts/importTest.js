@@ -4,6 +4,7 @@ require("dotenv").config({ path: path.resolve(__dirname, "../../.env") });
 
 const db = require("../../config/database");
 const { SKILL_NAME_BY_CODE, getQuestionTypeMeta } = require("../../config/ieltsMeta");
+const { validateTestPayload, collectJsonFiles } = require("./validateTestJson");
 
 async function upsertTest(conn, testData) {
     const [existing] = await conn.query(
@@ -306,27 +307,58 @@ async function importSingleTest(conn, testData) {
     return testId;
 }
 
-async function main() {
-    const inputPath = process.argv[2]
-        ? path.resolve(process.cwd(), process.argv[2])
-        : path.resolve(__dirname, "../seeds/ielts_test_01_full.json");
+function resolveSeedFiles(arg) {
+    if (arg) {
+        return collectJsonFiles(arg);
+    }
 
-    const raw = fs.readFileSync(inputPath, "utf8");
-    const payload = JSON.parse(raw);
-    const tests = Array.isArray(payload) ? payload : [payload];
+    const defaultFiles = [];
+    const mainSeed = path.resolve(__dirname, "../seeds/ielts_test_01_full.json");
+    if (fs.existsSync(mainSeed)) {
+        defaultFiles.push(mainSeed);
+    }
+    const testsDir = path.resolve(__dirname, "../seeds/tests");
+    if (fs.existsSync(testsDir)) {
+        defaultFiles.push(...collectJsonFiles(testsDir));
+    }
+    return defaultFiles;
+}
+
+async function main() {
+    const files = resolveSeedFiles(process.argv[2]);
+    if (files.length === 0) {
+        console.error("No JSON seed files found.");
+        process.exitCode = 1;
+        await db.end();
+        return;
+    }
+
+    const allTests = [];
+    for (const file of files) {
+        const raw = fs.readFileSync(file, "utf8");
+        const payload = JSON.parse(raw);
+        const validationErrors = validateTestPayload(payload, { checkMediaFiles: true });
+        if (validationErrors.length > 0) {
+            throw new Error(
+                `Validation failed for ${path.basename(file)}:\n - ${validationErrors.join("\n - ")}`
+            );
+        }
+        const tests = Array.isArray(payload) ? payload : [payload];
+        allTests.push(...tests);
+    }
 
     const conn = await db.getConnection();
     try {
         await conn.beginTransaction();
 
         const importedIds = [];
-        for (const testData of tests) {
+        for (const testData of allTests) {
             const id = await importSingleTest(conn, testData);
             importedIds.push({ id, title: testData.title });
         }
 
         await conn.commit();
-        console.log("Seeded tests successfully:", importedIds);
+        console.log(`Seeded ${importedIds.length} test(s) successfully:`, importedIds);
     } catch (error) {
         await conn.rollback();
         console.error("Failed to seed tests:", error.message);
@@ -337,4 +369,10 @@ async function main() {
     }
 }
 
-main();
+if (require.main === module) {
+    main();
+}
+
+module.exports = {
+    importSingleTest
+};

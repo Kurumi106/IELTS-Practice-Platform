@@ -1,0 +1,51 @@
+{
+  "title": "Speaking Practice: Hometown, Work & Technology",
+  "description": "Full 3-part IELTS Speaking practice test with audio upload for teacher grading.",
+  "test_type": "skill_practice",
+  "duration_minutes": 15,
+  "status": "published",
+  "sections": [
+    {
+      "skill_code": "speaking",
+      "section_order": 1,
+      "title": "Speaking Practice",
+      "instructions": "Record your answer for each part and upload your audio recording.",
+      "duration_seconds": 900,
+      "passages": [
+        {
+          "title": "Speaking Topic Sheet",
+          "content_type": "text",
+          "content_text": "Part 1: Hometown & neighborhood.\nPart 2: A piece of technology that saves you time.\nPart 3: Automation and future employment."
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Speaking Topic Sheet",
+          "title": "Speaking Parts 1-3",
+          "instructions": "Upload an audio response for each part.",
+          "group_order": 1,
+          "questions": [
+            {
+              "question_type": "part1",
+              "question_number": 1,
+              "prompt": "Part 1: What do you like most about the area where you live, and has it changed much in recent years?",
+              "max_score": 9.0
+            },
+            {
+              "question_type": "part2",
+              "question_number": 2,
+              "prompt": "Part 2: Describe a piece of technology or app that saves you time. You should say what it is, how often you use it, and explain how it helps you.",
+              "max_score": 9.0
+            },
+            {
+              "question_type": "part3",
+              "question_number": 3,
+              "prompt": "Part 3: Which types of jobs are most likely to be transformed by automation over the next decade?",
+              "max_score": 9.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

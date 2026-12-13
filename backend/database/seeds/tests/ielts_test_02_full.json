@@ -1,0 +1,267 @@
+{
+  "title": "IELTS Test 02",
+  "description": "Full IELTS practice test covering Listening, Reading, Writing (2 tasks), and Speaking (3 parts)",
+  "test_type": "full",
+  "duration_minutes": 165,
+  "status": "published",
+  "sections": [
+    {
+      "skill_code": "listening",
+      "section_order": 1,
+      "title": "Listening Test",
+      "instructions": "Listen to the recordings and answer Questions 1-10.",
+      "duration_seconds": 1800,
+      "passages": [
+        {
+          "title": "Sports Club Membership - Part 1",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/sports-club-membership.wav",
+          "transcript": "Staff: Good afternoon, Riverside Sports Club. How may I assist you?\nMember: Hi, I would like to register for a monthly gym and swimming membership.\nStaff: Sure. We offer an off-peak pass for 45 pounds per month, or an all-day pass for 65 pounds.\nMember: I work until 5 PM, so I need the all-day pass.\nStaff: No problem. Your induction session is scheduled for Tuesday at 6:30 PM in Studio B. Please bring clean indoor trainers.",
+          "duration_seconds": 120
+        },
+        {
+          "title": "Museum Volunteer Briefing - Part 2",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/museum-briefing-practice.wav",
+          "transcript": "Curator: Welcome to the Maritime Museum volunteer orientation. Our main exhibition hall opens at 9:30 AM, and volunteers should arrive 15 minutes early at the West Gate. Please store bags in the basement lockers before reporting to the information desk. On Saturdays, guided gallery tours begin on the hour from 11 AM until 3 PM.",
+          "duration_seconds": 100
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Sports Club Membership - Part 1",
+          "title": "Part 1 - Club Registration (Questions 1-5)",
+          "instructions": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "group_order": 1,
+          "questions": [
+            { "question_type": "form_completion", "question_number": 1, "prompt": "Club name: ______ Sports Club", "answers": ["Riverside"] },
+            { "question_type": "form_completion", "question_number": 2, "prompt": "Off-peak monthly fee: ______ pounds", "answers": ["45"] },
+            { "question_type": "form_completion", "question_number": 3, "prompt": "Chosen membership: ______ pass", "answers": [{ "answer_text": "all-day", "is_primary": true }, { "answer_text": "all day", "is_primary": false }] },
+            { "question_type": "form_completion", "question_number": 4, "prompt": "Induction day: ______", "answers": ["Tuesday"] },
+            { "question_type": "form_completion", "question_number": 5, "prompt": "Location of induction: Studio ______", "answers": ["B"] }
+          ]
+        },
+        {
+          "passage_title": "Museum Volunteer Briefing - Part 2",
+          "title": "Part 2 - Volunteer Orientation (Questions 6-10)",
+          "instructions": "Choose the correct letter, A, B, or C, or complete the note.",
+          "group_order": 2,
+          "questions": [
+            {
+              "question_type": "multiple_choice",
+              "question_number": 6,
+              "prompt": "When should volunteers arrive at the West Gate?",
+              "options": [
+                { "option_key": "A", "option_text": "9:15 AM" },
+                { "option_key": "B", "option_text": "9:30 AM" },
+                { "option_key": "C", "option_text": "11:00 AM" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 7,
+              "prompt": "Where should volunteers store their bags?",
+              "options": [
+                { "option_key": "A", "option_text": "At the information desk" },
+                { "option_key": "B", "option_text": "In the basement lockers" },
+                { "option_key": "C", "option_text": "Near the West Gate" }
+              ],
+              "answers": ["B"]
+            },
+            { "question_type": "note_completion", "question_number": 8, "prompt": "Main hall opening time: ______ AM", "answers": ["9:30"] },
+            { "question_type": "note_completion", "question_number": 9, "prompt": "First Saturday tour starts at: ______ AM", "answers": ["11"] },
+            { "question_type": "note_completion", "question_number": 10, "prompt": "Last Saturday tour starts at: ______ PM", "answers": ["3"] }
+          ]
+        }
+      ]
+    },
+    {
+      "skill_code": "reading",
+      "section_order": 2,
+      "title": "Reading Test",
+      "instructions": "Read the passage below and answer Questions 1-10.",
+      "duration_seconds": 3600,
+      "passages": [
+        {
+          "title": "Ocean Plastic Recovery Initiatives",
+          "content_type": "text",
+          "content_text": "Paragraph A: Marine plastic pollution has grown into one of the most visible environmental challenges of the twenty-first century. Coastal cities generate a substantial proportion of mismanaged waste, which enters rivers and eventually accumulates in oceanic gyres.\n\nParagraph B: In response, several engineering teams have deployed floating barriers designed to concentrate surface debris using natural ocean currents rather than fuel-powered vessels. Once collected, the plastic is transported ashore for sorting and mechanical recycling.\n\nParagraph C: However, marine biologists caution that surface cleanup alone cannot restore deep-sea ecosystems. Microplastics, formed when larger items break down under sunlight and wave action, sink below the surface and enter the marine food web. Consequently, policy experts emphasize upstream measures such as packaging redesign, deposit-return schemes, and municipal waste collection.",
+          "transcript": null
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Ocean Plastic Recovery Initiatives",
+          "title": "Questions 1-5: True / False / Not Given",
+          "instructions": "Do the following statements agree with the information in the passage?",
+          "group_order": 1,
+          "questions": [
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 1,
+              "prompt": "Rivers carry plastic waste from coastal cities into oceanic gyres.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["TRUE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 2,
+              "prompt": "Floating barriers rely on diesel engines to chase plastic across the ocean.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["FALSE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 3,
+              "prompt": "Collected ocean plastic is burned in offshore incinerators.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["FALSE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 4,
+              "prompt": "Sunlight and waves contribute to the formation of microplastics.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["TRUE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 5,
+              "prompt": "Deposit-return schemes have already eliminated plastic bags in Europe.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["NOT GIVEN"]
+            }
+          ]
+        },
+        {
+          "passage_title": "Ocean Plastic Recovery Initiatives",
+          "title": "Questions 6-10: Summary Completion",
+          "instructions": "Complete the summary using ONE WORD ONLY from the passage for each answer.",
+          "group_order": 2,
+          "questions": [
+            { "question_type": "summary_completion", "question_number": 6, "prompt": "Floating barriers use natural ocean ______ to gather surface debris.", "answers": ["currents"] },
+            { "question_type": "summary_completion", "question_number": 7, "prompt": "After collection, debris is taken ashore for sorting and mechanical ______.", "answers": ["recycling"] },
+            { "question_type": "summary_completion", "question_number": 8, "prompt": "Tiny fragments known as ______ sink below the water surface.", "answers": ["microplastics"] },
+            { "question_type": "summary_completion", "question_number": 9, "prompt": "These fragments eventually enter the marine ______ web.", "answers": ["food"] },
+            { "question_type": "summary_completion", "question_number": 10, "prompt": "Policy experts recommend improving municipal ______ collection.", "answers": ["waste"] }
+          ]
+        }
+      ]
+    },
+    {
+      "skill_code": "writing",
+      "section_order": 3,
+      "title": "Writing Test",
+      "instructions": "Complete both Writing tasks. Maximum 1000 words per task.",
+      "duration_seconds": 3600,
+      "passages": [
+        {
+          "title": "Task 1 - Glass Recycling Process",
+          "content_type": "image",
+          "content_text": "The diagram illustrates the stages involved in recycling used glass bottles into new glass products.",
+          "media_url": "/uploads/writing/task1-glass-recycling-process.svg"
+        },
+        {
+          "title": "Task 2 - Public Transport Investment",
+          "content_type": "text",
+          "content_text": "Some people believe governments should spend more money on railways and public buses rather than building new highways for private cars. To what extent do you agree or disagree?"
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Task 1 - Glass Recycling Process",
+          "title": "Writing Task 1",
+          "instructions": "Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+          "group_order": 1,
+          "questions": [
+            {
+              "question_type": "task1_general",
+              "question_number": 1,
+              "prompt": "Summarise the glass recycling process shown in the diagram.",
+              "max_score": 9.0,
+              "extra_data": { "min_words": 150 }
+            }
+          ]
+        },
+        {
+          "passage_title": "Task 2 - Public Transport Investment",
+          "title": "Writing Task 2",
+          "instructions": "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+          "group_order": 2,
+          "questions": [
+            {
+              "question_type": "task2_essay",
+              "question_number": 2,
+              "prompt": "To what extent do you agree or disagree that governments should prioritize public transport over new highways?",
+              "max_score": 9.0,
+              "extra_data": { "min_words": 250 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "skill_code": "speaking",
+      "section_order": 4,
+      "title": "Speaking Test",
+      "instructions": "Record your spoken response for each part and upload the audio.",
+      "duration_seconds": 900,
+      "passages": [
+        {
+          "title": "Speaking Prompt Card",
+          "content_type": "text",
+          "content_text": "Part 1: Daily habits and reading preferences.\nPart 2: Describe a practical skill you learned outside school.\nPart 3: Lifelong learning and workplace training."
+        }
+      ],
+      "question_groups": [
+        {
+          "passage_title": "Speaking Prompt Card",
+          "title": "Speaking Parts 1-3",
+          "instructions": "Answer clearly and naturally for each part.",
+          "group_order": 1,
+          "questions": [
+            {
+              "question_type": "part1",
+              "question_number": 1,
+              "prompt": "Part 1: Do you prefer reading printed books or digital articles, and why?",
+              "max_score": 9.0
+            },
+            {
+              "question_type": "part2",
+              "question_number": 2,
+              "prompt": "Part 2: Describe a practical skill you learned outside school. You should say what the skill is, how you learned it, and why it is useful to you.",
+              "max_score": 9.0
+            },
+            {
+              "question_type": "part3",
+              "question_number": 3,
+              "prompt": "Part 3: How important is continuous training for employees in rapidly changing industries?",
+              "max_score": 9.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

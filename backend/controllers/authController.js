@@ -76,7 +76,7 @@ const register = async (req, res) => {
 
         const passwordHash = await bcrypt.hash(password, 10);
         const createdUser = await authModel.createUser({
-            role: "user",
+            role: "student",
             username: rawUsername,
             email: rawEmail,
             passwordHash,

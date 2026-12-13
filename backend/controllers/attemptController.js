@@ -223,10 +223,30 @@ const getAttemptResult = async (req, res) => {
     }
 };
 
+const getAttemptDraft = async (req, res) => {
+    try {
+        const attempt = await loadOwnedAttempt(req, res, req.params.attemptId);
+        if (!attempt) return;
+
+        const draftState = await attemptModel.getAttemptDraftState(attempt.id);
+        res.status(200).json({
+            status: "success",
+            data: draftState
+        });
+    } catch (error) {
+        console.error("Get attempt draft error:", error.message);
+        res.status(500).json({
+            status: "error",
+            message: "Cannot retrieve attempt state"
+        });
+    }
+};
+
 module.exports = {
     startAttempt,
     saveAnswers,
     submitAttempt,
     getMyAttempts,
-    getAttemptResult
+    getAttemptResult,
+    getAttemptDraft
 };

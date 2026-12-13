@@ -85,6 +85,13 @@ const saveWritingSubmission = async (req, res) => {
         const trimmed = responseText.trim();
         const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
 
+        if (wordCount > 1000) {
+            return res.status(400).json({
+                status: "error",
+                message: "Writing response must not exceed 1000 words"
+            });
+        }
+
         const saved = await submissionModel.upsertWritingSubmission({
             attemptId: attempt.id,
             questionId: question.id,

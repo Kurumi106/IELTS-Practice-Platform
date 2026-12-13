@@ -45,7 +45,7 @@ const findDuplicateUser = async (username, email) => {
     return rows[0] || null;
 };
 
-const createUser = async ({ role = "user", username, email, passwordHash, fullName }) => {
+const createUser = async ({ role = "student", username, email, passwordHash, fullName }) => {
     const [result] = await db.query(
         `INSERT INTO users (role, username, email, password_hash, full_name)
          VALUES (?, ?, ?, ?, ?)`,

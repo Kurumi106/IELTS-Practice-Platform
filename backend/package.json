@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "seed": "node database/scripts/importTest.js"
+    "seed": "node database/scripts/importTest.js",
+    "seed:validate": "node database/scripts/validateTestJson.js database/seeds",
+    "seed:batch": "node database/scripts/importTest.js database/seeds/tests"
   },
   "keywords": [],
   "author": "",

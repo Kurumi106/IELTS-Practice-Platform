@@ -639,6 +639,35 @@ const getAttemptResult = async (attemptId) => {
     };
 };
 
+const getAttemptDraftState = async (attemptId) => {
+    const attempt = await findAttemptById(attemptId);
+    if (!attempt) {
+        return null;
+    }
+
+    const [answers] = await db.query(
+        `SELECT question_id, selected_option_id, answer_text, response_data, answered_at
+         FROM user_answers
+         WHERE attempt_id = ?
+         ORDER BY question_id ASC`,
+        [attemptId]
+    );
+
+    const [submissions] = await db.query(
+        `SELECT question_id, submission_type, response_text, word_count, audio_url, duration_seconds, status, submitted_at
+         FROM submissions
+         WHERE attempt_id = ?
+         ORDER BY question_id ASC`,
+        [attemptId]
+    );
+
+    return {
+        attempt,
+        answers,
+        submissions
+    };
+};
+
 module.exports = {
     calculateIeltsBand,
     getPublishedTestForAttempt,
@@ -647,5 +676,6 @@ module.exports = {
     saveDraftAnswers,
     submitAndGradeAttempt,
     getUserAttempts,
-    getAttemptResult
+    getAttemptResult,
+    getAttemptDraftState
 };
