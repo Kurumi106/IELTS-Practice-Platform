@@ -248,10 +248,145 @@ const deleteAdminTest = async (req, res) => {
     }
 };
 
+const getAdminTestEditor = async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (!isPositiveInt(id)) {
+            return res.status(400).json({ status: "error", message: "Invalid test ID" });
+        }
+
+        const data = await adminTestModel.getTestEditorData(Number(id));
+        if (!data) {
+            return res.status(404).json({ status: "error", message: "Test not found" });
+        }
+
+        res.status(200).json({ status: "success", data });
+    } catch (error) {
+        console.error("Get admin test editor error:", error.message);
+        res.status(500).json({ status: "error", message: "Cannot load test editor" });
+    }
+};
+
+const createAdminQuestion = async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (!isPositiveInt(id)) {
+            return res.status(400).json({ status: "error", message: "Invalid test ID" });
+        }
+
+        const sectionId = Number(req.body.section_id);
+        const groupId = req.body.group_id ? Number(req.body.group_id) : null;
+        const questionNumber = Number(req.body.question_number);
+        const questionType = typeof req.body.question_type === "string" ? req.body.question_type.trim() : "";
+        const prompt = typeof req.body.prompt === "string" ? req.body.prompt.trim() : "";
+        const maxScore = req.body.max_score !== undefined ? Number(req.body.max_score) : 1.0;
+
+        if (!Number.isInteger(sectionId) || sectionId <= 0) {
+            return res.status(400).json({ status: "error", message: "Valid section_id is required" });
+        }
+        if (!Number.isInteger(questionNumber) || questionNumber <= 0) {
+            return res.status(400).json({ status: "error", message: "question_number must be a positive integer" });
+        }
+        if (!questionType || !prompt) {
+            return res.status(400).json({ status: "error", message: "question_type and prompt are required" });
+        }
+
+        const created = await adminTestModel.createQuestionInTest({
+            testId: Number(id),
+            sectionId,
+            groupId,
+            questionType,
+            questionNumber,
+            prompt,
+            maxScore: Number.isFinite(maxScore) ? maxScore : 1.0,
+            options: Array.isArray(req.body.options) ? req.body.options : [],
+            answers: Array.isArray(req.body.answers) ? req.body.answers : []
+        });
+
+        if (!created) {
+            return res.status(404).json({ status: "error", message: "Section not found in this test" });
+        }
+
+        res.status(201).json({ status: "success", data: created });
+    } catch (error) {
+        if (error.message.startsWith("Unknown ") || error.message.includes("not found")) {
+            return res.status(400).json({ status: "error", message: error.message });
+        }
+        console.error("Create admin question error:", error.message);
+        res.status(500).json({ status: "error", message: "Cannot create question" });
+    }
+};
+
+const updateAdminQuestion = async (req, res) => {
+    try {
+        const { questionId } = req.params;
+        if (!isPositiveInt(questionId)) {
+            return res.status(400).json({ status: "error", message: "Invalid question ID" });
+        }
+
+        const questionNumber = Number(req.body.question_number);
+        const questionType = typeof req.body.question_type === "string" ? req.body.question_type.trim() : "";
+        const prompt = typeof req.body.prompt === "string" ? req.body.prompt.trim() : "";
+        const maxScore = req.body.max_score !== undefined ? Number(req.body.max_score) : 1.0;
+
+        if (!Number.isInteger(questionNumber) || questionNumber <= 0) {
+            return res.status(400).json({ status: "error", message: "question_number must be a positive integer" });
+        }
+        if (!questionType || !prompt) {
+            return res.status(400).json({ status: "error", message: "question_type and prompt are required" });
+        }
+
+        const updated = await adminTestModel.updateQuestionById({
+            questionId: Number(questionId),
+            questionType,
+            questionNumber,
+            prompt,
+            maxScore: Number.isFinite(maxScore) ? maxScore : 1.0,
+            options: Array.isArray(req.body.options) ? req.body.options : undefined,
+            answers: Array.isArray(req.body.answers) ? req.body.answers : undefined
+        });
+
+        if (!updated) {
+            return res.status(404).json({ status: "error", message: "Question not found" });
+        }
+
+        res.status(200).json({ status: "success", data: updated });
+    } catch (error) {
+        if (error.message.startsWith("Unknown ")) {
+            return res.status(400).json({ status: "error", message: error.message });
+        }
+        console.error("Update admin question error:", error.message);
+        res.status(500).json({ status: "error", message: "Cannot update question" });
+    }
+};
+
+const deleteAdminQuestion = async (req, res) => {
+    try {
+        const { questionId } = req.params;
+        if (!isPositiveInt(questionId)) {
+            return res.status(400).json({ status: "error", message: "Invalid question ID" });
+        }
+
+        const deleted = await adminTestModel.deleteQuestionById(Number(questionId));
+        if (!deleted) {
+            return res.status(404).json({ status: "error", message: "Question not found" });
+        }
+
+        res.status(200).json({ status: "success", data: { id: Number(questionId) } });
+    } catch (error) {
+        console.error("Delete admin question error:", error.message);
+        res.status(500).json({ status: "error", message: "Cannot delete question" });
+    }
+};
+
 module.exports = {
     getAdminTests,
     createAdminTest,
     importAdminTests,
     updateAdminTest,
-    deleteAdminTest
+    deleteAdminTest,
+    getAdminTestEditor,
+    createAdminQuestion,
+    updateAdminQuestion,
+    deleteAdminQuestion
 };

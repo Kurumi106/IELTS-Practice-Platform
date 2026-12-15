@@ -7,6 +7,22 @@ const BAND_OPTIONS = [
     0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9
 ];
 
+const QUESTION_TYPE_OPTIONS = [
+    "multiple_choice",
+    "true_false_not_given",
+    "yes_no_not_given",
+    "form_completion",
+    "note_completion",
+    "summary_completion",
+    "short_answer",
+    "matching",
+    "task1_general",
+    "task2_essay",
+    "part1",
+    "part2",
+    "part3"
+];
+
 export default function AdminDashboardPage() {
     const { user } = useAuth();
     const { t } = useLanguage();
@@ -38,6 +54,16 @@ export default function AdminDashboardPage() {
     const [newDuration, setNewDuration] = useState(60);
     const [newSkills, setNewSkills] = useState(["reading"]);
     const [jsonText, setJsonText] = useState("");
+
+    // Question editor state
+    const [editorTest, setEditorTest] = useState(null);
+    const [editorSectionId, setEditorSectionId] = useState("");
+    const [editingQuestionId, setEditingQuestionId] = useState(null);
+    const [qNumber, setQNumber] = useState(1);
+    const [qType, setQType] = useState("multiple_choice");
+    const [qPrompt, setQPrompt] = useState("");
+    const [qOptionsText, setQOptionsText] = useState("");
+    const [qAnswersText, setQAnswersText] = useState("");
 
     const loadSubmissions = useCallback(async () => {
         try {
@@ -204,6 +230,115 @@ export default function AdminDashboardPage() {
         );
     };
 
+    const resetQuestionForm = (nextNumber = 1) => {
+        setEditingQuestionId(null);
+        setQNumber(nextNumber);
+        setQType("multiple_choice");
+        setQPrompt("");
+        setQOptionsText("");
+        setQAnswersText("");
+    };
+
+    const openTestEditor = async (testId, keepSectionId = null) => {
+        setError("");
+        try {
+            const res = await axiosClient.get(`/admin/tests/${testId}/editor`);
+            const data = res.data.data;
+            setEditorTest(data);
+            const firstSecId =
+                keepSectionId && data.sections.some((s) => String(s.id) === String(keepSectionId))
+                    ? String(keepSectionId)
+                    : data.sections[0]
+                      ? String(data.sections[0].id)
+                      : "";
+            setEditorSectionId(firstSecId);
+            const sec = data.sections.find((s) => String(s.id) === firstSecId);
+            const allQs = (sec?.question_groups || []).flatMap((g) => g.questions || []);
+            const nextNum = allQs.length > 0 ? Math.max(...allQs.map((q) => q.question_number)) + 1 : 1;
+            resetQuestionForm(nextNum);
+        } catch (err) {
+            setError(err.response?.data?.message || "Cannot load test editor");
+        }
+    };
+
+    const startEditQuestion = (q) => {
+        setEditingQuestionId(q.id);
+        setQNumber(q.question_number);
+        setQType(q.question_type);
+        setQPrompt(q.prompt || "");
+        setQOptionsText(
+            (q.options || []).map((o) => `${o.option_key}: ${o.option_text}`).join("\n")
+        );
+        setQAnswersText((q.answers || []).map((a) => a.answer_text).join(", "));
+    };
+
+    const handleSaveQuestion = async (e) => {
+        e.preventDefault();
+        if (!editorTest || !editorSectionId) return;
+        setError("");
+        setMessage("");
+
+        const parsedOptions = qOptionsText
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .map((line, idx) => {
+                const colonIdx = line.indexOf(":");
+                if (colonIdx > 0) {
+                    return {
+                        option_key: line.slice(0, colonIdx).trim(),
+                        option_text: line.slice(colonIdx + 1).trim()
+                    };
+                }
+                return {
+                    option_key: String.fromCharCode(65 + idx),
+                    option_text: line
+                };
+            });
+
+        const parsedAnswers = qAnswersText
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+        const payload = {
+            section_id: Number(editorSectionId),
+            question_number: Number(qNumber),
+            question_type: qType,
+            prompt: qPrompt,
+            options: parsedOptions,
+            answers: parsedAnswers
+        };
+
+        try {
+            if (editingQuestionId) {
+                await axiosClient.patch(`/admin/questions/${editingQuestionId}`, payload);
+                setMessage("Updated question.");
+            } else {
+                await axiosClient.post(`/admin/tests/${editorTest.id}/questions`, payload);
+                setMessage("Added question.");
+            }
+            await openTestEditor(editorTest.id, editorSectionId);
+            loadTests();
+        } catch (err) {
+            setError(err.response?.data?.message || "Cannot save question");
+        }
+    };
+
+    const handleDeleteQuestion = async (questionId) => {
+        if (!window.confirm("Delete this question?")) return;
+        setError("");
+        setMessage("");
+        try {
+            await axiosClient.delete(`/admin/questions/${questionId}`);
+            setMessage("Deleted question.");
+            await openTestEditor(editorTest.id, editorSectionId);
+            loadTests();
+        } catch (err) {
+            setError(err.response?.data?.message || "Cannot delete question");
+        }
+    };
+
     return (
         <div>
             <div className="page-header">
@@ -309,6 +444,185 @@ export default function AdminDashboardPage() {
                             </tbody>
                         </table>
                     </div>
+
+                    {editorTest && (() => {
+                        const activeSection = editorTest.sections.find(
+                            (s) => String(s.id) === String(editorSectionId)
+                        );
+                        const sectionQuestions = (activeSection?.question_groups || []).flatMap(
+                            (g) => g.questions || []
+                        );
+
+                        return (
+                            <div className="surface form-stack">
+                                <div className="toolbar" style={{ flexWrap: "wrap", gap: "12px" }}>
+                                    <h2>
+                                        {t("questionEditorHeading")}: {editorTest.title}
+                                    </h2>
+                                    <div className="filter-group">
+                                        {editorTest.sections.length > 0 && (
+                                            <select
+                                                className="select"
+                                                style={{ width: "auto" }}
+                                                value={editorSectionId}
+                                                onChange={(e) => {
+                                                    setEditorSectionId(e.target.value);
+                                                    const sec = editorTest.sections.find(
+                                                        (s) => String(s.id) === e.target.value
+                                                    );
+                                                    const qs = (sec?.question_groups || []).flatMap(
+                                                        (g) => g.questions || []
+                                                    );
+                                                    const nextNum =
+                                                        qs.length > 0
+                                                            ? Math.max(...qs.map((q) => q.question_number)) + 1
+                                                            : 1;
+                                                    resetQuestionForm(nextNum);
+                                                }}
+                                            >
+                                                {editorTest.sections.map((sec) => (
+                                                    <option key={sec.id} value={sec.id}>
+                                                        {sec.skill.toUpperCase()} — {sec.title}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        )}
+                                        <button
+                                            type="button"
+                                            className="btn btn-secondary btn-sm"
+                                            onClick={() => setEditorTest(null)}
+                                        >
+                                            {t("closeBtn")}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="table-wrap">
+                                    <table className="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>{t("colType")}</th>
+                                                <th>Prompt</th>
+                                                <th>Answers</th>
+                                                <th>{t("colAction")}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {sectionQuestions.length === 0 ? (
+                                                <tr>
+                                                    <td colSpan={5} style={{ color: "var(--text-muted)" }}>
+                                                        No questions in this section yet.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                sectionQuestions.map((q) => (
+                                                    <tr key={q.id}>
+                                                        <td className="tabular">{q.question_number}</td>
+                                                        <td>{q.question_type}</td>
+                                                        <td>{q.prompt}</td>
+                                                        <td>
+                                                            {(q.answers || []).map((a) => a.answer_text).join(", ") || "—"}
+                                                        </td>
+                                                        <td>
+                                                            <div className="filter-group">
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-secondary btn-sm"
+                                                                    onClick={() => startEditQuestion(q)}
+                                                                >
+                                                                    {t("editBtn")}
+                                                                </button>
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-danger btn-sm"
+                                                                    onClick={() => handleDeleteQuestion(q.id)}
+                                                                >
+                                                                    {t("deleteBtn")}
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <form onSubmit={handleSaveQuestion} className="form-stack">
+                                    <h3>
+                                        {editingQuestionId
+                                            ? `${t("editQuestionHeading")} #${qNumber}`
+                                            : t("addQuestionHeading")}
+                                    </h3>
+                                    <div className="filter-group">
+                                        <input
+                                            type="number"
+                                            min={1}
+                                            className="input"
+                                            style={{ width: "110px" }}
+                                            value={qNumber}
+                                            onChange={(e) => setQNumber(Number(e.target.value))}
+                                            required
+                                        />
+                                        <select
+                                            className="select"
+                                            style={{ width: "auto" }}
+                                            value={qType}
+                                            onChange={(e) => setQType(e.target.value)}
+                                        >
+                                            {QUESTION_TYPE_OPTIONS.map((qt) => (
+                                                <option key={qt} value={qt}>
+                                                    {qt}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <textarea
+                                        className="textarea"
+                                        rows={2}
+                                        placeholder="Question prompt..."
+                                        value={qPrompt}
+                                        onChange={(e) => setQPrompt(e.target.value)}
+                                        required
+                                    />
+                                    <textarea
+                                        className="textarea"
+                                        rows={3}
+                                        placeholder="Options (optional, 1 per line: A: Option text)"
+                                        value={qOptionsText}
+                                        onChange={(e) => setQOptionsText(e.target.value)}
+                                    />
+                                    <input
+                                        className="input"
+                                        placeholder="Accepted answers (comma-separated, e.g. B or TRUE, true)"
+                                        value={qAnswersText}
+                                        onChange={(e) => setQAnswersText(e.target.value)}
+                                    />
+                                    <div className="filter-group">
+                                        <button type="submit" className="btn btn-primary btn-sm">
+                                            {editingQuestionId ? t("saveQuestionBtn") : t("addQuestionBtn")}
+                                        </button>
+                                        {editingQuestionId && (
+                                            <button
+                                                type="button"
+                                                className="btn btn-secondary btn-sm"
+                                                onClick={() => {
+                                                    const nextNum =
+                                                        sectionQuestions.length > 0
+                                                            ? Math.max(...sectionQuestions.map((q) => q.question_number)) + 1
+                                                            : 1;
+                                                    resetQuestionForm(nextNum);
+                                                }}
+                                            >
+                                                {t("cancelBtn")}
+                                            </button>
+                                        )}
+                                    </div>
+                                </form>
+                            </div>
+                        );
+                    })()}
 
                     {selectedSub && (
                         <div className="surface">
@@ -521,13 +835,22 @@ export default function AdminDashboardPage() {
                                                 </select>
                                             </td>
                                             <td>
-                                                <button
-                                                    type="button"
-                                                    className="btn btn-danger btn-sm"
-                                                    onClick={() => handleDeleteTest(item)}
-                                                >
-                                                    {t("deleteTestBtn")}
-                                                </button>
+                                                <div className="filter-group">
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-secondary btn-sm"
+                                                        onClick={() => openTestEditor(item.id)}
+                                                    >
+                                                        {t("manageQuestionsBtn")}
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-danger btn-sm"
+                                                        onClick={() => handleDeleteTest(item)}
+                                                    >
+                                                        {t("deleteTestBtn")}
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))
@@ -535,6 +858,185 @@ export default function AdminDashboardPage() {
                             </tbody>
                         </table>
                     </div>
+
+                    {editorTest && (() => {
+                        const activeSection = editorTest.sections.find(
+                            (s) => String(s.id) === String(editorSectionId)
+                        );
+                        const sectionQuestions = (activeSection?.question_groups || []).flatMap(
+                            (g) => g.questions || []
+                        );
+
+                        return (
+                            <div className="surface form-stack">
+                                <div className="toolbar" style={{ flexWrap: "wrap", gap: "12px" }}>
+                                    <h2>
+                                        {t("questionEditorHeading")}: {editorTest.title}
+                                    </h2>
+                                    <div className="filter-group">
+                                        {editorTest.sections.length > 0 && (
+                                            <select
+                                                className="select"
+                                                style={{ width: "auto" }}
+                                                value={editorSectionId}
+                                                onChange={(e) => {
+                                                    setEditorSectionId(e.target.value);
+                                                    const sec = editorTest.sections.find(
+                                                        (s) => String(s.id) === e.target.value
+                                                    );
+                                                    const qs = (sec?.question_groups || []).flatMap(
+                                                        (g) => g.questions || []
+                                                    );
+                                                    const nextNum =
+                                                        qs.length > 0
+                                                            ? Math.max(...qs.map((q) => q.question_number)) + 1
+                                                            : 1;
+                                                    resetQuestionForm(nextNum);
+                                                }}
+                                            >
+                                                {editorTest.sections.map((sec) => (
+                                                    <option key={sec.id} value={sec.id}>
+                                                        {sec.skill.toUpperCase()} — {sec.title}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        )}
+                                        <button
+                                            type="button"
+                                            className="btn btn-secondary btn-sm"
+                                            onClick={() => setEditorTest(null)}
+                                        >
+                                            {t("closeBtn")}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="table-wrap">
+                                    <table className="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>{t("colType")}</th>
+                                                <th>Prompt</th>
+                                                <th>Answers</th>
+                                                <th>{t("colAction")}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {sectionQuestions.length === 0 ? (
+                                                <tr>
+                                                    <td colSpan={5} style={{ color: "var(--text-muted)" }}>
+                                                        No questions in this section yet.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                sectionQuestions.map((q) => (
+                                                    <tr key={q.id}>
+                                                        <td className="tabular">{q.question_number}</td>
+                                                        <td>{q.question_type}</td>
+                                                        <td>{q.prompt}</td>
+                                                        <td>
+                                                            {(q.answers || []).map((a) => a.answer_text).join(", ") || "—"}
+                                                        </td>
+                                                        <td>
+                                                            <div className="filter-group">
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-secondary btn-sm"
+                                                                    onClick={() => startEditQuestion(q)}
+                                                                >
+                                                                    {t("editBtn")}
+                                                                </button>
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-danger btn-sm"
+                                                                    onClick={() => handleDeleteQuestion(q.id)}
+                                                                >
+                                                                    {t("deleteBtn")}
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <form onSubmit={handleSaveQuestion} className="form-stack">
+                                    <h3>
+                                        {editingQuestionId
+                                            ? `${t("editQuestionHeading")} #${qNumber}`
+                                            : t("addQuestionHeading")}
+                                    </h3>
+                                    <div className="filter-group">
+                                        <input
+                                            type="number"
+                                            min={1}
+                                            className="input"
+                                            style={{ width: "110px" }}
+                                            value={qNumber}
+                                            onChange={(e) => setQNumber(Number(e.target.value))}
+                                            required
+                                        />
+                                        <select
+                                            className="select"
+                                            style={{ width: "auto" }}
+                                            value={qType}
+                                            onChange={(e) => setQType(e.target.value)}
+                                        >
+                                            {QUESTION_TYPE_OPTIONS.map((qt) => (
+                                                <option key={qt} value={qt}>
+                                                    {qt}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <textarea
+                                        className="textarea"
+                                        rows={2}
+                                        placeholder="Question prompt..."
+                                        value={qPrompt}
+                                        onChange={(e) => setQPrompt(e.target.value)}
+                                        required
+                                    />
+                                    <textarea
+                                        className="textarea"
+                                        rows={3}
+                                        placeholder="Options (optional, 1 per line: A: Option text)"
+                                        value={qOptionsText}
+                                        onChange={(e) => setQOptionsText(e.target.value)}
+                                    />
+                                    <input
+                                        className="input"
+                                        placeholder="Accepted answers (comma-separated, e.g. B or TRUE, true)"
+                                        value={qAnswersText}
+                                        onChange={(e) => setQAnswersText(e.target.value)}
+                                    />
+                                    <div className="filter-group">
+                                        <button type="submit" className="btn btn-primary btn-sm">
+                                            {editingQuestionId ? t("saveQuestionBtn") : t("addQuestionBtn")}
+                                        </button>
+                                        {editingQuestionId && (
+                                            <button
+                                                type="button"
+                                                className="btn btn-secondary btn-sm"
+                                                onClick={() => {
+                                                    const nextNum =
+                                                        sectionQuestions.length > 0
+                                                            ? Math.max(...sectionQuestions.map((q) => q.question_number)) + 1
+                                                            : 1;
+                                                    resetQuestionForm(nextNum);
+                                                }}
+                                            >
+                                                {t("cancelBtn")}
+                                            </button>
+                                        )}
+                                    </div>
+                                </form>
+                            </div>
+                        );
+                    })()}
 
                     <div className="reading-split">
                         <form onSubmit={handleCreateTest} className="surface form-stack">

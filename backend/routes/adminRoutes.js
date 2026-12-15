@@ -11,7 +11,11 @@ const {
     createAdminTest,
     importAdminTests,
     updateAdminTest,
-    deleteAdminTest
+    deleteAdminTest,
+    getAdminTestEditor,
+    createAdminQuestion,
+    updateAdminQuestion,
+    deleteAdminQuestion
 } = require("../controllers/adminTestController");
 
 router.use(verifyToken);
@@ -30,5 +34,11 @@ router.post("/tests", requireRole("admin"), createAdminTest);
 router.post("/tests/import", requireRole("admin"), importAdminTests);
 router.patch("/tests/:id", requireRole("admin"), updateAdminTest);
 router.delete("/tests/:id", requireRole("admin"), deleteAdminTest);
+
+// Admin only: Xem & thêm/sửa/xóa từng câu hỏi
+router.get("/tests/:id/editor", requireRole("admin"), getAdminTestEditor);
+router.post("/tests/:id/questions", requireRole("admin"), createAdminQuestion);
+router.patch("/questions/:questionId", requireRole("admin"), updateAdminQuestion);
+router.delete("/questions/:questionId", requireRole("admin"), deleteAdminQuestion);
 
 module.exports = router;
