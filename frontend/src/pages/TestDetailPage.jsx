@@ -13,7 +13,6 @@ export default function TestDetailPage() {
     const [test, setTest] = useState(null);
     const [loading, setLoading] = useState(true);
     const [starting, setStarting] = useState(false);
-    const [examMode, setExamMode] = useState("practice");
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -47,7 +46,7 @@ export default function TestDetailPage() {
         try {
             const res = await axiosClient.post("/attempts", { test_id: Number(id) });
             const attemptId = res.data.data.id;
-            const suffix = examMode === "exam" ? "?mode=exam" : "";
+            const suffix = test?.test_type === "full" ? "?mode=exam" : "";
             navigate(`/attempts/${attemptId}/test/${id}${suffix}`);
         } catch (err) {
             setError(err.response?.data?.message || "Cannot start test");
@@ -95,27 +94,15 @@ export default function TestDetailPage() {
                     </div>
                 )}
 
-                <div className="mode-picker" role="radiogroup" aria-label="Test mode">
-                    <button
-                        type="button"
-                        role="radio"
-                        aria-checked={examMode === "practice"}
-                        className={`mode-card${examMode === "practice" ? " active" : ""}`}
-                        onClick={() => setExamMode("practice")}
-                    >
-                        <strong>{t("modePracticeLabel")}</strong>
-                        <span>{t("modePracticeDesc")}</span>
-                    </button>
-                    <button
-                        type="button"
-                        role="radio"
-                        aria-checked={examMode === "exam"}
-                        className={`mode-card${examMode === "exam" ? " active" : ""}`}
-                        onClick={() => setExamMode("exam")}
-                    >
-                        <strong>{t("modeExamLabel")}</strong>
-                        <span>{t("modeExamDesc")}</span>
-                    </button>
+                <div className="mode-picker">
+                    <div className="mode-card active">
+                        <strong>
+                            {test.test_type === "full" ? t("modeExamLabel") : t("modePracticeLabel")}
+                        </strong>
+                        <span>
+                            {test.test_type === "full" ? t("modeExamDesc") : t("modePracticeDesc")}
+                        </span>
+                    </div>
                 </div>
 
                 <div style={{ marginTop: "20px" }}>

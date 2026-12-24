@@ -7,8 +7,8 @@ const SKILL_TABS = ["", "listening", "reading", "writing", "speaking"];
 
 export default function TestLibraryPage() {
     const { t } = useLanguage();
+    const [activeModeTab, setActiveModeTab] = useState("full");
     const [skill, setSkill] = useState("");
-    const [testType, setTestType] = useState("");
     const [search, setSearch] = useState("");
     const [tests, setTests] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -20,9 +20,10 @@ export default function TestLibraryPage() {
             setLoading(true);
             setError("");
             try {
-                const params = {};
-                if (skill) params.skill = skill;
-                if (testType) params.test_type = testType;
+                const params = { test_type: activeModeTab };
+                if (activeModeTab === "skill_practice" && skill) {
+                    params.skill = skill;
+                }
                 if (search.trim()) params.search = search.trim();
                 const res = await axiosClient.get("/tests", { params });
                 if (!cancelled) {
@@ -43,7 +44,7 @@ export default function TestLibraryPage() {
             cancelled = true;
             clearTimeout(timer);
         };
-    }, [skill, testType, search]);
+    }, [activeModeTab, skill, search]);
 
     const formatSkillLabel = (code) => {
         if (!code) return t("allSkills");
@@ -57,34 +58,32 @@ export default function TestLibraryPage() {
                 <p className="page-subtitle">{t("librarySubtitle")}</p>
             </div>
 
-            <div className="toolbar">
-                <div className="segmented" role="tablist" aria-label="Skill filter">
-                    {SKILL_TABS.map((code) => (
-                        <button
-                            key={code || "all"}
-                            type="button"
-                            role="tab"
-                            aria-selected={skill === code}
-                            className={`segmented-item${skill === code ? " active" : ""}`}
-                            onClick={() => setSkill(code)}
-                        >
-                            {formatSkillLabel(code)}
-                        </button>
-                    ))}
+            <div className="toolbar" style={{ flexWrap: "wrap", gap: "12px" }}>
+                <div className="segmented" role="tablist" aria-label="Library mode">
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeModeTab === "full"}
+                        className={`segmented-item${activeModeTab === "full" ? " active" : ""}`}
+                        onClick={() => {
+                            setActiveModeTab("full");
+                            setSkill("");
+                        }}
+                    >
+                        {t("libraryExamTab")}
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeModeTab === "skill_practice"}
+                        className={`segmented-item${activeModeTab === "skill_practice" ? " active" : ""}`}
+                        onClick={() => setActiveModeTab("skill_practice")}
+                    >
+                        {t("libraryPracticeTab")}
+                    </button>
                 </div>
 
                 <div className="filter-group filter-controls">
-                    <select
-                        className="select filter-select"
-                        value={testType}
-                        onChange={(e) => setTestType(e.target.value)}
-                        aria-label={t("typeLabel")}
-                    >
-                        <option value="">{t("allTypes")}</option>
-                        <option value="full">{t("fullTest")}</option>
-                        <option value="skill_practice">{t("skillPractice")}</option>
-                    </select>
-
                     <input
                         type="search"
                         className="input filter-search"
@@ -94,6 +93,29 @@ export default function TestLibraryPage() {
                     />
                 </div>
             </div>
+
+            {activeModeTab === "skill_practice" && (
+                <div className="toolbar" style={{ marginTop: "-6px" }}>
+                    <div className="segmented" role="tablist" aria-label="Skill filter">
+                        {SKILL_TABS.map((code) => (
+                            <button
+                                key={code || "all"}
+                                type="button"
+                                role="tab"
+                                aria-selected={skill === code}
+                                className={`segmented-item${skill === code ? " active" : ""}`}
+                                onClick={() => setSkill(code)}
+                            >
+                                {formatSkillLabel(code)}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", marginBottom: "16px" }}>
+                {activeModeTab === "full" ? t("libraryExamBanner") : t("libraryPracticeBanner")}
+            </p>
 
             {error && <div className="alert alert-error">{error}</div>}
 

@@ -1,6 +1,6 @@
 {
   "title": "IELTS Test 02",
-  "description": "Full IELTS practice test covering Listening, Reading, Writing (2 tasks), and Speaking (3 parts)",
+  "description": "Full IELTS Academic mock test with 40 Listening, 40 Reading (3 long academic passages), 2 Writing tasks, and 3 Speaking parts.",
   "test_type": "full",
   "duration_minutes": 165,
   "status": "published",
@@ -9,47 +9,66 @@
       "skill_code": "listening",
       "section_order": 1,
       "title": "Listening Test",
-      "instructions": "Listen to the recordings and answer Questions 1-10.",
+      "instructions": "Listen to all four recordings and answer Questions 1-40.",
       "duration_seconds": 1800,
       "passages": [
         {
           "title": "Sports Club Membership - Part 1",
           "content_type": "audio",
           "media_url": "/uploads/listening/sports-club-membership.wav",
-          "transcript": "Staff: Good afternoon, Riverside Sports Club. How may I assist you?\nMember: Hi, I would like to register for a monthly gym and swimming membership.\nStaff: Sure. We offer an off-peak pass for 45 pounds per month, or an all-day pass for 65 pounds.\nMember: I work until 5 PM, so I need the all-day pass.\nStaff: No problem. Your induction session is scheduled for Tuesday at 6:30 PM in Studio B. Please bring clean indoor trainers.",
+          "transcript": "Staff: Good afternoon, Riverside Sports Club. How may I assist you?\nMember: Hi, I would like to register for a monthly gym and swimming membership.\nStaff: Sure. We offer an off-peak pass for 45 pounds per month, or an all-day pass for 65 pounds.\nMember: I work until 5 PM, so I need the all-day pass.\nStaff: No problem. Your induction session is scheduled for Tuesday at 6:30 PM in Studio B. Please bring clean indoor trainers, a small towel, and a water bottle. There is also a refundable locker deposit of 10 pounds payable at reception.",
           "duration_seconds": 120
         },
         {
           "title": "Museum Volunteer Briefing - Part 2",
           "content_type": "audio",
           "media_url": "/uploads/listening/museum-briefing-practice.wav",
-          "transcript": "Curator: Welcome to the Maritime Museum volunteer orientation. Our main exhibition hall opens at 9:30 AM, and volunteers should arrive 15 minutes early at the West Gate. Please store bags in the basement lockers before reporting to the information desk. On Saturdays, guided gallery tours begin on the hour from 11 AM until 3 PM.",
+          "transcript": "Curator: Welcome to the Maritime Museum volunteer orientation. Our main exhibition hall opens at 9:30 AM, and volunteers should arrive 15 minutes early at the West Gate. Please store bags in the basement lockers before reporting to the information desk. On Saturdays, guided gallery tours begin on the hour from 11 AM until 3 PM. Every volunteer receives a blue lanyard, a printed floor map, and complimentary tea in the staff lounge during afternoon breaks.",
           "duration_seconds": 100
+        },
+        {
+          "title": "Renewable Energy Research Discussion - Part 3",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/research-discussion-part3.wav",
+          "transcript": "Maya: Hi Liam, have you finished reviewing the survey data for our renewable energy project?\nLiam: Almost, Maya. We received 240 valid questionnaires from local households, and 68 percent said installation cost is their main barrier.\nMaya: Interesting. Professor Grant suggested we focus our presentation on solar roof tiles rather than wind turbines because urban zoning laws restrict turbines.\nLiam: Good idea. I will prepare the financial comparison chart by Thursday, and you can draft the policy recommendations before our Friday seminar.",
+          "duration_seconds": 110
+        },
+        {
+          "title": "Urban Wildlife Adaptation - Part 4",
+          "content_type": "audio",
+          "media_url": "/uploads/listening/urban-wildlife-part4.wav",
+          "transcript": "Lecturer: Today we examine how wildlife adapts to modern cities. Over the past thirty years, species such as red foxes and peregrine falcons have established stable urban populations. Tall office towers mimic natural cliff ledges for nesting falcons, while city parks provide sheltered corridors. However, artificial night lighting disrupts migratory birds by confusing their navigation. Several municipalities now dim skyscraper lights during peak autumn migration to reduce collisions.",
+          "duration_seconds": 120
         }
       ],
       "question_groups": [
         {
           "passage_title": "Sports Club Membership - Part 1",
-          "title": "Part 1 - Club Registration (Questions 1-5)",
-          "instructions": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "title": "Part 1 - Sports Club Registration (Questions 1-10)",
+          "instructions": "Complete the registration notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "group_order": 1,
           "questions": [
             { "question_type": "form_completion", "question_number": 1, "prompt": "Club name: ______ Sports Club", "answers": ["Riverside"] },
-            { "question_type": "form_completion", "question_number": 2, "prompt": "Off-peak monthly fee: ______ pounds", "answers": ["45"] },
-            { "question_type": "form_completion", "question_number": 3, "prompt": "Chosen membership: ______ pass", "answers": [{ "answer_text": "all-day", "is_primary": true }, { "answer_text": "all day", "is_primary": false }] },
-            { "question_type": "form_completion", "question_number": 4, "prompt": "Induction day: ______", "answers": ["Tuesday"] },
-            { "question_type": "form_completion", "question_number": 5, "prompt": "Location of induction: Studio ______", "answers": ["B"] }
+            { "question_type": "form_completion", "question_number": 2, "prompt": "Monthly off-peak fee: ______ pounds", "answers": ["45"] },
+            { "question_type": "form_completion", "question_number": 3, "prompt": "Monthly all-day fee: ______ pounds", "answers": ["65"] },
+            { "question_type": "form_completion", "question_number": 4, "prompt": "Member finish time at work: ______ PM", "answers": ["5"] },
+            { "question_type": "form_completion", "question_number": 5, "prompt": "Chosen membership option: ______ pass", "answers": [{ "answer_text": "all-day", "is_primary": true }, { "answer_text": "all day", "is_primary": false }] },
+            { "question_type": "note_completion", "question_number": 6, "prompt": "Induction day: ______", "answers": ["Tuesday"] },
+            { "question_type": "note_completion", "question_number": 7, "prompt": "Induction time: ______ PM", "answers": ["6:30"] },
+            { "question_type": "note_completion", "question_number": 8, "prompt": "Induction room: Studio ______", "answers": ["B"] },
+            { "question_type": "note_completion", "question_number": 9, "prompt": "Required footwear: clean indoor ______", "answers": ["trainers"] },
+            { "question_type": "note_completion", "question_number": 10, "prompt": "Refundable locker deposit: ______ pounds", "answers": ["10"] }
           ]
         },
         {
           "passage_title": "Museum Volunteer Briefing - Part 2",
-          "title": "Part 2 - Volunteer Orientation (Questions 6-10)",
-          "instructions": "Choose the correct letter, A, B, or C, or complete the note.",
+          "title": "Part 2 - Maritime Museum Orientation (Questions 11-20)",
+          "instructions": "Choose the correct letter, A, B, or C, or complete the notes.",
           "group_order": 2,
           "questions": [
             {
               "question_type": "multiple_choice",
-              "question_number": 6,
+              "question_number": 11,
               "prompt": "When should volunteers arrive at the West Gate?",
               "options": [
                 { "option_key": "A", "option_text": "9:15 AM" },
@@ -60,18 +79,99 @@
             },
             {
               "question_type": "multiple_choice",
-              "question_number": 7,
-              "prompt": "Where should volunteers store their bags?",
+              "question_number": 12,
+              "prompt": "Where must volunteers store their bags?",
               "options": [
                 { "option_key": "A", "option_text": "At the information desk" },
                 { "option_key": "B", "option_text": "In the basement lockers" },
-                { "option_key": "C", "option_text": "Near the West Gate" }
+                { "option_key": "C", "option_text": "In the staff lounge" }
               ],
               "answers": ["B"]
             },
-            { "question_type": "note_completion", "question_number": 8, "prompt": "Main hall opening time: ______ AM", "answers": ["9:30"] },
-            { "question_type": "note_completion", "question_number": 9, "prompt": "First Saturday tour starts at: ______ AM", "answers": ["11"] },
-            { "question_type": "note_completion", "question_number": 10, "prompt": "Last Saturday tour starts at: ______ PM", "answers": ["3"] }
+            {
+              "question_type": "multiple_choice",
+              "question_number": 13,
+              "prompt": "What color lanyard is given to each volunteer?",
+              "options": [
+                { "option_key": "A", "option_text": "Red" },
+                { "option_key": "B", "option_text": "Green" },
+                { "option_key": "C", "option_text": "Blue" }
+              ],
+              "answers": ["C"]
+            },
+            { "question_type": "note_completion", "question_number": 14, "prompt": "Museum name: ______ Museum", "answers": ["Maritime"] },
+            { "question_type": "note_completion", "question_number": 15, "prompt": "Main exhibition hall opens at: ______ AM", "answers": ["9:30"] },
+            { "question_type": "note_completion", "question_number": 16, "prompt": "Entrance gate for volunteers: ______ Gate", "answers": ["West"] },
+            { "question_type": "note_completion", "question_number": 17, "prompt": "Check-in point after storing bags: ______ desk", "answers": ["information"] },
+            { "question_type": "note_completion", "question_number": 18, "prompt": "First Saturday guided tour begins at: ______ AM", "answers": ["11"] },
+            { "question_type": "note_completion", "question_number": 19, "prompt": "Final Saturday guided tour begins at: ______ PM", "answers": ["3"] },
+            { "question_type": "note_completion", "question_number": 20, "prompt": "Free refreshment during afternoon breaks: ______", "answers": ["tea"] }
+          ]
+        },
+        {
+          "passage_title": "Renewable Energy Research Discussion - Part 3",
+          "title": "Part 3 - Renewable Energy Seminar (Questions 21-30)",
+          "instructions": "Answer Questions 21-30 based on the academic discussion.",
+          "group_order": 3,
+          "questions": [
+            {
+              "question_type": "multiple_choice",
+              "question_number": 21,
+              "prompt": "How many valid household questionnaires did Liam and Maya collect?",
+              "options": [
+                { "option_key": "A", "option_text": "168" },
+                { "option_key": "B", "option_text": "240" },
+                { "option_key": "C", "option_text": "320" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 22,
+              "prompt": "What did 68 percent of households identify as their main barrier?",
+              "options": [
+                { "option_key": "A", "option_text": "Installation cost" },
+                { "option_key": "B", "option_text": "Roof maintenance" },
+                { "option_key": "C", "option_text": "Lack of sunlight" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 23,
+              "prompt": "Why did Professor Grant advise against focusing on wind turbines?",
+              "options": [
+                { "option_key": "A", "option_text": "They generate too little power" },
+                { "option_key": "B", "option_text": "Urban zoning laws restrict them" },
+                { "option_key": "C", "option_text": "They are noisy at night" }
+              ],
+              "answers": ["B"]
+            },
+            { "question_type": "summary_completion", "question_number": 24, "prompt": "Research topic: ______ energy project", "answers": ["renewable"] },
+            { "question_type": "summary_completion", "question_number": 25, "prompt": "Survey respondents: local ______", "answers": ["households"] },
+            { "question_type": "summary_completion", "question_number": 26, "prompt": "Recommended presentation focus: solar roof ______", "answers": ["tiles"] },
+            { "question_type": "summary_completion", "question_number": 27, "prompt": "Liam's task: financial ______ chart", "answers": ["comparison"] },
+            { "question_type": "summary_completion", "question_number": 28, "prompt": "Liam's deadline: ______", "answers": ["Thursday"] },
+            { "question_type": "summary_completion", "question_number": 29, "prompt": "Maya's task: draft ______ recommendations", "answers": ["policy"] },
+            { "question_type": "summary_completion", "question_number": 30, "prompt": "Presentation day: ______", "answers": ["Friday"] }
+          ]
+        },
+        {
+          "passage_title": "Urban Wildlife Adaptation - Part 4",
+          "title": "Part 4 - Urban Ecology Lecture (Questions 31-40)",
+          "instructions": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+          "group_order": 4,
+          "questions": [
+            { "question_type": "note_completion", "question_number": 31, "prompt": "Time span of observed urban adaptation: ______ years", "answers": ["thirty", "30"] },
+            { "question_type": "note_completion", "question_number": 32, "prompt": "Mammal species cited as an example: red ______", "answers": ["foxes"] },
+            { "question_type": "note_completion", "question_number": 33, "prompt": "Bird of prey cited as an example: peregrine ______", "answers": ["falcons"] },
+            { "question_type": "note_completion", "question_number": 34, "prompt": "Tall office towers resemble natural ______ ledges.", "answers": ["cliff"] },
+            { "question_type": "note_completion", "question_number": 35, "prompt": "City parks act as sheltered ______ for wildlife.", "answers": ["corridors"] },
+            { "question_type": "sentence_completion", "question_number": 36, "prompt": "Artificial night ______ disrupts migratory birds.", "answers": ["lighting"] },
+            { "question_type": "sentence_completion", "question_number": 37, "prompt": "Bright lights confuse birds' ______.", "answers": ["navigation"] },
+            { "question_type": "sentence_completion", "question_number": 38, "prompt": "Some cities dim lights on ______.", "answers": ["skyscrapers", "skyscraper"] },
+            { "question_type": "sentence_completion", "question_number": 39, "prompt": "Dimming programs operate during peak ______ migration.", "answers": ["autumn"] },
+            { "question_type": "sentence_completion", "question_number": 40, "prompt": "Main goal of dimming programs: reduce ______.", "answers": ["collisions"] }
           ]
         }
       ]
@@ -80,27 +180,39 @@
       "skill_code": "reading",
       "section_order": 2,
       "title": "Reading Test",
-      "instructions": "Read the passage below and answer Questions 1-10.",
+      "instructions": "Read the three passages carefully and answer Questions 1-40.",
       "duration_seconds": 3600,
       "passages": [
         {
-          "title": "Ocean Plastic Recovery Initiatives",
+          "title": "Passage 1: Ocean Plastic Recovery and Deep-Sea Microplastics",
           "content_type": "text",
-          "content_text": "Paragraph A: Marine plastic pollution has grown into one of the most visible environmental challenges of the twenty-first century. Coastal cities generate a substantial proportion of mismanaged waste, which enters rivers and eventually accumulates in oceanic gyres.\n\nParagraph B: In response, several engineering teams have deployed floating barriers designed to concentrate surface debris using natural ocean currents rather than fuel-powered vessels. Once collected, the plastic is transported ashore for sorting and mechanical recycling.\n\nParagraph C: However, marine biologists caution that surface cleanup alone cannot restore deep-sea ecosystems. Microplastics, formed when larger items break down under sunlight and wave action, sink below the surface and enter the marine food web. Consequently, policy experts emphasize upstream measures such as packaging redesign, deposit-return schemes, and municipal waste collection.",
+          "content_text": "Paragraph A: Marine plastic pollution has grown into one of the most visible environmental challenges of the twenty-first century. Coastal cities with rapid population growth often struggle to expand waste-management infrastructure at the same pace as consumer packaging consumption. Consequently, a substantial proportion of mismanaged plastic enters urban drainage canals and rivers before washing out to sea and accumulating in large rotating oceanic gyres.\n\nParagraph B: In response to public concern over floating garbage patches, several engineering teams have deployed passive floating barriers across high-density accumulation zones. Unlike conventional trawlers that burn large quantities of marine diesel, these U-shaped barriers harness natural wind and surface ocean currents to funnel buoyant debris toward a central retention zone. Support vessels periodically empty the retained plastic and transport it ashore for industrial sorting, washing, and mechanical recycling into durable consumer goods.\n\nParagraph C: While surface cleanup projects attract substantial media attention, marine biologists caution that floating barriers capture only a small fraction of total oceanic plastic. Once exposed to ultraviolet sunlight, salt water, and relentless wave action, larger polymer items become brittle and fragment into microscopic particles known as microplastics. Because biofouling—the growth of algae and bacteria on submerged surfaces—increases particle density, billions of microplastic fibers and fragments sink below the sunlit zone and settle on deep-sea sediments.\n\nParagraph D: Laboratory analyses of benthic organisms collected from abyssal trenches confirm that microplastics have already entered the deepest marine food webs. Filter-feeding invertebrates ingest plastic fibers alongside organic detritus, transferring synthetic polymers and absorbed chemical additives up to predatory fish and seabirds. Moreover, surface-skimming barriers cannot safely operate at depths beyond a few meters without disrupting plankton communities.\n\nParagraph E: Policy researchers therefore argue that downstream ocean cleanup must be paired with strict upstream interventions. Measures such as banning single-use microbeads, standardizing recyclable packaging polymers, introducing nationwide deposit-return schemes for beverage containers, and financing municipal waste collection in developing coastal corridors address the root cause before plastic ever reaches the ocean.",
+          "transcript": null
+        },
+        {
+          "title": "Passage 2: The Architecture of Ancient Roman Aqueducts",
+          "content_type": "text",
+          "content_text": "Paragraph A: As Rome expanded from a regional republic into a Mediterranean metropolis exceeding one million inhabitants, local wells and the Tiber River could no longer supply safe drinking water or sustain public bathhouses. Beginning with the Aqua Appia in 312 BCE, Roman military and civil engineers constructed a network of eleven major aqueducts stretching hundreds of kilometers from upland springs into the heart of the city.\n\nParagraph B: Contrary to popular belief, the vast majority of Roman aqueduct channels did not stand on towering stone arches. Nearly eighty percent of the total length ran underground through rock-cut tunnels and masonry conduits lined with waterproof hydraulic mortar known as opus signinum. Subterranean channels shielded the water from evaporation under the Mediterranean sun, prevented contamination from agricultural runoff, and protected the supply from sabotage during wartime sieges.\n\nParagraph C: Because Roman aqueducts relied entirely on gravity rather than pressurized steam pumps, surveyors had to maintain a remarkably gentle, continuous downward slope across valleys and ridges. Using sighting instruments such as the chorobates—a six-meter wooden beam fitted with a water level and plumb lines—engineers calibrated gradients as slight as one meter of drop per two kilometers of horizontal distance. Where deep valleys intervened, builders either erected multi-tiered arcades of brick-faced concrete or installed inverted siphons made of lead or stone pipes capable of carrying water down one slope and up the opposite hillside.\n\nParagraph D: Upon reaching the city perimeter, aqueduct water entered distribution tanks called castella, which filtered coarse gravel and divided the flow into three separate municipal circuits: public fountains for ordinary households, imperial bathhouses, and paying private villas. During droughts, priority was legally reserved for public fountains so that basic domestic needs were protected ahead of decorative gardens. Maintenance crews known as aquarii patrolled the channels continuously, scraping away calcium carbonate mineral deposits that narrowed the conduits over decades of service.",
+          "transcript": null
+        },
+        {
+          "title": "Passage 3: Circadian Rhythms and Artificial Urban Lighting",
+          "content_type": "text",
+          "content_text": "Paragraph A: For millions of years, biological life evolved under a predictable alternation of bright solar daylight and near-total nocturnal darkness. Inside the mammalian brain, a tiny cluster of roughly twenty thousand neurons called the suprachiasmatic nucleus (SCN) acts as a master circadian pacemaker. Specialized retinal ganglion cells containing the photopigment melanopsin detect ambient blue-wavelength light and signal the SCN to suppress melatonin—a hormone that prepares the body for sleep—during daylight hours.\n\nParagraph B: Over the past century, widespread electrification and, more recently, high-efficiency white light-emitting diodes (LEDs) have radically altered the nocturnal environment. Early streetlamps relied on warm sodium-vapor bulbs rich in amber wavelengths that had comparatively modest effects on melanopsin receptors. By contrast, many modern municipal LEDs emit a sharp peak in the short-wavelength blue spectrum, tricking human and wildlife circadian systems into perceiving midnight streets as late twilight.\n\nParagraph C: Epidemiological studies across shift workers and densely illuminated neighborhoods reveal measurable health consequences. Chronic exposure to artificial light at night delays sleep onset, fragments deep slow-wave sleep, and correlates with metabolic disruption and cardiovascular strain. Ecologists observe parallel disturbances in urban songbirds, which begin dawn singing weeks earlier in spring, and in nocturnal pollinators such as moths, whose foraging visits to wildflowers drop sharply beneath bright streetlamps.\n\nParagraph D: Encouragingly, lighting engineers have begun designing circadian-friendly urban illumination without sacrificing pedestrian safety. Shielded full-cutoff fixtures direct light strictly downward onto pavements rather than sideways into bedroom windows or tree canopies. Smart adaptive dimmers lower streetlamp output during low-traffic hours after midnight, while warm-spectrum phosphor-coated LEDs minimize blue-wavelength emission. Together, these strategies show that modern cities can balance nighttime visibility with biological darkness.",
           "transcript": null
         }
       ],
       "question_groups": [
         {
-          "passage_title": "Ocean Plastic Recovery Initiatives",
-          "title": "Questions 1-5: True / False / Not Given",
-          "instructions": "Do the following statements agree with the information in the passage?",
+          "passage_title": "Passage 1: Ocean Plastic Recovery and Deep-Sea Microplastics",
+          "title": "Questions 1-7: True / False / Not Given",
+          "instructions": "Do the following statements agree with the information given in Passage 1?",
           "group_order": 1,
           "questions": [
             {
               "question_type": "true_false_not_given",
               "question_number": 1,
-              "prompt": "Rivers carry plastic waste from coastal cities into oceanic gyres.",
+              "prompt": "Urban drainage canals and rivers carry mismanaged coastal plastic out to sea.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -111,7 +223,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 2,
-              "prompt": "Floating barriers rely on diesel engines to chase plastic across the ocean.",
+              "prompt": "Floating barriers rely on marine diesel engines to move across the ocean.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -122,18 +234,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 3,
-              "prompt": "Collected ocean plastic is burned in offshore incinerators.",
-              "options": [
-                { "option_key": "TRUE", "option_text": "TRUE" },
-                { "option_key": "FALSE", "option_text": "FALSE" },
-                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
-              ],
-              "answers": ["FALSE"]
-            },
-            {
-              "question_type": "true_false_not_given",
-              "question_number": 4,
-              "prompt": "Sunlight and waves contribute to the formation of microplastics.",
+              "prompt": "Collected surface plastic is transported ashore for mechanical recycling.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -143,8 +244,41 @@
             },
             {
               "question_type": "true_false_not_given",
+              "question_number": 4,
+              "prompt": "Biofouling makes submerged microplastics lighter so they float to the surface.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["FALSE"]
+            },
+            {
+              "question_type": "true_false_not_given",
               "question_number": 5,
-              "prompt": "Deposit-return schemes have already eliminated plastic bags in Europe.",
+              "prompt": "Microplastics have been found inside organisms living in abyssal ocean trenches.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["TRUE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 6,
+              "prompt": "Surface-skimming barriers are already banned in Pacific plankton reserves.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["NOT GIVEN"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 7,
+              "prompt": "Deposit-return schemes have completely eliminated plastic bottles worldwide.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -155,16 +289,200 @@
           ]
         },
         {
-          "passage_title": "Ocean Plastic Recovery Initiatives",
-          "title": "Questions 6-10: Summary Completion",
-          "instructions": "Complete the summary using ONE WORD ONLY from the passage for each answer.",
+          "passage_title": "Passage 1: Ocean Plastic Recovery and Deep-Sea Microplastics",
+          "title": "Questions 8-13: Summary Completion",
+          "instructions": "Complete the summary below using ONE WORD ONLY from Passage 1 for each answer.",
           "group_order": 2,
           "questions": [
-            { "question_type": "summary_completion", "question_number": 6, "prompt": "Floating barriers use natural ocean ______ to gather surface debris.", "answers": ["currents"] },
-            { "question_type": "summary_completion", "question_number": 7, "prompt": "After collection, debris is taken ashore for sorting and mechanical ______.", "answers": ["recycling"] },
-            { "question_type": "summary_completion", "question_number": 8, "prompt": "Tiny fragments known as ______ sink below the water surface.", "answers": ["microplastics"] },
-            { "question_type": "summary_completion", "question_number": 9, "prompt": "These fragments eventually enter the marine ______ web.", "answers": ["food"] },
-            { "question_type": "summary_completion", "question_number": 10, "prompt": "Policy experts recommend improving municipal ______ collection.", "answers": ["waste"] }
+            { "question_type": "summary_completion", "question_number": 8, "prompt": "Passive barriers gather debris using wind and surface ocean ______.", "answers": ["currents"] },
+            { "question_type": "summary_completion", "question_number": 9, "prompt": "Larger plastics break down under wave action and ultraviolet ______.", "answers": ["sunlight"] },
+            { "question_type": "summary_completion", "question_number": 10, "prompt": "Growth of ______ and bacteria on plastic surfaces increases particle density.", "answers": ["algae"] },
+            { "question_type": "summary_completion", "question_number": 11, "prompt": "Sinking particles settle on deep-sea ______.", "answers": ["sediments"] },
+            { "question_type": "summary_completion", "question_number": 12, "prompt": "Deep-water barriers would risk disrupting ______ communities.", "answers": ["plankton"] },
+            { "question_type": "summary_completion", "question_number": 13, "prompt": "Policy experts recommend improving municipal ______ collection upstream.", "answers": ["waste"] }
+          ]
+        },
+        {
+          "passage_title": "Passage 2: The Architecture of Ancient Roman Aqueducts",
+          "title": "Questions 14-26: Multiple Choice & Short Answer",
+          "instructions": "Answer Questions 14-26 based on Passage 2.",
+          "group_order": 3,
+          "questions": [
+            {
+              "question_type": "multiple_choice",
+              "question_number": 14,
+              "prompt": "What was the name of Rome's first major aqueduct built in 312 BCE?",
+              "options": [
+                { "option_key": "A", "option_text": "Aqua Appia" },
+                { "option_key": "B", "option_text": "Opus Signinum" },
+                { "option_key": "C", "option_text": "Castellum" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 15,
+              "prompt": "Roughly what proportion of Roman aqueduct channels ran underground?",
+              "options": [
+                { "option_key": "A", "option_text": "Twenty percent" },
+                { "option_key": "B", "option_text": "Fifty percent" },
+                { "option_key": "C", "option_text": "Eighty percent" }
+              ],
+              "answers": ["C"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 16,
+              "prompt": "What force drove water along Roman aqueduct channels?",
+              "options": [
+                { "option_key": "A", "option_text": "Steam pumps" },
+                { "option_key": "B", "option_text": "Gravity" },
+                { "option_key": "C", "option_text": "Windmills" }
+              ],
+              "answers": ["B"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 17,
+              "prompt": "Which water circuit received top priority during droughts?",
+              "options": [
+                { "option_key": "A", "option_text": "Private villas" },
+                { "option_key": "B", "option_text": "Decorative gardens" },
+                { "option_key": "C", "option_text": "Public fountains" }
+              ],
+              "answers": ["C"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 18,
+              "prompt": "Underground conduits helped protect water from wartime sabotage.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["TRUE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 19,
+              "prompt": "The chorobates was made of solid bronze.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["FALSE"]
+            },
+            {
+              "question_type": "true_false_not_given",
+              "question_number": 20,
+              "prompt": "Calcium carbonate buildup could gradually narrow aqueduct channels.",
+              "options": [
+                { "option_key": "TRUE", "option_text": "TRUE" },
+                { "option_key": "FALSE", "option_text": "FALSE" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["TRUE"]
+            },
+            { "question_type": "short_answer", "question_number": 21, "prompt": "How many major aqueducts eventually supplied ancient Rome?", "answers": ["eleven", "11"] },
+            { "question_type": "short_answer", "question_number": 22, "prompt": "What waterproof mortar lined Roman aqueduct conduits?", "answers": ["opus signinum"] },
+            { "question_type": "short_answer", "question_number": 23, "prompt": "What surveying tool was used to calibrate gentle gradients?", "answers": ["chorobates"] },
+            { "question_type": "short_answer", "question_number": 24, "prompt": "What pipes carried water across deep valleys when arcades were not built?", "answers": [{ "answer_text": "inverted siphons", "is_primary": true }, { "answer_text": "siphons", "is_primary": false }] },
+            { "question_type": "short_answer", "question_number": 25, "prompt": "What were the urban distribution tanks at the city perimeter called?", "answers": ["castella"] },
+            { "question_type": "short_answer", "question_number": 26, "prompt": "What was the title of the maintenance crews who patrolled the channels?", "answers": ["aquarii"] }
+          ]
+        },
+        {
+          "passage_title": "Passage 3: Circadian Rhythms and Artificial Urban Lighting",
+          "title": "Questions 27-40: Yes / No / Not Given & Summary Completion",
+          "instructions": "Answer Questions 27-40 based on Passage 3.",
+          "group_order": 4,
+          "questions": [
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 27,
+              "prompt": "Warm sodium-vapor streetlamps disrupted melanopsin receptors more strongly than modern white LEDs.",
+              "options": [
+                { "option_key": "YES", "option_text": "YES" },
+                { "option_key": "NO", "option_text": "NO" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["NO"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 28,
+              "prompt": "Exposure to artificial light at night can interfere with deep slow-wave sleep.",
+              "options": [
+                { "option_key": "YES", "option_text": "YES" },
+                { "option_key": "NO", "option_text": "NO" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["YES"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 29,
+              "prompt": "Urban songbirds delay their dawn singing until summer in brightly lit districts.",
+              "options": [
+                { "option_key": "YES", "option_text": "YES" },
+                { "option_key": "NO", "option_text": "NO" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["NO"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 30,
+              "prompt": "All European cities have already mandated adaptive streetlamp dimmers.",
+              "options": [
+                { "option_key": "YES", "option_text": "YES" },
+                { "option_key": "NO", "option_text": "NO" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["NOT GIVEN"]
+            },
+            {
+              "question_type": "yes_no_not_given",
+              "question_number": 31,
+              "prompt": "Shielded full-cutoff fixtures can protect bedroom windows while keeping pavements lit.",
+              "options": [
+                { "option_key": "YES", "option_text": "YES" },
+                { "option_key": "NO", "option_text": "NO" },
+                { "option_key": "NOT GIVEN", "option_text": "NOT GIVEN" }
+              ],
+              "answers": ["YES"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 32,
+              "prompt": "Which hormone does the SCN suppress when blue-wavelength light is detected?",
+              "options": [
+                { "option_key": "A", "option_text": "Melatonin" },
+                { "option_key": "B", "option_text": "Insulin" },
+                { "option_key": "C", "option_text": "Adrenaline" }
+              ],
+              "answers": ["A"]
+            },
+            {
+              "question_type": "multiple_choice",
+              "question_number": 33,
+              "prompt": "Which nocturnal pollinators experience fewer wildflower visits under bright streetlamps?",
+              "options": [
+                { "option_key": "A", "option_text": "Honeybees" },
+                { "option_key": "B", "option_text": "Moths" },
+                { "option_key": "C", "option_text": "Beetles" }
+              ],
+              "answers": ["B"]
+            },
+            { "question_type": "summary_completion", "question_number": 34, "prompt": "The master circadian pacemaker in the mammalian brain is abbreviated as the ______.", "answers": ["SCN"] },
+            { "question_type": "summary_completion", "question_number": 35, "prompt": "Retinal ganglion cells contain a photopigment called ______.", "answers": ["melanopsin"] },
+            { "question_type": "summary_completion", "question_number": 36, "prompt": "Older streetlamps used warm ______-vapor bulbs.", "answers": ["sodium"] },
+            { "question_type": "summary_completion", "question_number": 37, "prompt": "Modern white LEDs peak sharply in the ______ spectrum.", "answers": ["blue"] },
+            { "question_type": "summary_completion", "question_number": 38, "prompt": "Chronic night light correlates with metabolic disruption and ______ strain.", "answers": ["cardiovascular"] },
+            { "question_type": "summary_completion", "question_number": 39, "prompt": "Full-cutoff fixtures direct illumination strictly ______ onto pavements.", "answers": ["downward"] },
+            { "question_type": "summary_completion", "question_number": 40, "prompt": "Smart adaptive ______ lower lamp brightness after midnight.", "answers": ["dimmers"] }
           ]
         }
       ]
@@ -173,7 +491,7 @@
       "skill_code": "writing",
       "section_order": 3,
       "title": "Writing Test",
-      "instructions": "Complete both Writing tasks. Maximum 1000 words per task.",
+      "instructions": "Complete both Writing tasks within 60 minutes. Maximum 1000 words per task.",
       "duration_seconds": 3600,
       "passages": [
         {
@@ -225,7 +543,7 @@
       "skill_code": "speaking",
       "section_order": 4,
       "title": "Speaking Test",
-      "instructions": "Record your spoken response for each part and upload the audio.",
+      "instructions": "Record your spoken response for each part directly in the browser or upload an audio file.",
       "duration_seconds": 900,
       "passages": [
         {
