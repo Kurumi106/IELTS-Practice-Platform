@@ -353,6 +353,12 @@ body.exam-mode .site-header {
   color: var(--text-muted);
 }
 
+@media (max-width: 1200px) {
+  .questions-pane {
+    padding-bottom: 84px;
+  }
+}
+
 /* Surfaces & Lists */
 .surface {
   background: var(--bg-surface);

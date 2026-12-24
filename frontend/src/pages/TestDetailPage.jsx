@@ -98,6 +98,8 @@ export default function TestDetailPage() {
                 <div className="mode-picker" role="radiogroup" aria-label="Test mode">
                     <button
                         type="button"
+                        role="radio"
+                        aria-checked={examMode === "practice"}
                         className={`mode-card${examMode === "practice" ? " active" : ""}`}
                         onClick={() => setExamMode("practice")}
                     >
@@ -106,6 +108,8 @@ export default function TestDetailPage() {
                     </button>
                     <button
                         type="button"
+                        role="radio"
+                        aria-checked={examMode === "exam"}
                         className={`mode-card${examMode === "exam" ? " active" : ""}`}
                         onClick={() => setExamMode("exam")}
                     >

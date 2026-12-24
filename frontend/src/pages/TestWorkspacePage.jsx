@@ -666,7 +666,7 @@ export default function TestWorkspacePage() {
                                         if (el) sectionAudioRefs.current[linkedPassage.id] = el;
                                     }}
                                     src={resolveMediaUrl(linkedPassage.media_url)}
-                                    preload="metadata"
+                                    preload="none"
                                     onEnded={() => {
                                         setPlayingPassageId(null);
                                         setPlayedPassages((prev) => {
