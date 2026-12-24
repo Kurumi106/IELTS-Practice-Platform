@@ -1,7 +1,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import axiosClient, { resolveMediaUrl } from "../api/axiosClient";
 import { useLanguage } from "../context/useLanguage";
+
+const getExamStorageKey = (attemptId) => `ielts_exam_state_${attemptId}`;
+
+const readExamState = (attemptId) => {
+    try {
+        const raw = window.localStorage.getItem(getExamStorageKey(attemptId));
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        return null;
+    }
+};
+
+const writeExamState = (attemptId, state) => {
+    try {
+        window.localStorage.setItem(getExamStorageKey(attemptId), JSON.stringify(state));
+    } catch {
+        // ignore storage quota errors
+    }
+};
+
+const clearExamState = (attemptId) => {
+    try {
+        window.localStorage.removeItem(getExamStorageKey(attemptId));
+    } catch {
+        // ignore
+    }
+};
 
 const formatCountdown = (seconds) => {
     if (seconds === null || seconds === undefined) return "—";
@@ -20,8 +47,20 @@ const countWords = (text) => {
 
 export default function TestWorkspacePage() {
     const { attemptId, testId } = useParams();
+    const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const { t } = useLanguage();
+
+    const [examMode, setExamMode] = useState(
+        () => searchParams.get("mode") === "exam" || Boolean(readExamState(attemptId))
+    );
+    const [sectionEndsAt, setSectionEndsAt] = useState(null);
+    const [playedPassages, setPlayedPassages] = useState({});
+    const [playingPassageId, setPlayingPassageId] = useState(null);
+    const [tabSwitches, setTabSwitches] = useState(0);
+    const [examNotice, setExamNotice] = useState("");
+    const sectionAudioRefs = useRef({});
+    const advancingSectionRef = useRef(false);
 
     const [content, setContent] = useState(null);
     const [attempt, setAttempt] = useState(null);
@@ -100,10 +139,39 @@ export default function TestWorkspacePage() {
                 setWritingDrafts(wMap);
                 setSpeakingSubs(sMap);
 
-                if (draftData.attempt.expires_at) {
-                    const diff = Math.floor(
-                        (new Date(draftData.attempt.expires_at).getTime() - Date.now()) / 1000
-                    );
+                const isExam = searchParams.get("mode") === "exam" || Boolean(readExamState(attemptId));
+                setExamMode(isExam);
+
+                const overallExpiryMs = draftData.attempt.expires_at
+                    ? new Date(draftData.attempt.expires_at).getTime()
+                    : null;
+
+                if (isExam && (testData.sections || []).length > 0) {
+                    const persisted = readExamState(attemptId);
+                    const initialIdx =
+                        persisted && Number.isInteger(persisted.activeSectionIdx)
+                            ? Math.min(persisted.activeSectionIdx, testData.sections.length - 1)
+                            : 0;
+                    const sec = testData.sections[initialIdx];
+                    const defaultSecDurationMs = (sec?.duration_seconds || 1800) * 1000;
+                    let endsAt = persisted?.sectionEndsAt || Date.now() + defaultSecDurationMs;
+                    if (overallExpiryMs && endsAt > overallExpiryMs) {
+                        endsAt = overallExpiryMs;
+                    }
+                    const nextState = {
+                        activeSectionIdx: initialIdx,
+                        sectionEndsAt: endsAt,
+                        playedPassages: persisted?.playedPassages || {},
+                        tabSwitches: persisted?.tabSwitches || 0
+                    };
+                    writeExamState(attemptId, nextState);
+                    setActiveSectionIdx(initialIdx);
+                    setSectionEndsAt(endsAt);
+                    setPlayedPassages(nextState.playedPassages);
+                    setTabSwitches(nextState.tabSwitches);
+                    setSecondsLeft(Math.max(0, Math.floor((endsAt - Date.now()) / 1000)));
+                } else if (overallExpiryMs) {
+                    const diff = Math.floor((overallExpiryMs - Date.now()) / 1000);
                     setSecondsLeft(Math.max(0, diff));
                 }
             })
@@ -119,7 +187,36 @@ export default function TestWorkspacePage() {
         return () => {
             cancelled = true;
         };
-    }, [attemptId, testId, navigate]);
+    }, [attemptId, testId, navigate, searchParams]);
+
+    // Toggle focus mode class on body during Exam Mode
+    useEffect(() => {
+        if (!examMode) {
+            document.body.classList.remove("exam-mode");
+            return;
+        }
+        document.body.classList.add("exam-mode");
+        return () => {
+            document.body.classList.remove("exam-mode");
+        };
+    }, [examMode]);
+
+    // Warn on tab switches in Exam Mode
+    useEffect(() => {
+        if (!examMode) return;
+        const onVisibilityChange = () => {
+            if (document.hidden) {
+                setTabSwitches((prev) => {
+                    const next = prev + 1;
+                    const persisted = readExamState(attemptId) || {};
+                    writeExamState(attemptId, { ...persisted, tabSwitches: next });
+                    return next;
+                });
+            }
+        };
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+    }, [examMode, attemptId]);
 
     const handleSubmitTest = useCallback(
         async (skipConfirm = false) => {
@@ -130,6 +227,7 @@ export default function TestWorkspacePage() {
             setError("");
             try {
                 await axiosClient.post(`/attempts/${attemptId}/submit`);
+                clearExamState(attemptId);
                 navigate(`/attempts/${attemptId}/result`, { replace: true });
             } catch (err) {
                 setError(err.response?.data?.message || "Cannot submit test");
@@ -139,10 +237,59 @@ export default function TestWorkspacePage() {
         [attemptId, navigate, t]
     );
 
+    const advanceExamSection = useCallback(
+        (skipConfirm = false) => {
+            const sections = content?.sections || [];
+            const nextIdx = activeSectionIdx + 1;
+            if (nextIdx >= sections.length) {
+                handleSubmitTest(skipConfirm);
+                return;
+            }
+            if (!skipConfirm && !window.confirm(t("examConfirmNextSection"))) {
+                return;
+            }
+
+            const nextSec = sections[nextIdx];
+            const overallExpiryMs = attempt?.expires_at
+                ? new Date(attempt.expires_at).getTime()
+                : null;
+            let nextEndsAt = Date.now() + (nextSec?.duration_seconds || 1800) * 1000;
+            if (overallExpiryMs && nextEndsAt > overallExpiryMs) {
+                nextEndsAt = overallExpiryMs;
+            }
+
+            const persisted = readExamState(attemptId) || {};
+            writeExamState(attemptId, {
+                ...persisted,
+                activeSectionIdx: nextIdx,
+                sectionEndsAt: nextEndsAt
+            });
+
+            setPlayingPassageId(null);
+            setActiveSectionIdx(nextIdx);
+            setSectionEndsAt(nextEndsAt);
+            setMobileReadingView("passage");
+            setSecondsLeft(Math.max(0, Math.floor((nextEndsAt - Date.now()) / 1000)));
+            advancingSectionRef.current = false;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        [activeSectionIdx, attempt, attemptId, content, handleSubmitTest, t]
+    );
+
     useEffect(() => {
         if (secondsLeft === null) return;
         if (secondsLeft <= 0) {
-            if (!autoSubmittedRef.current && attempt?.status === "in_progress") {
+            if (attempt?.status !== "in_progress") return;
+            const totalSections = content?.sections?.length || 0;
+            if (examMode && activeSectionIdx < totalSections - 1) {
+                if (!advancingSectionRef.current) {
+                    advancingSectionRef.current = true;
+                    setExamNotice(t("examTimeUpNextSection"));
+                    advanceExamSection(true);
+                }
+                return;
+            }
+            if (!autoSubmittedRef.current) {
                 autoSubmittedRef.current = true;
                 handleSubmitTest(true);
             }
@@ -150,10 +297,14 @@ export default function TestWorkspacePage() {
         }
 
         const timer = setInterval(() => {
-            setSecondsLeft((prev) => (prev !== null ? Math.max(0, prev - 1) : null));
+            if (examMode && sectionEndsAt) {
+                setSecondsLeft(Math.max(0, Math.floor((sectionEndsAt - Date.now()) / 1000)));
+            } else {
+                setSecondsLeft((prev) => (prev !== null ? Math.max(0, prev - 1) : null));
+            }
         }, 1000);
         return () => clearInterval(timer);
-    }, [secondsLeft, attempt, handleSubmitTest]);
+    }, [secondsLeft, attempt, handleSubmitTest, examMode, sectionEndsAt, content, activeSectionIdx, advanceExamSection, t]);
 
     const formatSavedTime = () => {
         const now = new Date();
@@ -508,7 +659,54 @@ export default function TestWorkspacePage() {
                         <p style={{ fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: "6px" }}>
                             {linkedPassage.title}
                         </p>
-                        <audio controls src={resolveMediaUrl(linkedPassage.media_url)} style={{ width: "100%" }} />
+                        {examMode ? (
+                            <div className="exam-audio-box">
+                                <audio
+                                    ref={(el) => {
+                                        if (el) sectionAudioRefs.current[linkedPassage.id] = el;
+                                    }}
+                                    src={resolveMediaUrl(linkedPassage.media_url)}
+                                    preload="metadata"
+                                    onEnded={() => {
+                                        setPlayingPassageId(null);
+                                        setPlayedPassages((prev) => {
+                                            const next = { ...prev, [linkedPassage.id]: true };
+                                            const persisted = readExamState(attemptId) || {};
+                                            writeExamState(attemptId, { ...persisted, playedPassages: next });
+                                            return next;
+                                        });
+                                    }}
+                                />
+                                {playedPassages[linkedPassage.id] ? (
+                                    <span style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)", fontWeight: 600 }}>
+                                        {t("examAudioFinished")}
+                                    </span>
+                                ) : playingPassageId === linkedPassage.id ? (
+                                    <span style={{ fontSize: "var(--text-sm)", color: "var(--accent)", fontWeight: 600 }}>
+                                        {t("examAudioPlaying")}
+                                    </span>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        className="btn btn-primary btn-sm"
+                                        disabled={playingPassageId !== null}
+                                        onClick={() => {
+                                            const el = sectionAudioRefs.current[linkedPassage.id];
+                                            if (el) {
+                                                setPlayingPassageId(linkedPassage.id);
+                                                el.play().catch(() => {
+                                                    setPlayingPassageId(null);
+                                                });
+                                            }
+                                        }}
+                                    >
+                                        {t("examAudioPlayOnce")}
+                                    </button>
+                                )}
+                            </div>
+                        ) : (
+                            <audio controls src={resolveMediaUrl(linkedPassage.media_url)} style={{ width: "100%" }} />
+                        )}
                     </div>
                 )}
 
@@ -558,17 +756,27 @@ export default function TestWorkspacePage() {
         <div>
             <div className="workspace-bar">
                 <div className="workspace-bar-inner">
-                    <div className="segmented" role="tablist">
-                        {(content.sections || []).map((sec, idx) => (
-                            <button
-                                key={sec.id}
-                                type="button"
-                                className={`segmented-item${idx === activeSectionIdx ? " active" : ""}`}
-                                onClick={() => setActiveSectionIdx(idx)}
-                            >
-                                {sec.skill_name}
-                            </button>
-                        ))}
+                    <div className="filter-group" style={{ flexWrap: "wrap" }}>
+                        {examMode && <span className="exam-mode-badge">{t("examModeBadge")}</span>}
+                        <div className="segmented" role="tablist">
+                            {(content.sections || []).map((sec, idx) => {
+                                const isLocked = examMode && idx !== activeSectionIdx;
+                                return (
+                                    <button
+                                        key={sec.id}
+                                        type="button"
+                                        className={`segmented-item${idx === activeSectionIdx ? " active" : ""}`}
+                                        disabled={isLocked}
+                                        onClick={() => {
+                                            if (!examMode) setActiveSectionIdx(idx);
+                                        }}
+                                    >
+                                        {sec.skill_name}
+                                        {examMode && idx < activeSectionIdx ? ` (${t("examSectionLocked")})` : ""}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
 
                     <div className="filter-group">
@@ -577,20 +785,46 @@ export default function TestWorkspacePage() {
                                 {saveStatus}
                             </span>
                         )}
-                        <div className="timer-box tabular" aria-label={t("workspaceTimeRemaining")}>
+                        <div
+                            className="timer-box tabular"
+                            aria-label={examMode ? t("examSectionTimeLeft") : t("workspaceTimeRemaining")}
+                            title={examMode ? t("examSectionTimeLeft") : t("workspaceTimeRemaining")}
+                        >
                             {formatCountdown(secondsLeft)}
                         </div>
-                        <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            onClick={() => handleSubmitTest(false)}
-                            disabled={submitting}
-                        >
-                            {submitting ? t("workspaceSubmitting") : t("workspaceSubmit")}
-                        </button>
+                        {examMode && activeSectionIdx < (content.sections?.length || 1) - 1 ? (
+                            <button
+                                type="button"
+                                className="btn btn-primary btn-sm"
+                                onClick={() => advanceExamSection(false)}
+                            >
+                                {t("examNextSection")} →
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                className="btn btn-primary btn-sm"
+                                onClick={() => handleSubmitTest(false)}
+                                disabled={submitting}
+                            >
+                                {submitting ? t("workspaceSubmitting") : t("workspaceSubmit")}
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>
+
+            {examMode && tabSwitches > 0 && (
+                <div className="alert alert-error" style={{ marginTop: "12px" }}>
+                    {t("examTabSwitchWarning").replace("{count}", String(tabSwitches))}
+                </div>
+            )}
+
+            {examNotice && (
+                <div className="alert alert-success" style={{ marginTop: "12px" }}>
+                    {examNotice}
+                </div>
+            )}
 
             {error && (
                 <div className="alert alert-error" style={{ marginTop: "16px" }}>

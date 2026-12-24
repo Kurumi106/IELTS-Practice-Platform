@@ -290,6 +290,69 @@ textarea {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
+.segmented-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Focus Exam Mode */
+body.exam-mode .site-header {
+  display: none;
+}
+
+.exam-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--danger-soft, #fee2e2);
+  color: var(--danger, #b91c1c);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.exam-audio-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-subtle);
+}
+
+.mode-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mode-card.active {
+  border-color: var(--accent);
+  background: rgba(29, 78, 216, 0.05);
+}
+
+.mode-card span {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
 /* Surfaces & Lists */
 .surface {
   background: var(--bg-surface);

@@ -13,6 +13,7 @@ export default function TestDetailPage() {
     const [test, setTest] = useState(null);
     const [loading, setLoading] = useState(true);
     const [starting, setStarting] = useState(false);
+    const [examMode, setExamMode] = useState("practice");
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -46,7 +47,8 @@ export default function TestDetailPage() {
         try {
             const res = await axiosClient.post("/attempts", { test_id: Number(id) });
             const attemptId = res.data.data.id;
-            navigate(`/attempts/${attemptId}/test/${id}`);
+            const suffix = examMode === "exam" ? "?mode=exam" : "";
+            navigate(`/attempts/${attemptId}/test/${id}${suffix}`);
         } catch (err) {
             setError(err.response?.data?.message || "Cannot start test");
             setStarting(false);
@@ -92,6 +94,25 @@ export default function TestDetailPage() {
                         {error}
                     </div>
                 )}
+
+                <div className="mode-picker" role="radiogroup" aria-label="Test mode">
+                    <button
+                        type="button"
+                        className={`mode-card${examMode === "practice" ? " active" : ""}`}
+                        onClick={() => setExamMode("practice")}
+                    >
+                        <strong>{t("modePracticeLabel")}</strong>
+                        <span>{t("modePracticeDesc")}</span>
+                    </button>
+                    <button
+                        type="button"
+                        className={`mode-card${examMode === "exam" ? " active" : ""}`}
+                        onClick={() => setExamMode("exam")}
+                    >
+                        <strong>{t("modeExamLabel")}</strong>
+                        <span>{t("modeExamDesc")}</span>
+                    </button>
+                </div>
 
                 <div style={{ marginTop: "20px" }}>
                     <button
