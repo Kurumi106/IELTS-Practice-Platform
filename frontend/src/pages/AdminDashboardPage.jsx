@@ -265,7 +265,7 @@ export default function AdminDashboardPage() {
         setEditingQuestionId(q.id);
         setQNumber(q.question_number);
         setQType(q.question_type);
-        setQPrompt(q.prompt || "");
+        setQPrompt(q.question_text || "");
         setQOptionsText(
             (q.options || []).map((o) => `${o.option_key}: ${o.option_text}`).join("\n")
         );
@@ -305,7 +305,7 @@ export default function AdminDashboardPage() {
             section_id: Number(editorSectionId),
             question_number: Number(qNumber),
             question_type: qType,
-            prompt: qPrompt,
+            question_text: qPrompt,
             options: parsedOptions,
             answers: parsedAnswers
         };
@@ -520,7 +520,7 @@ export default function AdminDashboardPage() {
                                                     <tr key={q.id}>
                                                         <td className="tabular">{q.question_number}</td>
                                                         <td>{q.question_type}</td>
-                                                        <td>{q.prompt}</td>
+                                                        <td>{q.question_text}</td>
                                                         <td>
                                                             {(q.answers || []).map((a) => a.answer_text).join(", ") || "—"}
                                                         </td>
@@ -934,7 +934,7 @@ export default function AdminDashboardPage() {
                                                     <tr key={q.id}>
                                                         <td className="tabular">{q.question_number}</td>
                                                         <td>{q.question_type}</td>
-                                                        <td>{q.prompt}</td>
+                                                        <td>{q.question_text}</td>
                                                         <td>
                                                             {(q.answers || []).map((a) => a.answer_text).join(", ") || "—"}
                                                         </td>

@@ -128,7 +128,7 @@ const listAdminSubmissions = async ({ type, statusList }) => {
             t.id AS test_id,
             t.title AS test_title,
             q.question_number,
-            q.prompt AS question_prompt,
+            q.question_text AS question_prompt,
             q.question_type AS question_type_code
          FROM submissions sub
          JOIN test_attempts ta ON sub.attempt_id = ta.id

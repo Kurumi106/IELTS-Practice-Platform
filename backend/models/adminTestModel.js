@@ -258,7 +258,7 @@ const getTestEditorData = async (testId) => {
         [testId]
     );
     const [questions] = await db.query(
-        `SELECT q.id, q.group_id, q.question_type, q.response_mode, q.grading_mode, q.question_number, q.prompt, q.max_score
+        `SELECT q.id, q.group_id, q.question_type, q.response_mode, q.grading_mode, q.question_number, q.question_text, q.max_score
          FROM questions q
          JOIN question_groups qg ON q.group_id = qg.id
          JOIN test_sections ts ON qg.section_id = ts.id
@@ -368,7 +368,7 @@ const createQuestionInTest = async ({
     groupId,
     questionType,
     questionNumber,
-    prompt,
+    questionText,
     maxScore,
     options = [],
     answers = []
@@ -430,7 +430,7 @@ const createQuestionInTest = async ({
 
         const [qRes] = await conn.query(
             `INSERT INTO questions
-             (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score)
+             (group_id, question_type, response_mode, grading_mode, question_number, question_text, max_score)
              VALUES (?, ?, ?, ?, ?, ?, ?)`,
             [
                 targetGroupId,
@@ -438,7 +438,7 @@ const createQuestionInTest = async ({
                 typeMeta.response_mode,
                 typeMeta.grading_mode,
                 questionNumber,
-                prompt,
+                questionText,
                 maxScore ?? 1.0
             ]
         );
@@ -465,7 +465,7 @@ const updateQuestionById = async ({
     questionId,
     questionType,
     questionNumber,
-    prompt,
+    questionText,
     maxScore,
     options,
     answers
@@ -481,14 +481,14 @@ const updateQuestionById = async ({
 
         const [res] = await conn.query(
             `UPDATE questions
-             SET question_type = ?, response_mode = ?, grading_mode = ?, question_number = ?, prompt = ?, max_score = ?
+             SET question_type = ?, response_mode = ?, grading_mode = ?, question_number = ?, question_text = ?, max_score = ?
              WHERE id = ?`,
             [
                 questionType,
                 typeMeta.response_mode,
                 typeMeta.grading_mode,
                 questionNumber,
-                prompt,
+                questionText,
                 maxScore ?? 1.0,
                 questionId
             ]

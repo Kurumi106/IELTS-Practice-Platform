@@ -498,7 +498,7 @@ const getAttemptResult = async (attemptId) => {
                     response_mode,
                     grading_mode,
                     question_number,
-                    prompt,
+                    question_text,
                     max_score
                  FROM questions
                  WHERE group_id IN (?)

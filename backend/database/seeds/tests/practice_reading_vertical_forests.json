@@ -29,7 +29,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 1,
-              "prompt": "Urban centers are generally warmer than nearby rural areas.",
+              "question_text": "Urban centers are generally warmer than nearby rural areas.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -40,7 +40,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 2,
-              "prompt": "Concrete facades release stored heat instantaneously at sunset.",
+              "question_text": "Concrete facades release stored heat instantaneously at sunset.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -51,7 +51,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 3,
-              "prompt": "Vertical forests have completely replaced air conditioning in Singapore.",
+              "question_text": "Vertical forests have completely replaced air conditioning in Singapore.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -62,7 +62,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 4,
-              "prompt": "Adding vegetation to high-rise towers increases building costs.",
+              "question_text": "Adding vegetation to high-rise towers increases building costs.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -81,7 +81,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 5,
-              "prompt": "How much can vegetated facades reduce exterior wall temperatures on summer afternoons?",
+              "question_text": "How much can vegetated facades reduce exterior wall temperatures on summer afternoons?",
               "options": [
                 { "option_key": "A", "option_text": "Up to 5 degrees Celsius" },
                 { "option_key": "B", "option_text": "Up to 8 degrees Celsius" },
@@ -89,11 +89,11 @@
               ],
               "answers": ["C"]
             },
-            { "question_type": "summary_completion", "question_number": 6, "prompt": "The warming of dense cities compared to rural land is called the urban heat ______ effect.", "answers": ["island"] },
-            { "question_type": "summary_completion", "question_number": 7, "prompt": "Balconies on vertical forests are built to hold shrubs and medium-sized ______.", "answers": ["trees"] },
-            { "question_type": "summary_completion", "question_number": 8, "prompt": "Plants cool walls through shading and ______.", "answers": ["evapotranspiration"] },
-            { "question_type": "short_answer", "question_number": 9, "prompt": "What kind of irrigation system do vertical forests require?", "answers": [{ "answer_text": "drip irrigation", "is_primary": true }, { "answer_text": "automated drip irrigation", "is_primary": false }] },
-            { "question_type": "short_answer", "question_number": 10, "prompt": "Who is hired to prune branches at high altitudes?", "answers": [{ "answer_text": "arborists", "is_primary": true }, { "answer_text": "specialized arborists", "is_primary": false }] }
+            { "question_type": "summary_completion", "question_number": 6, "question_text": "The warming of dense cities compared to rural land is called the urban heat ______ effect.", "answers": ["island"] },
+            { "question_type": "summary_completion", "question_number": 7, "question_text": "Balconies on vertical forests are built to hold shrubs and medium-sized ______.", "answers": ["trees"] },
+            { "question_type": "summary_completion", "question_number": 8, "question_text": "Plants cool walls through shading and ______.", "answers": ["evapotranspiration"] },
+            { "question_type": "short_answer", "question_number": 9, "question_text": "What kind of irrigation system do vertical forests require?", "answers": [{ "answer_text": "drip irrigation", "is_primary": true }, { "answer_text": "automated drip irrigation", "is_primary": false }] },
+            { "question_type": "short_answer", "question_number": 10, "question_text": "Who is hired to prune branches at high altitudes?", "answers": [{ "answer_text": "arborists", "is_primary": true }, { "answer_text": "specialized arborists", "is_primary": false }] }
           ]
         }
       ]

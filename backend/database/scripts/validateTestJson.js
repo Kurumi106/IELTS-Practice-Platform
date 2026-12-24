@@ -106,8 +106,8 @@ function validateTestPayload(payload, options = {}) {
                     } else {
                         seenNumbers.add(q.question_number);
                     }
-                    if (!q.prompt || typeof q.prompt !== "string") {
-                        errors.push(`${qPrefix}: missing prompt.`);
+                    if (!q.question_text || typeof q.question_text !== "string") {
+                        errors.push(`${qPrefix}: missing question_text.`);
                     }
                     if (meta?.response_mode === "choice" && (!Array.isArray(q.options) || q.options.length < 2)) {
                         errors.push(`${qPrefix}: choice question requires at least 2 options.`);

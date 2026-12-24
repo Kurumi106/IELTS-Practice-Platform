@@ -127,7 +127,7 @@ CREATE TABLE IF NOT EXISTS questions (
     response_mode ENUM('choice', 'text', 'essay', 'spoken') NOT NULL DEFAULT 'text',
     grading_mode ENUM('automatic', 'manual', 'assisted') NOT NULL DEFAULT 'automatic',
     question_number SMALLINT UNSIGNED NOT NULL,
-    prompt TEXT NOT NULL,
+    question_text TEXT NOT NULL,
     max_score DECIMAL(5,2) NOT NULL DEFAULT 1.00,
     extra_data JSON,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

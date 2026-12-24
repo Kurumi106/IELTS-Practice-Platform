@@ -34,13 +34,13 @@
           "instructions": "Answer Questions 1-5 based on the museum briefing.",
           "group_order": 1,
           "questions": [
-            { "question_type": "note_completion", "question_number": 1, "prompt": "Museum name: ______ Museum", "answers": ["Maritime"] },
-            { "question_type": "note_completion", "question_number": 2, "prompt": "Volunteers must arrive at the ______ Gate.", "answers": ["West"] },
-            { "question_type": "note_completion", "question_number": 3, "prompt": "Bags should be placed in the ______ lockers.", "answers": ["basement"] },
+            { "question_type": "note_completion", "question_number": 1, "question_text": "Museum name: ______ Museum", "answers": ["Maritime"] },
+            { "question_type": "note_completion", "question_number": 2, "question_text": "Volunteers must arrive at the ______ Gate.", "answers": ["West"] },
+            { "question_type": "note_completion", "question_number": 3, "question_text": "Bags should be placed in the ______ lockers.", "answers": ["basement"] },
             {
               "question_type": "multiple_choice",
               "question_number": 4,
-              "prompt": "Where do volunteers report after storing their bags?",
+              "question_text": "Where do volunteers report after storing their bags?",
               "options": [
                 { "option_key": "A", "option_text": "The exhibition hall" },
                 { "option_key": "B", "option_text": "The information desk" },
@@ -48,7 +48,7 @@
               ],
               "answers": ["B"]
             },
-            { "question_type": "note_completion", "question_number": 5, "prompt": "Saturday guided tours run from 11 AM until ______ PM.", "answers": ["3"] }
+            { "question_type": "note_completion", "question_number": 5, "question_text": "Saturday guided tours run from 11 AM until ______ PM.", "answers": ["3"] }
           ]
         },
         {
@@ -57,11 +57,11 @@
           "instructions": "Answer Questions 6-10 based on the library orientation.",
           "group_order": 2,
           "questions": [
-            { "question_type": "form_completion", "question_number": 6, "prompt": "Ground floor study zone opening hours: ______ hours", "answers": ["24"] },
-            { "question_type": "form_completion", "question_number": 7, "prompt": "Rare books archive floor: ______ floor", "answers": [{ "answer_text": "third", "is_primary": true }, { "answer_text": "3rd", "is_primary": false }] },
-            { "question_type": "form_completion", "question_number": 8, "prompt": "Archive closing time: ______ PM", "answers": ["6"] },
-            { "question_type": "form_completion", "question_number": 9, "prompt": "Required card to borrow laptops: student ______ card", "answers": ["ID"] },
-            { "question_type": "form_completion", "question_number": 10, "prompt": "Academic writing workshops room: Room ______", "answers": ["204"] }
+            { "question_type": "form_completion", "question_number": 6, "question_text": "Ground floor study zone opening hours: ______ hours", "answers": ["24"] },
+            { "question_type": "form_completion", "question_number": 7, "question_text": "Rare books archive floor: ______ floor", "answers": [{ "answer_text": "third", "is_primary": true }, { "answer_text": "3rd", "is_primary": false }] },
+            { "question_type": "form_completion", "question_number": 8, "question_text": "Archive closing time: ______ PM", "answers": ["6"] },
+            { "question_type": "form_completion", "question_number": 9, "question_text": "Required card to borrow laptops: student ______ card", "answers": ["ID"] },
+            { "question_type": "form_completion", "question_number": 10, "question_text": "Academic writing workshops room: Room ______", "answers": ["204"] }
           ]
         }
       ]

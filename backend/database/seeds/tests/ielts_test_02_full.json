@@ -48,16 +48,16 @@
           "instructions": "Complete the registration notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "group_order": 1,
           "questions": [
-            { "question_type": "form_completion", "question_number": 1, "prompt": "Club name: ______ Sports Club", "answers": ["Riverside"] },
-            { "question_type": "form_completion", "question_number": 2, "prompt": "Monthly off-peak fee: ______ pounds", "answers": ["45"] },
-            { "question_type": "form_completion", "question_number": 3, "prompt": "Monthly all-day fee: ______ pounds", "answers": ["65"] },
-            { "question_type": "form_completion", "question_number": 4, "prompt": "Member finish time at work: ______ PM", "answers": ["5"] },
-            { "question_type": "form_completion", "question_number": 5, "prompt": "Chosen membership option: ______ pass", "answers": [{ "answer_text": "all-day", "is_primary": true }, { "answer_text": "all day", "is_primary": false }] },
-            { "question_type": "note_completion", "question_number": 6, "prompt": "Induction day: ______", "answers": ["Tuesday"] },
-            { "question_type": "note_completion", "question_number": 7, "prompt": "Induction time: ______ PM", "answers": ["6:30"] },
-            { "question_type": "note_completion", "question_number": 8, "prompt": "Induction room: Studio ______", "answers": ["B"] },
-            { "question_type": "note_completion", "question_number": 9, "prompt": "Required footwear: clean indoor ______", "answers": ["trainers"] },
-            { "question_type": "note_completion", "question_number": 10, "prompt": "Refundable locker deposit: ______ pounds", "answers": ["10"] }
+            { "question_type": "form_completion", "question_number": 1, "question_text": "Club name: ______ Sports Club", "answers": ["Riverside"] },
+            { "question_type": "form_completion", "question_number": 2, "question_text": "Monthly off-peak fee: ______ pounds", "answers": ["45"] },
+            { "question_type": "form_completion", "question_number": 3, "question_text": "Monthly all-day fee: ______ pounds", "answers": ["65"] },
+            { "question_type": "form_completion", "question_number": 4, "question_text": "Member finish time at work: ______ PM", "answers": ["5"] },
+            { "question_type": "form_completion", "question_number": 5, "question_text": "Chosen membership option: ______ pass", "answers": [{ "answer_text": "all-day", "is_primary": true }, { "answer_text": "all day", "is_primary": false }] },
+            { "question_type": "note_completion", "question_number": 6, "question_text": "Induction day: ______", "answers": ["Tuesday"] },
+            { "question_type": "note_completion", "question_number": 7, "question_text": "Induction time: ______ PM", "answers": ["6:30"] },
+            { "question_type": "note_completion", "question_number": 8, "question_text": "Induction room: Studio ______", "answers": ["B"] },
+            { "question_type": "note_completion", "question_number": 9, "question_text": "Required footwear: clean indoor ______", "answers": ["trainers"] },
+            { "question_type": "note_completion", "question_number": 10, "question_text": "Refundable locker deposit: ______ pounds", "answers": ["10"] }
           ]
         },
         {
@@ -69,7 +69,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 11,
-              "prompt": "When should volunteers arrive at the West Gate?",
+              "question_text": "When should volunteers arrive at the West Gate?",
               "options": [
                 { "option_key": "A", "option_text": "9:15 AM" },
                 { "option_key": "B", "option_text": "9:30 AM" },
@@ -80,7 +80,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 12,
-              "prompt": "Where must volunteers store their bags?",
+              "question_text": "Where must volunteers store their bags?",
               "options": [
                 { "option_key": "A", "option_text": "At the information desk" },
                 { "option_key": "B", "option_text": "In the basement lockers" },
@@ -91,7 +91,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 13,
-              "prompt": "What color lanyard is given to each volunteer?",
+              "question_text": "What color lanyard is given to each volunteer?",
               "options": [
                 { "option_key": "A", "option_text": "Red" },
                 { "option_key": "B", "option_text": "Green" },
@@ -99,13 +99,13 @@
               ],
               "answers": ["C"]
             },
-            { "question_type": "note_completion", "question_number": 14, "prompt": "Museum name: ______ Museum", "answers": ["Maritime"] },
-            { "question_type": "note_completion", "question_number": 15, "prompt": "Main exhibition hall opens at: ______ AM", "answers": ["9:30"] },
-            { "question_type": "note_completion", "question_number": 16, "prompt": "Entrance gate for volunteers: ______ Gate", "answers": ["West"] },
-            { "question_type": "note_completion", "question_number": 17, "prompt": "Check-in point after storing bags: ______ desk", "answers": ["information"] },
-            { "question_type": "note_completion", "question_number": 18, "prompt": "First Saturday guided tour begins at: ______ AM", "answers": ["11"] },
-            { "question_type": "note_completion", "question_number": 19, "prompt": "Final Saturday guided tour begins at: ______ PM", "answers": ["3"] },
-            { "question_type": "note_completion", "question_number": 20, "prompt": "Free refreshment during afternoon breaks: ______", "answers": ["tea"] }
+            { "question_type": "note_completion", "question_number": 14, "question_text": "Museum name: ______ Museum", "answers": ["Maritime"] },
+            { "question_type": "note_completion", "question_number": 15, "question_text": "Main exhibition hall opens at: ______ AM", "answers": ["9:30"] },
+            { "question_type": "note_completion", "question_number": 16, "question_text": "Entrance gate for volunteers: ______ Gate", "answers": ["West"] },
+            { "question_type": "note_completion", "question_number": 17, "question_text": "Check-in point after storing bags: ______ desk", "answers": ["information"] },
+            { "question_type": "note_completion", "question_number": 18, "question_text": "First Saturday guided tour begins at: ______ AM", "answers": ["11"] },
+            { "question_type": "note_completion", "question_number": 19, "question_text": "Final Saturday guided tour begins at: ______ PM", "answers": ["3"] },
+            { "question_type": "note_completion", "question_number": 20, "question_text": "Free refreshment during afternoon breaks: ______", "answers": ["tea"] }
           ]
         },
         {
@@ -117,7 +117,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 21,
-              "prompt": "How many valid household questionnaires did Liam and Maya collect?",
+              "question_text": "How many valid household questionnaires did Liam and Maya collect?",
               "options": [
                 { "option_key": "A", "option_text": "168" },
                 { "option_key": "B", "option_text": "240" },
@@ -128,7 +128,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 22,
-              "prompt": "What did 68 percent of households identify as their main barrier?",
+              "question_text": "What did 68 percent of households identify as their main barrier?",
               "options": [
                 { "option_key": "A", "option_text": "Installation cost" },
                 { "option_key": "B", "option_text": "Roof maintenance" },
@@ -139,7 +139,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 23,
-              "prompt": "Why did Professor Grant advise against focusing on wind turbines?",
+              "question_text": "Why did Professor Grant advise against focusing on wind turbines?",
               "options": [
                 { "option_key": "A", "option_text": "They generate too little power" },
                 { "option_key": "B", "option_text": "Urban zoning laws restrict them" },
@@ -147,13 +147,13 @@
               ],
               "answers": ["B"]
             },
-            { "question_type": "summary_completion", "question_number": 24, "prompt": "Research topic: ______ energy project", "answers": ["renewable"] },
-            { "question_type": "summary_completion", "question_number": 25, "prompt": "Survey respondents: local ______", "answers": ["households"] },
-            { "question_type": "summary_completion", "question_number": 26, "prompt": "Recommended presentation focus: solar roof ______", "answers": ["tiles"] },
-            { "question_type": "summary_completion", "question_number": 27, "prompt": "Liam's task: financial ______ chart", "answers": ["comparison"] },
-            { "question_type": "summary_completion", "question_number": 28, "prompt": "Liam's deadline: ______", "answers": ["Thursday"] },
-            { "question_type": "summary_completion", "question_number": 29, "prompt": "Maya's task: draft ______ recommendations", "answers": ["policy"] },
-            { "question_type": "summary_completion", "question_number": 30, "prompt": "Presentation day: ______", "answers": ["Friday"] }
+            { "question_type": "summary_completion", "question_number": 24, "question_text": "Research topic: ______ energy project", "answers": ["renewable"] },
+            { "question_type": "summary_completion", "question_number": 25, "question_text": "Survey respondents: local ______", "answers": ["households"] },
+            { "question_type": "summary_completion", "question_number": 26, "question_text": "Recommended presentation focus: solar roof ______", "answers": ["tiles"] },
+            { "question_type": "summary_completion", "question_number": 27, "question_text": "Liam's task: financial ______ chart", "answers": ["comparison"] },
+            { "question_type": "summary_completion", "question_number": 28, "question_text": "Liam's deadline: ______", "answers": ["Thursday"] },
+            { "question_type": "summary_completion", "question_number": 29, "question_text": "Maya's task: draft ______ recommendations", "answers": ["policy"] },
+            { "question_type": "summary_completion", "question_number": 30, "question_text": "Presentation day: ______", "answers": ["Friday"] }
           ]
         },
         {
@@ -162,16 +162,16 @@
           "instructions": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
           "group_order": 4,
           "questions": [
-            { "question_type": "note_completion", "question_number": 31, "prompt": "Time span of observed urban adaptation: ______ years", "answers": ["thirty", "30"] },
-            { "question_type": "note_completion", "question_number": 32, "prompt": "Mammal species cited as an example: red ______", "answers": ["foxes"] },
-            { "question_type": "note_completion", "question_number": 33, "prompt": "Bird of prey cited as an example: peregrine ______", "answers": ["falcons"] },
-            { "question_type": "note_completion", "question_number": 34, "prompt": "Tall office towers resemble natural ______ ledges.", "answers": ["cliff"] },
-            { "question_type": "note_completion", "question_number": 35, "prompt": "City parks act as sheltered ______ for wildlife.", "answers": ["corridors"] },
-            { "question_type": "sentence_completion", "question_number": 36, "prompt": "Artificial night ______ disrupts migratory birds.", "answers": ["lighting"] },
-            { "question_type": "sentence_completion", "question_number": 37, "prompt": "Bright lights confuse birds' ______.", "answers": ["navigation"] },
-            { "question_type": "sentence_completion", "question_number": 38, "prompt": "Some cities dim lights on ______.", "answers": ["skyscrapers", "skyscraper"] },
-            { "question_type": "sentence_completion", "question_number": 39, "prompt": "Dimming programs operate during peak ______ migration.", "answers": ["autumn"] },
-            { "question_type": "sentence_completion", "question_number": 40, "prompt": "Main goal of dimming programs: reduce ______.", "answers": ["collisions"] }
+            { "question_type": "note_completion", "question_number": 31, "question_text": "Time span of observed urban adaptation: ______ years", "answers": ["thirty", "30"] },
+            { "question_type": "note_completion", "question_number": 32, "question_text": "Mammal species cited as an example: red ______", "answers": ["foxes"] },
+            { "question_type": "note_completion", "question_number": 33, "question_text": "Bird of prey cited as an example: peregrine ______", "answers": ["falcons"] },
+            { "question_type": "note_completion", "question_number": 34, "question_text": "Tall office towers resemble natural ______ ledges.", "answers": ["cliff"] },
+            { "question_type": "note_completion", "question_number": 35, "question_text": "City parks act as sheltered ______ for wildlife.", "answers": ["corridors"] },
+            { "question_type": "sentence_completion", "question_number": 36, "question_text": "Artificial night ______ disrupts migratory birds.", "answers": ["lighting"] },
+            { "question_type": "sentence_completion", "question_number": 37, "question_text": "Bright lights confuse birds' ______.", "answers": ["navigation"] },
+            { "question_type": "sentence_completion", "question_number": 38, "question_text": "Some cities dim lights on ______.", "answers": ["skyscrapers", "skyscraper"] },
+            { "question_type": "sentence_completion", "question_number": 39, "question_text": "Dimming programs operate during peak ______ migration.", "answers": ["autumn"] },
+            { "question_type": "sentence_completion", "question_number": 40, "question_text": "Main goal of dimming programs: reduce ______.", "answers": ["collisions"] }
           ]
         }
       ]
@@ -212,7 +212,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 1,
-              "prompt": "Urban drainage canals and rivers carry mismanaged coastal plastic out to sea.",
+              "question_text": "Urban drainage canals and rivers carry mismanaged coastal plastic out to sea.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -223,7 +223,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 2,
-              "prompt": "Floating barriers rely on marine diesel engines to move across the ocean.",
+              "question_text": "Floating barriers rely on marine diesel engines to move across the ocean.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -234,7 +234,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 3,
-              "prompt": "Collected surface plastic is transported ashore for mechanical recycling.",
+              "question_text": "Collected surface plastic is transported ashore for mechanical recycling.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -245,7 +245,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 4,
-              "prompt": "Biofouling makes submerged microplastics lighter so they float to the surface.",
+              "question_text": "Biofouling makes submerged microplastics lighter so they float to the surface.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -256,7 +256,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 5,
-              "prompt": "Microplastics have been found inside organisms living in abyssal ocean trenches.",
+              "question_text": "Microplastics have been found inside organisms living in abyssal ocean trenches.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -267,7 +267,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 6,
-              "prompt": "Surface-skimming barriers are already banned in Pacific plankton reserves.",
+              "question_text": "Surface-skimming barriers are already banned in Pacific plankton reserves.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -278,7 +278,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 7,
-              "prompt": "Deposit-return schemes have completely eliminated plastic bottles worldwide.",
+              "question_text": "Deposit-return schemes have completely eliminated plastic bottles worldwide.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -294,12 +294,12 @@
           "instructions": "Complete the summary below using ONE WORD ONLY from Passage 1 for each answer.",
           "group_order": 2,
           "questions": [
-            { "question_type": "summary_completion", "question_number": 8, "prompt": "Passive barriers gather debris using wind and surface ocean ______.", "answers": ["currents"] },
-            { "question_type": "summary_completion", "question_number": 9, "prompt": "Larger plastics break down under wave action and ultraviolet ______.", "answers": ["sunlight"] },
-            { "question_type": "summary_completion", "question_number": 10, "prompt": "Growth of ______ and bacteria on plastic surfaces increases particle density.", "answers": ["algae"] },
-            { "question_type": "summary_completion", "question_number": 11, "prompt": "Sinking particles settle on deep-sea ______.", "answers": ["sediments"] },
-            { "question_type": "summary_completion", "question_number": 12, "prompt": "Deep-water barriers would risk disrupting ______ communities.", "answers": ["plankton"] },
-            { "question_type": "summary_completion", "question_number": 13, "prompt": "Policy experts recommend improving municipal ______ collection upstream.", "answers": ["waste"] }
+            { "question_type": "summary_completion", "question_number": 8, "question_text": "Passive barriers gather debris using wind and surface ocean ______.", "answers": ["currents"] },
+            { "question_type": "summary_completion", "question_number": 9, "question_text": "Larger plastics break down under wave action and ultraviolet ______.", "answers": ["sunlight"] },
+            { "question_type": "summary_completion", "question_number": 10, "question_text": "Growth of ______ and bacteria on plastic surfaces increases particle density.", "answers": ["algae"] },
+            { "question_type": "summary_completion", "question_number": 11, "question_text": "Sinking particles settle on deep-sea ______.", "answers": ["sediments"] },
+            { "question_type": "summary_completion", "question_number": 12, "question_text": "Deep-water barriers would risk disrupting ______ communities.", "answers": ["plankton"] },
+            { "question_type": "summary_completion", "question_number": 13, "question_text": "Policy experts recommend improving municipal ______ collection upstream.", "answers": ["waste"] }
           ]
         },
         {
@@ -311,7 +311,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 14,
-              "prompt": "What was the name of Rome's first major aqueduct built in 312 BCE?",
+              "question_text": "What was the name of Rome's first major aqueduct built in 312 BCE?",
               "options": [
                 { "option_key": "A", "option_text": "Aqua Appia" },
                 { "option_key": "B", "option_text": "Opus Signinum" },
@@ -322,7 +322,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 15,
-              "prompt": "Roughly what proportion of Roman aqueduct channels ran underground?",
+              "question_text": "Roughly what proportion of Roman aqueduct channels ran underground?",
               "options": [
                 { "option_key": "A", "option_text": "Twenty percent" },
                 { "option_key": "B", "option_text": "Fifty percent" },
@@ -333,7 +333,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 16,
-              "prompt": "What force drove water along Roman aqueduct channels?",
+              "question_text": "What force drove water along Roman aqueduct channels?",
               "options": [
                 { "option_key": "A", "option_text": "Steam pumps" },
                 { "option_key": "B", "option_text": "Gravity" },
@@ -344,7 +344,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 17,
-              "prompt": "Which water circuit received top priority during droughts?",
+              "question_text": "Which water circuit received top priority during droughts?",
               "options": [
                 { "option_key": "A", "option_text": "Private villas" },
                 { "option_key": "B", "option_text": "Decorative gardens" },
@@ -355,7 +355,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 18,
-              "prompt": "Underground conduits helped protect water from wartime sabotage.",
+              "question_text": "Underground conduits helped protect water from wartime sabotage.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -366,7 +366,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 19,
-              "prompt": "The chorobates was made of solid bronze.",
+              "question_text": "The chorobates was made of solid bronze.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -377,7 +377,7 @@
             {
               "question_type": "true_false_not_given",
               "question_number": 20,
-              "prompt": "Calcium carbonate buildup could gradually narrow aqueduct channels.",
+              "question_text": "Calcium carbonate buildup could gradually narrow aqueduct channels.",
               "options": [
                 { "option_key": "TRUE", "option_text": "TRUE" },
                 { "option_key": "FALSE", "option_text": "FALSE" },
@@ -385,12 +385,12 @@
               ],
               "answers": ["TRUE"]
             },
-            { "question_type": "short_answer", "question_number": 21, "prompt": "How many major aqueducts eventually supplied ancient Rome?", "answers": ["eleven", "11"] },
-            { "question_type": "short_answer", "question_number": 22, "prompt": "What waterproof mortar lined Roman aqueduct conduits?", "answers": ["opus signinum"] },
-            { "question_type": "short_answer", "question_number": 23, "prompt": "What surveying tool was used to calibrate gentle gradients?", "answers": ["chorobates"] },
-            { "question_type": "short_answer", "question_number": 24, "prompt": "What pipes carried water across deep valleys when arcades were not built?", "answers": [{ "answer_text": "inverted siphons", "is_primary": true }, { "answer_text": "siphons", "is_primary": false }] },
-            { "question_type": "short_answer", "question_number": 25, "prompt": "What were the urban distribution tanks at the city perimeter called?", "answers": ["castella"] },
-            { "question_type": "short_answer", "question_number": 26, "prompt": "What was the title of the maintenance crews who patrolled the channels?", "answers": ["aquarii"] }
+            { "question_type": "short_answer", "question_number": 21, "question_text": "How many major aqueducts eventually supplied ancient Rome?", "answers": ["eleven", "11"] },
+            { "question_type": "short_answer", "question_number": 22, "question_text": "What waterproof mortar lined Roman aqueduct conduits?", "answers": ["opus signinum"] },
+            { "question_type": "short_answer", "question_number": 23, "question_text": "What surveying tool was used to calibrate gentle gradients?", "answers": ["chorobates"] },
+            { "question_type": "short_answer", "question_number": 24, "question_text": "What pipes carried water across deep valleys when arcades were not built?", "answers": [{ "answer_text": "inverted siphons", "is_primary": true }, { "answer_text": "siphons", "is_primary": false }] },
+            { "question_type": "short_answer", "question_number": 25, "question_text": "What were the urban distribution tanks at the city perimeter called?", "answers": ["castella"] },
+            { "question_type": "short_answer", "question_number": 26, "question_text": "What was the title of the maintenance crews who patrolled the channels?", "answers": ["aquarii"] }
           ]
         },
         {
@@ -402,7 +402,7 @@
             {
               "question_type": "yes_no_not_given",
               "question_number": 27,
-              "prompt": "Warm sodium-vapor streetlamps disrupted melanopsin receptors more strongly than modern white LEDs.",
+              "question_text": "Warm sodium-vapor streetlamps disrupted melanopsin receptors more strongly than modern white LEDs.",
               "options": [
                 { "option_key": "YES", "option_text": "YES" },
                 { "option_key": "NO", "option_text": "NO" },
@@ -413,7 +413,7 @@
             {
               "question_type": "yes_no_not_given",
               "question_number": 28,
-              "prompt": "Exposure to artificial light at night can interfere with deep slow-wave sleep.",
+              "question_text": "Exposure to artificial light at night can interfere with deep slow-wave sleep.",
               "options": [
                 { "option_key": "YES", "option_text": "YES" },
                 { "option_key": "NO", "option_text": "NO" },
@@ -424,7 +424,7 @@
             {
               "question_type": "yes_no_not_given",
               "question_number": 29,
-              "prompt": "Urban songbirds delay their dawn singing until summer in brightly lit districts.",
+              "question_text": "Urban songbirds delay their dawn singing until summer in brightly lit districts.",
               "options": [
                 { "option_key": "YES", "option_text": "YES" },
                 { "option_key": "NO", "option_text": "NO" },
@@ -435,7 +435,7 @@
             {
               "question_type": "yes_no_not_given",
               "question_number": 30,
-              "prompt": "All European cities have already mandated adaptive streetlamp dimmers.",
+              "question_text": "All European cities have already mandated adaptive streetlamp dimmers.",
               "options": [
                 { "option_key": "YES", "option_text": "YES" },
                 { "option_key": "NO", "option_text": "NO" },
@@ -446,7 +446,7 @@
             {
               "question_type": "yes_no_not_given",
               "question_number": 31,
-              "prompt": "Shielded full-cutoff fixtures can protect bedroom windows while keeping pavements lit.",
+              "question_text": "Shielded full-cutoff fixtures can protect bedroom windows while keeping pavements lit.",
               "options": [
                 { "option_key": "YES", "option_text": "YES" },
                 { "option_key": "NO", "option_text": "NO" },
@@ -457,7 +457,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 32,
-              "prompt": "Which hormone does the SCN suppress when blue-wavelength light is detected?",
+              "question_text": "Which hormone does the SCN suppress when blue-wavelength light is detected?",
               "options": [
                 { "option_key": "A", "option_text": "Melatonin" },
                 { "option_key": "B", "option_text": "Insulin" },
@@ -468,7 +468,7 @@
             {
               "question_type": "multiple_choice",
               "question_number": 33,
-              "prompt": "Which nocturnal pollinators experience fewer wildflower visits under bright streetlamps?",
+              "question_text": "Which nocturnal pollinators experience fewer wildflower visits under bright streetlamps?",
               "options": [
                 { "option_key": "A", "option_text": "Honeybees" },
                 { "option_key": "B", "option_text": "Moths" },
@@ -476,13 +476,13 @@
               ],
               "answers": ["B"]
             },
-            { "question_type": "summary_completion", "question_number": 34, "prompt": "The master circadian pacemaker in the mammalian brain is abbreviated as the ______.", "answers": ["SCN"] },
-            { "question_type": "summary_completion", "question_number": 35, "prompt": "Retinal ganglion cells contain a photopigment called ______.", "answers": ["melanopsin"] },
-            { "question_type": "summary_completion", "question_number": 36, "prompt": "Older streetlamps used warm ______-vapor bulbs.", "answers": ["sodium"] },
-            { "question_type": "summary_completion", "question_number": 37, "prompt": "Modern white LEDs peak sharply in the ______ spectrum.", "answers": ["blue"] },
-            { "question_type": "summary_completion", "question_number": 38, "prompt": "Chronic night light correlates with metabolic disruption and ______ strain.", "answers": ["cardiovascular"] },
-            { "question_type": "summary_completion", "question_number": 39, "prompt": "Full-cutoff fixtures direct illumination strictly ______ onto pavements.", "answers": ["downward"] },
-            { "question_type": "summary_completion", "question_number": 40, "prompt": "Smart adaptive ______ lower lamp brightness after midnight.", "answers": ["dimmers"] }
+            { "question_type": "summary_completion", "question_number": 34, "question_text": "The master circadian pacemaker in the mammalian brain is abbreviated as the ______.", "answers": ["SCN"] },
+            { "question_type": "summary_completion", "question_number": 35, "question_text": "Retinal ganglion cells contain a photopigment called ______.", "answers": ["melanopsin"] },
+            { "question_type": "summary_completion", "question_number": 36, "question_text": "Older streetlamps used warm ______-vapor bulbs.", "answers": ["sodium"] },
+            { "question_type": "summary_completion", "question_number": 37, "question_text": "Modern white LEDs peak sharply in the ______ spectrum.", "answers": ["blue"] },
+            { "question_type": "summary_completion", "question_number": 38, "question_text": "Chronic night light correlates with metabolic disruption and ______ strain.", "answers": ["cardiovascular"] },
+            { "question_type": "summary_completion", "question_number": 39, "question_text": "Full-cutoff fixtures direct illumination strictly ______ onto pavements.", "answers": ["downward"] },
+            { "question_type": "summary_completion", "question_number": 40, "question_text": "Smart adaptive ______ lower lamp brightness after midnight.", "answers": ["dimmers"] }
           ]
         }
       ]
@@ -516,7 +516,7 @@
             {
               "question_type": "task1_general",
               "question_number": 1,
-              "prompt": "Summarise the glass recycling process shown in the diagram.",
+              "question_text": "Summarise the glass recycling process shown in the diagram.",
               "max_score": 9.0,
               "extra_data": { "min_words": 150 }
             }
@@ -531,7 +531,7 @@
             {
               "question_type": "task2_essay",
               "question_number": 2,
-              "prompt": "To what extent do you agree or disagree that governments should prioritize public transport over new highways?",
+              "question_text": "To what extent do you agree or disagree that governments should prioritize public transport over new highways?",
               "max_score": 9.0,
               "extra_data": { "min_words": 250 }
             }
@@ -562,19 +562,19 @@
             {
               "question_type": "part1",
               "question_number": 1,
-              "prompt": "Part 1: Do you prefer reading printed books or digital articles, and why?",
+              "question_text": "Part 1: Do you prefer reading printed books or digital articles, and why?",
               "max_score": 9.0
             },
             {
               "question_type": "part2",
               "question_number": 2,
-              "prompt": "Part 2: Describe a practical skill you learned outside school. You should say what the skill is, how you learned it, and why it is useful to you.",
+              "question_text": "Part 2: Describe a practical skill you learned outside school. You should say what the skill is, how you learned it, and why it is useful to you.",
               "max_score": 9.0
             },
             {
               "question_type": "part3",
               "question_number": 3,
-              "prompt": "Part 3: How important is continuous training for employees in rapidly changing industries?",
+              "question_text": "Part 3: How important is continuous training for employees in rapidly changing industries?",
               "max_score": 9.0
             }
           ]

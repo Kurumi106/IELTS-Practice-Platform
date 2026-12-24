@@ -191,7 +191,7 @@ export default function AttemptResultPage() {
                                             return (
                                                 <div key={q.id} className="question-block">
                                                     <p className="tabular">
-                                                        <strong>{q.question_number}.</strong> {q.prompt}
+                                                        <strong>{q.question_number}.</strong> {q.question_text}
                                                     </p>
                                                     {sub ? (
                                                         <div style={{ marginTop: "8px", fontSize: "var(--text-sm)" }}>

@@ -168,13 +168,13 @@ async function upsertQuestion(conn, groupId, typeCode, typeMeta, q) {
         const questionId = existing[0].id;
         await conn.query(
             `UPDATE questions
-             SET question_type = ?, response_mode = ?, grading_mode = ?, prompt = ?, max_score = ?, extra_data = ?
+             SET question_type = ?, response_mode = ?, grading_mode = ?, question_text = ?, max_score = ?, extra_data = ?
              WHERE id = ?`,
             [
                 typeCode,
                 typeMeta.response_mode,
                 typeMeta.grading_mode,
-                q.prompt,
+                q.question_text,
                 q.max_score ?? 1.0,
                 extraData,
                 questionId
@@ -185,7 +185,7 @@ async function upsertQuestion(conn, groupId, typeCode, typeMeta, q) {
 
     const [result] = await conn.query(
         `INSERT INTO questions
-         (group_id, question_type, response_mode, grading_mode, question_number, prompt, max_score, extra_data)
+         (group_id, question_type, response_mode, grading_mode, question_number, question_text, max_score, extra_data)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
         [
             groupId,
@@ -193,7 +193,7 @@ async function upsertQuestion(conn, groupId, typeCode, typeMeta, q) {
             typeMeta.response_mode,
             typeMeta.grading_mode,
             q.question_number,
-            q.prompt,
+            q.question_text,
             q.max_score ?? 1.0,
             extraData
         ]

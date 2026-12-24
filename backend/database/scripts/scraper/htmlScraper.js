@@ -133,18 +133,18 @@ function normalizeToTestTemplate({
             ? {
                   question_type: "task2_essay",
                   question_number: 1,
-                  prompt: passageText || "Write an essay responding to the topic above (minimum 250 words)."
+                  question_text: passageText || "Write an essay responding to the topic above (minimum 250 words)."
               }
             : skill_code === "speaking"
               ? {
                     question_type: "part2",
                     question_number: 1,
-                    prompt: passageText || "Describe a topic in detail. Speak for 1-2 minutes."
+                    question_text: passageText || "Describe a topic in detail. Speak for 1-2 minutes."
                 }
               : {
                     question_type: cfg.default_qtype,
                     question_number: 1,
-                    prompt: "Sample question extracted from source — update prompt and answers before publishing.",
+                    question_text: "Sample question extracted from source — update question text and answers before publishing.",
                     options: [
                         { option_key: "TRUE", option_text: "TRUE" },
                         { option_key: "FALSE", option_text: "FALSE" },

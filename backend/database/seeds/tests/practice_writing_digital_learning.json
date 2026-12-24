@@ -34,7 +34,7 @@
             {
               "question_type": "task1_general",
               "question_number": 1,
-              "prompt": "Summarise the main trends shown in the internet usage chart and make comparisons where relevant.",
+              "question_text": "Summarise the main trends shown in the internet usage chart and make comparisons where relevant.",
               "max_score": 9.0,
               "extra_data": { "min_words": 150 }
             }
@@ -49,7 +49,7 @@
             {
               "question_type": "task2_essay",
               "question_number": 2,
-              "prompt": "Do the advantages of online university education outweigh the disadvantages?",
+              "question_text": "Do the advantages of online university education outweigh the disadvantages?",
               "max_score": 9.0,
               "extra_data": { "min_words": 250 }
             }

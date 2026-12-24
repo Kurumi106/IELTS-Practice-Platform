@@ -163,7 +163,7 @@ const getPublishedTestContent = async (id) => {
                 response_mode,
                 grading_mode,
                 question_number,
-                prompt,
+                question_text,
                 max_score,
                 extra_data
             FROM questions

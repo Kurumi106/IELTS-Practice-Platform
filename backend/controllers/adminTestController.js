@@ -278,7 +278,7 @@ const createAdminQuestion = async (req, res) => {
         const groupId = req.body.group_id ? Number(req.body.group_id) : null;
         const questionNumber = Number(req.body.question_number);
         const questionType = typeof req.body.question_type === "string" ? req.body.question_type.trim() : "";
-        const prompt = typeof req.body.prompt === "string" ? req.body.prompt.trim() : "";
+        const questionText = typeof req.body.question_text === "string" ? req.body.question_text.trim() : "";
         const maxScore = req.body.max_score !== undefined ? Number(req.body.max_score) : 1.0;
 
         if (!Number.isInteger(sectionId) || sectionId <= 0) {
@@ -287,8 +287,8 @@ const createAdminQuestion = async (req, res) => {
         if (!Number.isInteger(questionNumber) || questionNumber <= 0) {
             return res.status(400).json({ status: "error", message: "question_number must be a positive integer" });
         }
-        if (!questionType || !prompt) {
-            return res.status(400).json({ status: "error", message: "question_type and prompt are required" });
+        if (!questionType || !questionText) {
+            return res.status(400).json({ status: "error", message: "question_type and question_text are required" });
         }
 
         const created = await adminTestModel.createQuestionInTest({
@@ -297,7 +297,7 @@ const createAdminQuestion = async (req, res) => {
             groupId,
             questionType,
             questionNumber,
-            prompt,
+            questionText,
             maxScore: Number.isFinite(maxScore) ? maxScore : 1.0,
             options: Array.isArray(req.body.options) ? req.body.options : [],
             answers: Array.isArray(req.body.answers) ? req.body.answers : []
@@ -326,21 +326,21 @@ const updateAdminQuestion = async (req, res) => {
 
         const questionNumber = Number(req.body.question_number);
         const questionType = typeof req.body.question_type === "string" ? req.body.question_type.trim() : "";
-        const prompt = typeof req.body.prompt === "string" ? req.body.prompt.trim() : "";
+        const questionText = typeof req.body.question_text === "string" ? req.body.question_text.trim() : "";
         const maxScore = req.body.max_score !== undefined ? Number(req.body.max_score) : 1.0;
 
         if (!Number.isInteger(questionNumber) || questionNumber <= 0) {
             return res.status(400).json({ status: "error", message: "question_number must be a positive integer" });
         }
-        if (!questionType || !prompt) {
-            return res.status(400).json({ status: "error", message: "question_type and prompt are required" });
+        if (!questionType || !questionText) {
+            return res.status(400).json({ status: "error", message: "question_type and question_text are required" });
         }
 
         const updated = await adminTestModel.updateQuestionById({
             questionId: Number(questionId),
             questionType,
             questionNumber,
-            prompt,
+            questionText,
             maxScore: Number.isFinite(maxScore) ? maxScore : 1.0,
             options: Array.isArray(req.body.options) ? req.body.options : undefined,
             answers: Array.isArray(req.body.answers) ? req.body.answers : undefined
